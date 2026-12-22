@@ -1,0 +1,51 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install deps
+        run: npm install
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Add VIBRATE permission & keep screen portrait
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.VIBRATE" />#' $MANIFEST
+          sed -i 's#<activity#<activity android:screenOrientation="portrait"#' $MANIFEST
+
+      - name: Generate icons (optional)
+        if: hashFiles('resources/icon.png') != ''
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#0F1115' --assetPath resources || true
+
+      - name: Sync web assets
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legshake-diary-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

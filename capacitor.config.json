@@ -1,0 +1,9 @@
+{
+  "appId": "com.legshake.diary",
+  "appName": "腿抖日记",
+  "webDir": "www",
+  "backgroundColor": "#0F1115",
+  "android": {
+    "allowMixedContent": false
+  }
+}

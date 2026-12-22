@@ -1,0 +1,3270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0F1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>腿抖日记 · Core & Iron Legs</title>
+<style>
+/* ===== 1. 设计变量 Token ===== */
+:root{
+  --bg:#0F1115;
+  --bg-2:#161A21;
+  --bg-3:#1E232C;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.16);
+  --text:#F2F5F7;
+  --text-2:#9AA3AE;
+  --text-3:#5C6570;
+  --squat:#CCFF00;
+  --squat-dim:rgba(204,255,0,.15);
+  --plank:#00E5FF;
+  --plank-dim:rgba(0,229,255,.15);
+  --hot:#FF6B1A;
+  --hot-dim:rgba(255,107,26,.16);
+  --danger:#FF3B5C;
+  --danger-dim:rgba(255,59,92,.16);
+  --glass:rgba(22,26,33,.72);
+  --grad-energy:linear-gradient(135deg,#CCFF00 0%,#00E5FF 100%);
+  --glow-squat:0 0 24px rgba(204,255,0,.45);
+  --glow-plank:0 0 24px rgba(0,229,255,.45);
+  --r-card:20px;
+  --r-btn:16px;
+  --r-pill:999px;
+}
+
+/* ===== 2. Reset & 移动端防误触 ===== */
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  margin:0;padding:0;height:100%;
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.45;
+  overscroll-behavior:none;
+  -webkit-font-smoothing:antialiased;
+}
+body{
+  -webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+  touch-action:manipulation;
+}
+input,textarea{
+  -webkit-user-select:text;user-select:text;
+  font-family:inherit;color:var(--text);
+}
+button{
+  font-family:inherit;color:inherit;background:none;border:none;
+  padding:0;margin:0;cursor:pointer;outline:none;
+  touch-action:manipulation;
+}
+svg{display:block;flex-shrink:0;}
+.tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";}
+
+/* ===== 3. 主布局与外壳 ===== */
+.app{
+  position:relative;
+  max-width:480px;
+  margin:0 auto;
+  min-height:100dvh;
+  background:var(--bg);
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:calc(92px + env(safe-area-inset-bottom));
+}
+@media (min-width:481px){
+  .app{border-left:1px solid var(--line);border-right:1px solid var(--line);}
+}
+
+/* 顶部栏 */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  height:60px;padding:8px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:rgba(15,17,21,.84);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.brand-col{min-width:0;}
+.brand-title{
+  font-size:20px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;
+  background:var(--grad-energy);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-sub{
+  font-size:12px;color:var(--text-2);font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;
+}
+.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.streak-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  height:36px;padding:0 12px;border-radius:var(--r-pill);
+  background:var(--bg-3);border:1px solid var(--line);
+  font-size:13px;font-weight:700;color:var(--text-2);
+  transition:transform 120ms cubic-bezier(.2,.8,.2,1);
+}
+.streak-pill.active{
+  background:var(--hot-dim);border-color:rgba(255,107,26,.35);color:var(--hot);
+}
+.streak-pill:active{transform:scale(.94);}
+.icon-btn{
+  width:48px;height:48px;border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--bg-2);border:1px solid var(--line);color:var(--text);
+  transition:transform 120ms cubic-bezier(.2,.8,.2,1),border-color 150ms;
+}
+.icon-btn:active{transform:scale(.92);border-color:var(--squat);}
+
+/* 页面容器与切换 */
+main{padding:12px 16px 0;}
+.page{display:none;}
+.page.active{display:block;animation:pageIn 280ms cubic-bezier(.2,.8,.2,1);}
+.page.active.from-left{animation-name:pageInLeft;}
+.page.active.from-right{animation-name:pageInRight;}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pageInRight{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes pageInLeft{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+
+/* 底部毛玻璃导航栏 */
+.tabbar-wrap{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  pointer-events:none;
+  padding:0 12px calc(12px + env(safe-area-inset-bottom));
+}
+.tabbar{
+  position:relative;
+  max-width:456px;margin:0 auto;
+  height:64px;border-radius:24px;padding:6px;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:var(--glass);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid var(--line-strong);
+  box-shadow:0 12px 32px rgba(0,0,0,.45);
+  pointer-events:auto;
+}
+.tab-slider{
+  position:absolute;top:6px;left:6px;bottom:6px;
+  width:calc((100% - 12px) / 3);
+  border-radius:18px;
+  background:rgba(204,255,0,.12);
+  border:1px solid rgba(204,255,0,.22);
+  transition:transform 280ms cubic-bezier(.32,.72,0,1);
+  pointer-events:none;
+}
+.tab-item{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--text-2);font-size:11px;font-weight:600;
+  border-radius:18px;
+  transition:color 200ms,transform 120ms;
+}
+.tab-item:active{transform:scale(.94);}
+.tab-item.active{color:var(--squat);}
+.tab-item svg{width:22px;height:22px;}
+.tab-dot{
+  position:absolute;top:8px;right:calc(50% - 18px);
+  width:7px;height:7px;border-radius:50%;
+  background:var(--hot);box-shadow:0 0 8px var(--hot);
+  display:none;
+}
+.tab-dot.show{display:block;}
+
+/* ===== 4. 通用组件 ===== */
+.card{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:var(--r-card);
+  padding:16px;
+  margin-bottom:12px;
+}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:12px;
+}
+.card-title{
+  font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;
+}
+.tag-dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.tag-dot.squat{background:var(--squat);box-shadow:0 0 8px var(--squat);}
+.tag-dot.plank{background:var(--plank);box-shadow:0 0 8px var(--plank);}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 18px;border-radius:var(--r-btn);
+  font-size:15px;font-weight:700;
+  transition:transform 120ms cubic-bezier(.2,.8,.2,1),opacity 150ms,background 150ms;
+}
+.btn:active:not(:disabled){transform:scale(.95);}
+.btn:disabled{opacity:.38;cursor:not-allowed;}
+.btn-primary{background:var(--grad-energy);color:#0F1115;}
+.btn-plank{
+  width:100%;min-height:56px;
+  background:linear-gradient(135deg,rgba(0,229,255,.22),rgba(0,229,255,.08));
+  border:1.5px solid rgba(0,229,255,.55);
+  color:var(--plank);
+  box-shadow:0 6px 24px rgba(0,229,255,.15);
+}
+.btn-ghost{background:var(--bg-3);border:1px solid var(--line);color:var(--text);}
+.btn-danger{background:var(--danger-dim);border:1px solid rgba(255,59,92,.4);color:var(--danger);}
+
+/* 开关 Switch */
+.switch{
+  position:relative;display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:600;color:var(--text-2);cursor:pointer;
+  min-height:36px;padding:4px 0;
+}
+.switch-track{
+  width:46px;height:26px;border-radius:999px;
+  background:var(--bg-3);border:1px solid var(--line-strong);
+  position:relative;transition:background 200ms,border-color 200ms;
+}
+.switch-thumb{
+  position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
+  background:var(--text-2);
+  transition:transform 220ms cubic-bezier(.34,1.56,.64,1),background 200ms;
+}
+.switch.on .switch-track{background:var(--squat-dim);border-color:var(--squat);}
+.switch.on .switch-thumb{transform:translateX(20px);background:var(--squat);}
+
+/* 步进器 */
+.stepper{display:inline-flex;align-items:center;gap:6px;}
+.step-btn{
+  width:38px;height:38px;border-radius:12px;
+  background:var(--bg-3);border:1px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;color:var(--text);
+  transition:transform 100ms,border-color 150ms;
+}
+.step-btn:active{transform:scale(.9);border-color:var(--squat);}
+.step-val{min-width:60px;text-align:center;font-size:15px;font-weight:700;}
+
+/* 分段选择器 */
+.seg{
+  display:inline-flex;background:var(--bg-3);padding:3px;
+  border-radius:12px;border:1px solid var(--line);gap:2px;
+}
+.seg-btn{
+  min-height:32px;padding:0 10px;border-radius:9px;
+  font-size:12px;font-weight:700;color:var(--text-2);
+  transition:background 180ms,color 180ms;
+}
+.seg-btn.active{background:var(--squat);color:#0F1115;}
+
+/* ===== 5. Tab1: 能量电池 + 嘴毒文案 + 深蹲 + 平板入口 ===== */
+.energy-card{
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 0%,rgba(204,255,0,.07),transparent 65%),var(--bg-2);
+}
+.energy-grid{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:8px;
+}
+.ring-col{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.ring-box{position:relative;width:82px;height:82px;display:flex;align-items:center;justify-content:center;}
+.ring-svg{width:82px;height:82px;transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:6;}
+.ring-fg{fill:none;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 600ms ease-out;}
+.ring-fg.squat{stroke:var(--squat);filter:drop-shadow(0 0 6px rgba(204,255,0,.45));}
+.ring-fg.plank{stroke:var(--plank);filter:drop-shadow(0 0 6px rgba(0,229,255,.45));}
+.ring-over{
+  fill:none;stroke-width:1.8;stroke-dasharray:4 5;opacity:0;
+  transform-origin:center;
+}
+.ring-over.show{opacity:.9;animation:spinSlow 8s linear infinite;}
+.ring-over.squat{stroke:var(--squat);}
+.ring-over.plank{stroke:var(--plank);}
+.ring-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+}
+.ring-num{font-size:13px;font-weight:800;line-height:1.15;}
+.ring-goal{font-size:10px;color:var(--text-2);font-weight:600;}
+.ring-label{font-size:12px;font-weight:700;color:var(--text-2);}
+.ring-label.squat{color:var(--squat);}
+.ring-label.plank{color:var(--plank);}
+
+/* 电池 */
+.battery-wrap{
+  position:relative;width:104px;height:160px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  transition:transform 140ms cubic-bezier(.2,.8,.2,1);
+}
+.battery-wrap:active{transform:scale(.95);}
+.battery-svg{width:104px;height:160px;overflow:visible;}
+.bat-shell{
+  fill:rgba(15,17,21,.75);stroke:rgba(255,255,255,.22);stroke-width:3;
+  transition:stroke 400ms,filter 400ms;
+}
+.battery-wrap.empty .bat-shell{animation:emptyBlink 2s ease-in-out infinite;}
+.battery-wrap.full .bat-shell{
+  stroke:url(#energyGrad);
+  filter:drop-shadow(0 0 14px rgba(204,255,0,.55)) drop-shadow(0 0 24px rgba(0,229,255,.45));
+  animation:fullGlow 2s ease-in-out infinite;
+}
+.bat-liquid-g{transition:transform 800ms ease-out;}
+.bat-wave-1{animation:waveSlide 3s linear infinite;}
+.bat-wave-2{animation:waveSlide 4.5s linear infinite reverse;opacity:.5;}
+.bat-overlay{
+  position:absolute;inset:14px 4px 4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  pointer-events:none;text-align:center;
+}
+.bat-pct{
+  font-size:28px;font-weight:800;letter-spacing:-0.02em;line-height:1;
+  color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.75);
+}
+.bat-sub{
+  font-size:11px;font-weight:700;margin-top:4px;
+  color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.8);
+  display:flex;align-items:center;gap:2px;
+}
+.battery-wrap.empty .bat-pct{font-size:14px;color:var(--text-3);text-shadow:none;}
+.battery-wrap.empty .bat-sub{color:var(--text-3);text-shadow:none;}
+
+/* 嘴毒文案卡 */
+.roast-card{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 14px 14px 16px;
+  background:linear-gradient(135deg,rgba(255,107,26,.08),rgba(22,26,33,1) 55%);
+  border-color:rgba(255,107,26,.18);
+}
+.roast-icon{
+  width:34px;height:34px;border-radius:12px;
+  background:var(--hot-dim);color:var(--hot);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.roast-text-wrap{flex:1;min-width:0;min-height:42px;display:flex;align-items:center;overflow:hidden;}
+.roast-text{
+  font-size:15px;font-weight:600;line-height:1.4;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  transition:opacity 200ms ease,transform 200ms ease;
+}
+.roast-text.out{opacity:0;transform:translateY(-8px);}
+.roast-text.in{opacity:0;transform:translateY(8px);transition:none;}
+.roast-refresh{
+  width:40px;height:40px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-2);background:rgba(255,255,255,.04);
+  transition:transform 200ms,color 150ms;
+}
+.roast-refresh:active{transform:rotate(140deg) scale(.9);color:var(--squat);}
+
+/* 深蹲计数面板 */
+.squat-stage{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;
+  padding:10px 0 18px;
+}
+.squat-orb-area{
+  position:relative;width:224px;height:224px;
+  display:flex;align-items:center;justify-content:center;
+}
+.squat-deco{
+  position:absolute;inset:12px;border-radius:50%;
+  border:1px solid rgba(204,255,0,.18);
+  pointer-events:none;
+}
+.squat-deco-2{
+  position:absolute;inset:0;border-radius:50%;
+  border:1px dashed rgba(204,255,0,.1);
+  pointer-events:none;
+}
+.squat-spin{
+  position:absolute;inset:8px;border-radius:50%;
+  border:3px solid transparent;border-top-color:var(--squat);border-right-color:rgba(204,255,0,.4);
+  opacity:0;pointer-events:none;transition:opacity 180ms;
+}
+.squat-orb-area.holding .squat-spin{opacity:1;animation:spinFast .6s linear infinite;}
+
+/* 节奏呼吸灯圈 */
+.rhythm-ring{
+  position:absolute;inset:2px;border-radius:50%;
+  border:4px solid var(--squat);
+  box-shadow:0 0 28px rgba(204,255,0,.35),inset 0 0 20px rgba(204,255,0,.15);
+  opacity:0;pointer-events:none;
+  transform:scale(1);
+  will-change:transform,opacity;
+}
+.rhythm-ring.active{opacity:1;}
+.rhythm-ring.hold-flash{animation:holdFlash .45s ease-in-out infinite alternate;}
+
+/* 超大深蹲圆钮 */
+.squat-btn{
+  position:relative;z-index:2;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#E5FF70 0%,#CCFF00 58%,#99CC00 100%);
+  color:#0F1115;
+  box-shadow:0 12px 36px rgba(204,255,0,.28),inset 0 2px 6px rgba(255,255,255,.55);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:transform 120ms cubic-bezier(.2,.8,.2,1),box-shadow 150ms;
+  user-select:none;
+}
+@media (max-width:360px){
+  .squat-btn{width:160px;height:160px;}
+  .squat-orb-area{width:204px;height:204px;}
+}
+.squat-btn:active,.squat-btn.pressed{
+  transform:scale(.94);
+  box-shadow:0 4px 18px rgba(204,255,0,.45),inset 0 2px 8px rgba(0,0,0,.2);
+}
+.squat-count{
+  font-size:64px;font-weight:800;line-height:1;letter-spacing:-0.03em;
+  will-change:transform;
+}
+.squat-count.pop{animation:numPop 260ms cubic-bezier(.34,1.56,.64,1);}
+.squat-hint{
+  font-size:12px;font-weight:700;opacity:.75;margin-top:6px;
+}
+
+.ripple{
+  position:absolute;width:180px;height:180px;border-radius:50%;
+  border:2.5px solid var(--squat);
+  pointer-events:none;z-index:1;
+  animation:rippleOut 500ms ease-out forwards;
+}
+.float-num{
+  position:absolute;z-index:5;pointer-events:none;
+  font-size:22px;font-weight:800;color:var(--squat);
+  text-shadow:0 2px 10px rgba(0,0,0,.8);
+  animation:floatUp 700ms ease-out forwards;
+}
+
+/* 节奏引导状态条 */
+.rhythm-bar{
+  width:100%;margin-top:10px;padding:10px 12px;border-radius:14px;
+  background:var(--bg-3);border:1px solid rgba(204,255,0,.22);
+  display:none;flex-direction:column;gap:8px;
+}
+.rhythm-bar.show{display:flex;}
+.rhythm-info{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;}
+.rhythm-phase{color:var(--squat);}
+.rhythm-prog-track{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;}
+.rhythm-prog-fill{height:100%;width:0%;background:var(--grad-energy);border-radius:999px;}
+
+/* 快捷预设行 */
+.preset-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  width:100%;margin-top:4px;
+}
+.preset-btn{
+  height:48px;border-radius:var(--r-pill);
+  background:var(--bg-3);border:1px solid rgba(204,255,0,.25);
+  color:var(--squat);font-size:15px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  transition:transform 120ms cubic-bezier(.2,.8,.2,1),background 150ms;
+}
+.preset-btn:active:not(:disabled){transform:scale(.93);background:var(--squat-dim);}
+.preset-btn.undo{
+  border-color:var(--line-strong);color:var(--text-2);font-size:13px;font-weight:700;
+}
+.preset-btn.undo:disabled{opacity:.35;}
+
+/* 平板入口卡 */
+.plank-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;font-size:13px;color:var(--text-2);
+}
+.plank-meta strong{color:var(--plank);font-weight:800;}
+
+/* ===== 6. Tab2: 数据日历 ===== */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.stat-card{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:18px;
+  padding:14px;display:flex;flex-direction:column;gap:4px;
+}
+.stat-k{font-size:12px;color:var(--text-2);font-weight:600;display:flex;align-items:center;gap:5px;}
+.stat-v{font-size:24px;font-weight:800;letter-spacing:-0.02em;color:var(--text);}
+.stat-v.squat{color:var(--squat);}
+.stat-v.plank{color:var(--plank);}
+.stat-v.hot{color:var(--hot);}
+
+/* 热力图 */
+.hm-weekdays{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:6px;
+  margin-bottom:6px;text-align:center;font-size:11px;color:var(--text-3);font-weight:600;
+}
+.hm-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.hm-cell{
+  position:relative;aspect-ratio:1;border-radius:7px;
+  background:#1A1F27;border:1px solid rgba(255,255,255,.04);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.35);
+  cursor:pointer;
+  opacity:0;transform:scale(.6);
+  animation:cellIn 320ms cubic-bezier(.34,1.56,.64,1) forwards;
+}
+.hm-cell.spacer{visibility:hidden;pointer-events:none;animation:none;opacity:0;}
+.hm-cell.l1{background:rgba(204,255,0,.25);color:#fff;}
+.hm-cell.l2{background:rgba(204,255,0,.55);color:#0F1115;}
+.hm-cell.l3{background:#B8F000;color:#0F1115;}
+.hm-cell.l4{
+  background:var(--grad-energy);color:#0F1115;
+  box-shadow:0 0 12px rgba(0,229,255,.32);
+}
+.hm-cell.l4::after{
+  content:"";position:absolute;top:3px;right:3px;
+  width:6px;height:6px;border-radius:50%;background:#fff;
+  box-shadow:0 0 6px #fff;
+}
+.hm-cell.today{border:2px solid #fff;}
+.hm-cell:active{transform:scale(.9);}
+.hm-legend{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:12px;font-size:11px;color:var(--text-2);
+}
+.hm-scale{display:flex;align-items:center;gap:4px;}
+.hm-swatch{width:12px;height:12px;border-radius:3px;}
+
+/* 近 7 天双柱图 */
+.chart-svg{width:100%;height:164px;overflow:visible;}
+.bar-rect{transform-box:fill-box;transform-origin:bottom;animation:barGrow 520ms cubic-bezier(.2,.8,.2,1) forwards;}
+.chart-legend{display:flex;gap:14px;font-size:12px;color:var(--text-2);font-weight:600;}
+.chart-legend span{display:inline-flex;align-items:center;gap:5px;}
+
+/* ===== 7. Tab3: 称号与设置 ===== */
+.level-card{
+  background:radial-gradient(circle at 15% 15%,rgba(204,255,0,.12),transparent 55%),
+             radial-gradient(circle at 85% 85%,rgba(0,229,255,.1),transparent 55%),
+             var(--bg-2);
+  border-color:rgba(204,255,0,.2);
+}
+.level-top{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.hex-badge{
+  position:relative;width:68px;height:68px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.hex-badge svg.hex-frame{position:absolute;inset:0;width:68px;height:68px;}
+.hex-badge .hex-icon{position:relative;z-index:1;color:var(--squat);}
+.level-name{font-size:20px;font-weight:800;line-height:1.2;}
+.level-slogan{font-size:13px;color:var(--text-2);margin-top:4px;}
+.xp-bar{
+  position:relative;height:10px;border-radius:999px;
+  background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:8px;
+}
+.xp-fill{
+  position:relative;height:100%;border-radius:999px;
+  background:var(--grad-energy);transition:width 600ms ease-out;
+  overflow:hidden;
+}
+.xp-fill::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:translateX(-100%);
+  animation:shimmer 3s ease-in-out infinite;
+}
+.xp-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--text-2);font-weight:600;}
+.xp-next{font-size:12px;color:var(--text-2);margin-top:6px;}
+
+/* 称号墙 */
+.title-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.title-item{
+  padding:12px;border-radius:16px;
+  background:var(--bg-3);border:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;
+}
+.title-item.unlocked{border-color:rgba(204,255,0,.28);background:linear-gradient(135deg,rgba(204,255,0,.07),var(--bg-3));}
+.title-item.locked{opacity:.52;}
+.title-ico{
+  width:38px;height:38px;border-radius:12px;flex-shrink:0;
+  background:rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:center;color:var(--squat);
+}
+.title-item.locked .title-ico{color:var(--text-3);}
+.title-info{min-width:0;}
+.title-lv{font-size:11px;font-weight:700;color:var(--plank);}
+.title-n{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.title-d{font-size:11px;color:var(--text-2);margin-top:2px;}
+
+/* 成就徽章 */
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.ach-item{
+  padding:10px 4px;border-radius:14px;
+  background:var(--bg-3);border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;
+  transition:transform 120ms;
+}
+.ach-item:active{transform:scale(.94);}
+.ach-item.unlocked{border-color:rgba(0,229,255,.32);background:rgba(0,229,255,.07);}
+.ach-item.locked{opacity:.42;filter:grayscale(1);}
+.ach-emoji{font-size:22px;line-height:1;}
+.ach-name{font-size:11px;font-weight:700;line-height:1.2;}
+
+/* 设置列表 */
+.set-group-title{
+  font-size:12px;font-weight:700;color:var(--text-2);
+  padding:8px 4px 6px;letter-spacing:.04em;
+}
+.set-list{
+  background:var(--bg-2);border:1px solid var(--line);
+  border-radius:var(--r-card);overflow:hidden;margin-bottom:12px;
+}
+.set-row{
+  min-height:56px;padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:1px solid var(--line);
+}
+.set-row:last-child{border-bottom:none;}
+.set-label{font-size:14px;font-weight:600;}
+.set-desc{font-size:11px;color:var(--text-2);margin-top:2px;}
+.text-input{
+  background:var(--bg-3);border:1px solid var(--line-strong);
+  border-radius:10px;padding:8px 10px;font-size:14px;width:130px;text-align:right;
+  outline:none;
+}
+.text-input:focus{border-color:var(--squat);}
+.range-input{
+  -webkit-appearance:none;appearance:none;width:130px;height:6px;
+  border-radius:999px;background:var(--bg-3);outline:none;
+}
+.range-input::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--squat);box-shadow:0 0 8px rgba(204,255,0,.5);cursor:pointer;
+}
+.rhythm-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;padding:4px 0;}
+.rhythm-step-box{
+  background:var(--bg-3);border-radius:12px;padding:8px 6px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.rhythm-step-box span{font-size:11px;color:var(--text-2);font-weight:600;}
+.mini-step{display:flex;align-items:center;gap:6px;}
+.mini-step button{
+  width:26px;height:26px;border-radius:8px;background:var(--bg-2);
+  border:1px solid var(--line-strong);font-size:15px;font-weight:700;
+}
+.mini-step strong{font-size:13px;min-width:28px;text-align:center;}
+
+/* ===== 8. 平板专注模式（全屏层） ===== */
+.focus-layer{
+  position:fixed;inset:0;z-index:100;
+  display:none;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:calc(16px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+  background:linear-gradient(160deg,#0F1115,#0A2A33,#0F1115,#1A1030);
+  background-size:400% 400%;
+  animation:focusBg 20s ease-in-out infinite alternate;
+  opacity:0;transition:opacity 300ms ease;
+}
+.focus-layer.show{display:flex;}
+.focus-layer.visible{opacity:1;}
+.focus-layer.paused{animation-play-state:paused;}
+.focus-top{
+  width:100%;max-width:440px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.focus-badge{
+  font-size:12px;font-weight:700;color:var(--plank);
+  padding:6px 12px;border-radius:var(--r-pill);
+  background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.28);
+}
+.focus-close{
+  width:44px;height:44px;border-radius:14px;
+  background:rgba(255,255,255,.08);color:var(--text);
+  display:flex;align-items:center;justify-content:center;
+}
+.focus-center{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;
+}
+.focus-cheer{
+  min-height:44px;display:flex;align-items:center;justify-content:center;
+}
+.cheer-bubble{
+  padding:9px 16px;border-radius:var(--r-pill);
+  background:rgba(0,229,255,.16);border:1px solid rgba(0,229,255,.4);
+  color:#fff;font-size:15px;font-weight:700;text-align:center;
+  box-shadow:0 8px 24px rgba(0,229,255,.18);
+  opacity:0;transform:scale(.85) translateY(6px);
+  transition:opacity 240ms,transform 260ms cubic-bezier(.34,1.56,.64,1);
+}
+.cheer-bubble.show{opacity:1;transform:scale(1) translateY(0);}
+
+.plank-ring-wrap{
+  position:relative;width:264px;height:264px;
+  display:flex;align-items:center;justify-content:center;
+  animation:breatheRing 4s ease-in-out infinite;
+}
+.focus-layer.paused .plank-ring-wrap{animation-play-state:paused;}
+.plank-ring-svg{width:264px;height:264px;overflow:visible;}
+.plank-time-box{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;pointer-events:none;
+}
+.plank-timer{
+  font-size:56px;font-weight:800;letter-spacing:-0.03em;line-height:1;
+  color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6);
+}
+.plank-sub{
+  font-size:13px;font-weight:700;color:rgba(255,255,255,.78);margin-top:8px;
+}
+.plank-breath{
+  font-size:14px;font-weight:700;color:var(--plank);letter-spacing:.12em;
+  min-height:20px;
+}
+.plank-burst{
+  position:absolute;inset:0;border-radius:50%;
+  border:3px solid var(--squat);opacity:0;pointer-events:none;
+}
+.plank-burst.fire{animation:rippleOut 700ms ease-out forwards;}
+
+/* 倒计时大字遮罩 */
+.countdown-overlay{
+  position:fixed;inset:0;z-index:105;
+  background:rgba(15,17,21,.76);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+}
+.countdown-overlay.show{display:flex;}
+.countdown-num{
+  font-size:112px;font-weight:900;color:var(--squat);
+  text-shadow:0 0 40px rgba(204,255,0,.6);
+  animation:countPop 850ms cubic-bezier(.34,1.56,.64,1);
+}
+
+.focus-actions{
+  width:100%;max-width:400px;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.focus-actions .btn{min-height:56px;font-size:16px;}
+
+/* ===== 9. 底部弹层 / 升级弹窗 / Toast / 撒花 ===== */
+.sheet-mask{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;transition:opacity 240ms;
+}
+.sheet-mask.show{opacity:1;pointer-events:auto;}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:90;
+  max-width:480px;margin:0 auto;
+  background:var(--bg-2);border-top:1px solid var(--line-strong);
+  border-radius:24px 24px 0 0;
+  padding:10px 18px calc(22px + env(safe-area-inset-bottom));
+  max-height:84dvh;overflow-y:auto;
+  transform:translateY(105%);
+  transition:transform 320ms cubic-bezier(.32,.72,0,1);
+}
+.sheet.show{transform:translateY(0);}
+.sheet-handle{
+  width:40px;height:4px;border-radius:999px;
+  background:rgba(255,255,255,.2);margin:0 auto 14px;
+}
+.sheet-title{
+  font-size:18px;font-weight:800;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.chip{
+  padding:8px 12px;border-radius:var(--r-pill);
+  background:var(--bg-3);border:1px solid var(--line);
+  font-size:13px;font-weight:600;color:var(--text-2);
+  transition:transform 100ms,border-color 150ms,background 150ms,color 150ms;
+}
+.chip:active{transform:scale(.94);}
+.chip.active{background:var(--squat-dim);border-color:var(--squat);color:var(--squat);}
+
+/* 升级弹窗 */
+.levelup-modal{
+  position:fixed;inset:0;z-index:110;
+  background:rgba(10,12,16,.88);backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+.levelup-modal.show{display:flex;animation:fadeIn 260ms ease;}
+.levelup-card{
+  position:relative;overflow:hidden;width:100%;max-width:340px;
+  background:var(--bg-2);border:1px solid rgba(204,255,0,.35);
+  border-radius:28px;padding:28px 22px 22px;text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 40px rgba(204,255,0,.2);
+}
+.levelup-rays{
+  position:absolute;top:-60px;left:50%;width:320px;height:320px;margin-left:-160px;
+  background:conic-gradient(from 0deg,transparent 0 20deg,rgba(204,255,0,.14) 20deg 40deg,transparent 40deg 60deg,rgba(0,229,255,.14) 60deg 80deg,transparent 80deg 360deg);
+  animation:spinSlow 12s linear infinite;pointer-events:none;
+}
+.levelup-badge{
+  position:relative;z-index:1;width:92px;height:92px;margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;
+  animation:badgePop 520ms cubic-bezier(.34,1.56,.64,1);
+}
+.levelup-tag{
+  position:relative;z-index:1;display:inline-block;
+  font-size:12px;font-weight:800;letter-spacing:.08em;color:#0F1115;
+  background:var(--grad-energy);padding:4px 12px;border-radius:var(--r-pill);
+}
+.levelup-title{position:relative;z-index:1;font-size:24px;font-weight:800;margin:12px 0 6px;}
+.levelup-sub{position:relative;z-index:1;font-size:14px;color:var(--text-2);margin-bottom:20px;}
+
+/* 撒花 Canvas */
+#confetti{
+  position:fixed;inset:0;z-index:120;pointer-events:none;display:none;
+}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));z-index:130;
+  transform:translate(-50%,-140%);
+  max-width:calc(100vw - 32px);
+  padding:10px 18px;border-radius:var(--r-pill);
+  background:rgba(30,35,44,.95);border:1px solid var(--line-strong);
+  color:#fff;font-size:13px;font-weight:700;text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+  backdrop-filter:blur(12px);
+  transition:transform 260ms cubic-bezier(.34,1.56,.64,1),opacity 220ms;
+  opacity:0;pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1;}
+
+/* ===== 10. Keyframes & 减弱动效 ===== */
+@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes emptyBlink{0%,100%{stroke:rgba(255,255,255,.16)}50%{stroke:rgba(255,107,26,.65)}}
+@keyframes fullGlow{0%,100%{filter:drop-shadow(0 0 10px rgba(204,255,0,.5))}50%{filter:drop-shadow(0 0 22px rgba(0,229,255,.8))}}
+@keyframes numPop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes rippleOut{from{transform:scale(1);opacity:.65}to{transform:scale(1.6);opacity:0}}
+@keyframes floatUp{from{transform:translate(-50%,0) scale(.9);opacity:1}to{transform:translate(-50%,-44px) scale(1.15);opacity:0}}
+@keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes spinFast{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes holdFlash{from{opacity:.55}to{opacity:1}}
+@keyframes cellIn{to{opacity:1;transform:scale(1)}}
+@keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes shimmer{0%{transform:translateX(-100%)}60%,100%{transform:translateX(200%)}}
+@keyframes focusBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes breatheRing{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes countPop{0%{transform:scale(.4);opacity:0}45%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes badgePop{0%{transform:scale(0) rotate(-35deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .bat-wave-1,.bat-wave-2,.focus-layer,.plank-ring-wrap,.levelup-rays,.xp-fill::after,.ring-over.show{animation:none !important;}
+  .page.active{animation:fadeIn 150ms ease;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 顶部栏 -->
+  <header class="topbar" id="topbar">
+    <div class="brand-col">
+      <div class="brand-title">腿抖日记</div>
+      <div class="brand-sub" id="topSub">加载中…</div>
+    </div>
+    <div class="top-actions">
+      <button class="streak-pill tnum" id="streakPill" aria-label="当前连胜">
+        <span id="streakFlame"></span><span id="streakText">0 天</span>
+      </button>
+      <button class="icon-btn" id="goalBtn" aria-label="编辑每日目标"></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Tab1: 今日打卡 ===== -->
+    <section id="tab-today" class="page active">
+      <!-- 能量蓄电池卡 -->
+      <div class="card energy-card">
+        <div class="energy-grid">
+          <!-- 左环：动能 -->
+          <div class="ring-col">
+            <div class="ring-box">
+              <svg class="ring-svg" viewBox="0 0 82 82">
+                <circle class="ring-over squat" id="squatOverRing" cx="41" cy="41" r="39"></circle>
+                <circle class="ring-bg" cx="41" cy="41" r="33"></circle>
+                <circle class="ring-fg squat" id="squatRing" cx="41" cy="41" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-num tnum" id="squatRingNum">0</div>
+                <div class="ring-goal tnum" id="squatRingGoal">/60</div>
+              </div>
+            </div>
+            <div class="ring-label squat">动能 · 深蹲</div>
+          </div>
+
+          <!-- 中间：动态电池 -->
+          <div class="battery-wrap empty" id="batteryWrap" role="button" aria-label="能量电池">
+            <svg class="battery-svg" viewBox="0 0 104 160">
+              <defs>
+                <linearGradient id="energyGrad" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#CCFF00"/>
+                  <stop offset="100%" stop-color="#00E5FF"/>
+                </linearGradient>
+                <clipPath id="batClip">
+                  <rect x="8" y="18" width="88" height="136" rx="15"/>
+                </clipPath>
+              </defs>
+              <!-- 电极帽 -->
+              <rect x="34" y="4" width="36" height="10" rx="4" fill="rgba(255,255,255,.22)"/>
+              <!-- 机身 -->
+              <rect class="bat-shell" x="6" y="16" width="92" height="140" rx="18"/>
+              <!-- 液面 -->
+              <g clip-path="url(#batClip)">
+                <g class="bat-liquid-g" id="batLiquid" style="transform:translateY(144px)">
+                  <path class="bat-wave-2" fill="url(#energyGrad)" d="M0,10 Q24,2 48,10 T96,10 T144,10 T192,10 L192,160 L0,160 Z"/>
+                  <path class="bat-wave-1" fill="url(#energyGrad)" d="M0,10 Q24,18 48,10 T96,10 T144,10 T192,10 L192,160 L0,160 Z"/>
+                </g>
+              </g>
+            </svg>
+            <div class="bat-overlay">
+              <div class="bat-pct tnum" id="batPct">没电了</div>
+              <div class="bat-sub" id="batSub">点我充电</div>
+            </div>
+          </div>
+
+          <!-- 右环：定力 -->
+          <div class="ring-col">
+            <div class="ring-box">
+              <svg class="ring-svg" viewBox="0 0 82 82">
+                <circle class="ring-over plank" id="plankOverRing" cx="41" cy="41" r="39"></circle>
+                <circle class="ring-bg" cx="41" cy="41" r="33"></circle>
+                <circle class="ring-fg plank" id="plankRing" cx="41" cy="41" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-num tnum" id="plankRingNum">0s</div>
+                <div class="ring-goal tnum" id="plankRingGoal">/120s</div>
+              </div>
+            </div>
+            <div class="ring-label plank">定力 · 平板</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 嘴毒文案卡 -->
+      <div class="card roast-card">
+        <div class="roast-icon" id="roastIcon"></div>
+        <div class="roast-text-wrap">
+          <div class="roast-text" id="roastText">今天的电池还空着，第一下最难，点它！</div>
+        </div>
+        <button class="roast-refresh" id="roastRefresh" aria-label="换一句文案"></button>
+      </div>
+
+      <!-- 深蹲计数面板 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="tag-dot squat"></span>深蹲 · 动能</div>
+          <div class="switch" id="rhythmSwitch" role="switch" aria-checked="false">
+            <span>节奏引导</span>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </div>
+        </div>
+
+        <div class="squat-stage">
+          <div class="squat-orb-area" id="squatOrbArea">
+            <div class="squat-deco-2"></div>
+            <div class="squat-deco"></div>
+            <div class="squat-spin"></div>
+            <div class="rhythm-ring" id="rhythmRing"></div>
+            <button class="squat-btn" id="squatBtn" aria-label="深蹲加一">
+              <span class="squat-count tnum" id="squatCount">0</span>
+              <span class="squat-hint" id="squatHint">点我 +1 · 长按连加</span>
+            </button>
+          </div>
+
+          <div class="rhythm-bar" id="rhythmBar">
+            <div class="rhythm-info">
+              <span class="rhythm-phase" id="rhythmPhase">准备中…</span>
+              <span class="tnum" id="rhythmSessionText">本轮 0 次</span>
+            </div>
+            <div class="rhythm-prog-track"><div class="rhythm-prog-fill" id="rhythmProgFill"></div></div>
+          </div>
+        </div>
+
+        <div class="preset-row">
+          <button class="preset-btn tnum" data-add="5">+5</button>
+          <button class="preset-btn tnum" data-add="10">+10</button>
+          <button class="preset-btn tnum" data-add="15">+15</button>
+          <button class="preset-btn undo" id="undoBtn" disabled>↶ 撤销</button>
+        </div>
+      </div>
+
+      <!-- 平板支撑入口卡 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="tag-dot plank"></span>平板支撑 · 定力</div>
+          <span class="tnum" style="font-size:13px;font-weight:700;color:var(--plank)" id="plankTodayRatio">0s / 120s</span>
+        </div>
+        <div class="plank-meta">
+          <span>单次最佳 <strong class="tnum" id="plankBestText">0s</strong></span>
+          <span>今日已完成 <strong class="tnum" id="plankSessionsText">0</strong> 组</span>
+        </div>
+        <button class="btn btn-plank" id="startPlankBtn">
+          <span id="plankPlayIcon"></span>
+          <span>开始支撑 · 进入专注模式</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Tab2: 数据日历 ===== -->
+    <section id="tab-stats" class="page">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-k">🔥 当前连胜</div>
+          <div class="stat-v hot tnum" id="statCurStreak">0 天</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">🏆 最长连胜</div>
+          <div class="stat-v tnum" id="statBestStreak">0 天</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">🦵 累计深蹲</div>
+          <div class="stat-v squat tnum" id="statTotalSquat">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">⏱ 累计平板</div>
+          <div class="stat-v plank tnum" id="statTotalPlank">0s</div>
+        </div>
+      </div>
+
+      <!-- 近 30 天热力图 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">近 30 天打卡热力图</div>
+          <span style="font-size:12px;color:var(--text-2)">点击查看/补录</span>
+        </div>
+        <div class="hm-weekdays">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <div class="hm-grid" id="heatmapGrid"></div>
+        <div class="hm-legend">
+          <div class="hm-scale">
+            <span>少</span>
+            <span class="hm-swatch" style="background:#1A1F27"></span>
+            <span class="hm-swatch" style="background:rgba(204,255,0,.25)"></span>
+            <span class="hm-swatch" style="background:rgba(204,255,0,.55)"></span>
+            <span class="hm-swatch" style="background:#B8F000"></span>
+            <span class="hm-swatch" style="background:var(--grad-energy)"></span>
+            <span>多</span>
+          </div>
+          <span>满电日 ⚡</span>
+        </div>
+      </div>
+
+      <!-- 近 7 天柱状图 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">近 7 天完成度</div>
+          <div class="chart-legend">
+            <span><i class="tag-dot squat"></i>深蹲</span>
+            <span><i class="tag-dot plank"></i>平板</span>
+          </div>
+        </div>
+        <svg class="chart-svg" id="weekChart" viewBox="0 0 320 155"></svg>
+      </div>
+    </section>
+
+    <!-- ===== Tab3: 称号 / 设置 ===== -->
+    <section id="tab-me" class="page">
+      <!-- 等级卡 -->
+      <div class="card level-card">
+        <div class="level-top">
+          <div class="hex-badge">
+            <svg class="hex-frame" viewBox="0 0 68 68">
+              <defs>
+                <linearGradient id="hexGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#CCFF00"/>
+                  <stop offset="100%" stop-color="#00E5FF"/>
+                </linearGradient>
+              </defs>
+              <polygon points="34,3 62,18.5 62,49.5 34,65 6,49.5 6,18.5" fill="rgba(15,17,21,.75)" stroke="url(#hexGrad)" stroke-width="2.5"/>
+            </svg>
+            <div class="hex-icon" id="meLevelIcon"></div>
+          </div>
+          <div>
+            <div class="level-name" id="meLevelName">Lv.1 沙发土豆</div>
+            <div class="level-slogan" id="meLevelSlogan">沙发已经有你的形状了</div>
+          </div>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="meXpFill" style="width:0%"></div></div>
+        <div class="xp-meta tnum">
+          <span id="meXpText">0 XP</span>
+          <span id="meXpTarget">下一级 300 XP</span>
+        </div>
+        <div class="xp-next" id="meXpDiff"></div>
+      </div>
+
+      <!-- 称号墙 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">称号墙</div>
+          <span style="font-size:12px;color:var(--text-2)" id="titleUnlockCount">1 / 8</span>
+        </div>
+        <div class="title-grid" id="titleWall"></div>
+      </div>
+
+      <!-- 成就徽章 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">成就徽章</div>
+          <span style="font-size:12px;color:var(--text-2)" id="achUnlockCount">0 / 10</span>
+        </div>
+        <div class="ach-grid" id="achWall"></div>
+      </div>
+
+      <!-- 设置 -->
+      <div class="set-group-title">每日目标</div>
+      <div class="set-list">
+        <div class="set-row">
+          <div><div class="set-label">每日深蹲目标</div><div class="set-desc">范围 10–500 个</div></div>
+          <div class="stepper">
+            <button class="step-btn" data-set-goal="squat" data-delta="-5">−</button>
+            <span class="step-val tnum" id="setSquatGoal">60 个</span>
+            <button class="step-btn" data-set-goal="squat" data-delta="5">+</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div><div class="set-label">每日平板目标</div><div class="set-desc">范围 20–900 秒</div></div>
+          <div class="stepper">
+            <button class="step-btn" data-set-goal="plank" data-delta="-10">−</button>
+            <span class="step-val tnum" id="setPlankGoal">120s</span>
+            <button class="step-btn" data-set-goal="plank" data-delta="10">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="set-group-title">感官反馈</div>
+      <div class="set-list">
+        <div class="set-row">
+          <div class="set-label">合成音效</div>
+          <div class="switch on" id="setSound"><span class="switch-track"><span class="switch-thumb"></span></span></div>
+        </div>
+        <div class="set-row">
+          <div class="set-label">触觉震动</div>
+          <div class="switch on" id="setVibrate"><span class="switch-track"><span class="switch-thumb"></span></span></div>
+        </div>
+        <div class="set-row">
+          <div><div class="set-label">主音量</div><div class="set-desc tnum" id="setVolText">70%</div></div>
+          <input class="range-input" type="range" id="setVolume" min="0" max="100" value="70">
+        </div>
+      </div>
+
+      <div class="set-group-title">深蹲与平板偏好</div>
+      <div class="set-list">
+        <div class="set-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+          <div class="set-label">节奏引导秒数（下蹲 / 停顿 / 起身）</div>
+          <div class="rhythm-steps">
+            <div class="rhythm-step-box">
+              <span>下蹲</span>
+              <div class="mini-step">
+                <button data-rhythm="down" data-delta="-0.5">−</button>
+                <strong class="tnum" id="rhyDownVal">2s</strong>
+                <button data-rhythm="down" data-delta="0.5">+</button>
+              </div>
+            </div>
+            <div class="rhythm-step-box">
+              <span>底部停</span>
+              <div class="mini-step">
+                <button data-rhythm="hold" data-delta="-0.5">−</button>
+                <strong class="tnum" id="rhyHoldVal">1s</strong>
+                <button data-rhythm="hold" data-delta="0.5">+</button>
+              </div>
+            </div>
+            <div class="rhythm-step-box">
+              <span>起身</span>
+              <div class="mini-step">
+                <button data-rhythm="up" data-delta="-0.5">−</button>
+                <strong class="tnum" id="rhyUpVal">2s</strong>
+                <button data-rhythm="up" data-delta="0.5">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="set-row">
+          <div><div class="set-label">引导时自动计数</div><div class="set-desc">每完成一轮自动 +1</div></div>
+          <div class="switch on" id="setAutoCount"><span class="switch-track"><span class="switch-thumb"></span></span></div>
+        </div>
+        <div class="set-row">
+          <div class="set-label">平板提醒间隔</div>
+          <div class="seg" id="segPlankInt">
+            <button class="seg-btn" data-val="10">10s</button>
+            <button class="seg-btn active" data-val="15">15s</button>
+            <button class="seg-btn" data-val="20">20s</button>
+            <button class="seg-btn" data-val="30">30s</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="set-group-title">个性文案</div>
+      <div class="set-list">
+        <div class="set-row">
+          <div class="set-label">毒舌强度</div>
+          <div class="seg" id="segRoast">
+            <button class="seg-btn" data-val="1">温柔</button>
+            <button class="seg-btn active" data-val="2">正常</button>
+            <button class="seg-btn" data-val="3">毒舌</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div><div class="set-label">昵称</div><div class="set-desc">最多 8 字，用于文案称呼</div></div>
+          <input class="text-input" id="setNickname" maxlength="8" placeholder="未设置">
+        </div>
+      </div>
+
+      <div class="set-group-title">数据管理</div>
+      <div class="set-list">
+        <div class="set-row">
+          <div><div class="set-label">导出数据备份</div><div class="set-desc">卸载前请先导出 JSON 或复制保存</div></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-ghost" style="min-height:38px;padding:0 12px;font-size:13px;" id="exportBtn">下载</button>
+            <button class="btn btn-ghost" style="min-height:38px;padding:0 12px;font-size:13px;" id="copyExportBtn">复制</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div><div class="set-label">导入数据备份</div><div class="set-desc">选择文件或粘贴 JSON 覆盖</div></div>
+          <button class="btn btn-ghost" style="min-height:38px;padding:0 14px;font-size:13px;" id="importBtn">导入</button>
+        </div>
+        <div class="set-row">
+          <div><div class="set-label" style="color:var(--danger)">重置所有数据</div><div class="set-desc">清空全部打卡与成就，不可恢复</div></div>
+          <button class="btn btn-danger" style="min-height:38px;padding:0 14px;font-size:13px;" id="resetBtn">重置</button>
+        </div>
+      </div>
+
+      <div class="set-list" style="margin-bottom:20px;">
+        <div class="set-row">
+          <div>
+            <div class="set-label">关于《腿抖日记》</div>
+            <div class="set-desc">Core & Iron Legs · 腿在抖，脂肪在哭</div>
+          </div>
+          <span class="tnum" style="font-size:12px;color:var(--text-3)">v1.0.0</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部毛玻璃导航 -->
+  <div class="tabbar-wrap">
+    <nav class="tabbar" id="tabbar" aria-label="主导航">
+      <div class="tab-slider" id="tabSlider"></div>
+      <button class="tab-item active" data-tab="today">
+        <span class="tab-dot" id="todayDot"></span>
+        <span class="tab-ico" data-ico="bolt"></span>
+        <span>今日打卡</span>
+      </button>
+      <button class="tab-item" data-tab="stats">
+        <span class="tab-ico" data-ico="calendar"></span>
+        <span>数据日历</span>
+      </button>
+      <button class="tab-item" data-tab="me">
+        <span class="tab-ico" data-ico="medal"></span>
+        <span>称号</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- 平板专注模式全屏层 -->
+<div class="focus-layer" id="focusLayer" aria-hidden="true">
+  <div class="focus-top">
+    <span class="focus-badge">平板专注模式</span>
+    <button class="focus-close" id="focusCloseBtn" aria-label="结束平板支撑"></button>
+  </div>
+  <div class="focus-center">
+    <div class="focus-cheer">
+      <div class="cheer-bubble" id="cheerBubble">咬住！别塌腰！</div>
+    </div>
+    <div class="plank-ring-wrap">
+      <div class="plank-burst" id="plankBurst"></div>
+      <svg class="plank-ring-svg" viewBox="0 0 264 264">
+        <defs>
+          <linearGradient id="plankFocusGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#CCFF00"/>
+            <stop offset="100%" stop-color="#00E5FF"/>
+          </linearGradient>
+          <clipPath id="plankCircleClip">
+            <circle cx="132" cy="132" r="108"/>
+          </clipPath>
+        </defs>
+        <!-- 内部波浪 -->
+        <circle cx="132" cy="132" r="108" fill="rgba(10,20,28,.6)"/>
+        <g clip-path="url(#plankCircleClip)">
+          <g id="plankWaveGroup" style="transform:translateY(240px);transition:transform 500ms linear">
+            <path class="bat-wave-2" fill="rgba(0,229,255,.22)" d="M0,12 Q54,0 108,12 T216,12 T324,12 T432,12 L432,260 L0,260 Z"/>
+            <path class="bat-wave-1" fill="rgba(0,229,255,.32)" d="M0,12 Q54,24 108,12 T216,12 T324,12 T432,12 L432,260 L0,260 Z"/>
+          </g>
+        </g>
+        <!-- 外圈进度 -->
+        <circle cx="132" cy="132" r="120" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="8"/>
+        <circle id="plankFocusRing" cx="132" cy="132" r="120" fill="none" stroke="#00E5FF" stroke-width="8"
+                stroke-linecap="round" transform="rotate(-90 132 132)"
+                stroke-dasharray="753.98" stroke-dashoffset="753.98"/>
+        <!-- 超额第二圈 -->
+        <circle id="plankOverFocusRing" cx="132" cy="132" r="129" fill="none" stroke="#CCFF00" stroke-width="2.5"
+                stroke-linecap="round" transform="rotate(-90 132 132)"
+                stroke-dasharray="810.53" stroke-dashoffset="810.53" opacity="0"/>
+      </svg>
+      <div class="plank-time-box">
+        <div class="plank-timer tnum" id="plankTimer">00:00.0</div>
+        <div class="plank-sub tnum" id="plankTimerSub">目标 120s · 0%</div>
+      </div>
+    </div>
+    <div class="plank-breath" id="plankBreath">吸气…</div>
+  </div>
+  <div class="focus-actions">
+    <button class="btn btn-ghost" id="plankPauseBtn">❚❚ 暂停</button>
+    <button class="btn btn-primary" id="plankStopBtn">■ 结束</button>
+  </div>
+</div>
+
+<!-- 倒计时遮罩 -->
+<div class="countdown-overlay" id="countdownOverlay">
+  <div class="countdown-num tnum" id="countdownNum">3</div>
+</div>
+
+<!-- 通用底部弹层 -->
+<div class="sheet-mask" id="sheetMask"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="sheet-handle"></div>
+  <div id="sheetBody"></div>
+</div>
+
+<!-- 升级弹窗 -->
+<div class="levelup-modal" id="levelupModal">
+  <div class="levelup-card">
+    <div class="levelup-rays"></div>
+    <div class="levelup-badge" id="luBadge"></div>
+    <div class="levelup-tag" id="luTag">LEVEL UP</div>
+    <div class="levelup-title" id="luTitle">铁腿初级生</div>
+    <div class="levelup-sub" id="luSub">膝盖开始认识你了</div>
+    <button class="btn btn-primary" style="width:100%;position:relative;z-index:1;" id="luCloseBtn">收下封号</button>
+  </div>
+</div>
+
+<!-- 撒花 Canvas 与 Toast -->
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+/* ===== 0. 常量 & 内联 SVG 图标 ===== */
+const STORAGE_KEY = 'legshake_diary_v1';
+const VALID_MIN_SQUAT = 10;
+const VALID_MIN_PLANK = 30;
+const MAX_SQUAT_DAY = 9999;
+const MAX_PLANK_DAY = 86400;
+const RING_C = 2 * Math.PI * 33; // 207.345
+
+const ICONS = {
+  bolt: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  boltSolid: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  medal: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M8.5 8.5L6 2h12l-2.5 6.5"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2c.6 3.2-1.8 5.2-1.8 7.5 0 1.4 1 2.5 2.3 2.5 1.8 0 2.7-1.6 2.5-3.4 2.5 1.6 4 4.3 4 7.1A7 7 0 0 1 5 15.7c0-4.2 3-7.8 7-13.7z"/></svg>',
+  target: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
+  play: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+  close: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  lv1: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 11h20v6H2z"/><path d="M5 17v3M19 17v3"/></svg>',
+  lv2: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v8H7z"/><path d="M5 12h14v3H5z"/><path d="M12 15v5M8 20h8"/></svg>',
+  lv3: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v7l-3 5v6h4v-5l2-3 2 3v5h4v-6l-3-5V3z"/></svg>',
+  lv4: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>',
+  lv5: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19h12M9 19l3-13 3 13M5 6h14M12 3v3"/></svg>',
+  lv6: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h5v-4h5v-4h6V8"/></svg>',
+  lv7: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8"/></svg>',
+  lv8: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18l-2-10-4 4-3-7-3 7-4-4-2 10z"/></svg>'
+};
+
+const LEVELS = [
+  { lv:1, name:'沙发土豆', xp:0, slogan:'沙发已经有你的形状了', icon:'lv1', hidden:false },
+  { lv:2, name:'办公椅逃犯', xp:300, slogan:'你成功越狱了半个屁股', icon:'lv2', hidden:false },
+  { lv:3, name:'铁腿初级生', xp:1200, slogan:'膝盖开始认识你了', icon:'lv3', hidden:false },
+  { lv:4, name:'核心防爆盾', xp:3000, slogan:'肚子一拳下去手会疼', icon:'lv4', hidden:false },
+  { lv:5, name:'人形千斤顶', xp:6000, slogan:'能顶车，也能顶住诱惑', icon:'lv5', hidden:false },
+  { lv:6, name:'楼梯粉碎机', xp:12000, slogan:'电梯：你礼貌吗？', icon:'lv6', hidden:true },
+  { lv:7, name:'地心引力叛徒', xp:25000, slogan:'牛顿看了都沉默', icon:'lv7', hidden:true },
+  { lv:8, name:'钢铁下盘·传说', xp:50000, slogan:'你本身就是健身房', icon:'lv8', hidden:true }
+];
+
+const ACHIEVEMENTS = [
+  { id:'first_blood', name:'第一滴汗', emoji:'💧', desc:'完成首次任意打卡' },
+  { id:'full_charge', name:'首次满电', emoji:'⚡', desc:'首次单日深蹲与平板双达标' },
+  { id:'streak_3', name:'三天不躺', emoji:'🔥', desc:'连续有效打卡 3 天' },
+  { id:'streak_7', name:'一周铁人', emoji:'🛡️', desc:'连续有效打卡 7 天' },
+  { id:'streak_30', name:'月度狠人', emoji:'👑', desc:'连续有效打卡 30 天' },
+  { id:'squat_100_day', name:'百蹲日', emoji:'🦵', desc:'单日深蹲达到 100 个' },
+  { id:'plank_5min', name:'五分钟石像', emoji:'🗿', desc:'单次平板支撑达到 300 秒' },
+  { id:'night_owl', name:'夜猫健身', emoji:'🦉', desc:'23:00 后完成打卡' },
+  { id:'early_bird', name:'闻鸡起蹲', emoji:'🐓', desc:'7:00 前完成打卡' },
+  { id:'comeback', name:'浪子回头', emoji:'🚀', desc:'断签 ≥ 3 天后重新打卡' }
+];
+
+const MOODS = ['🔥燃爆了','😵腿废了','🥲勉强完成','😤报复性训练','🛌被床封印','🍗吃多了来赎罪','🧘佛系打卡','💀明天下不了楼'];
+const WEEK_CN = ['周日','周一','周二','周三','周四','周五','周六'];
+const HEAT_LABELS = ['躺平','热身','来劲','猛干','满电'];
+
+/* ===== 1. 工具函数 ===== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isNative = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+
+// 本地时区日期 key（绝不用 toISOString）
+function dayKey(d = new Date()){
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function parseDayKey(key){
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function addDays(d, offset){
+  const nd = new Date(d.getFullYear(), d.getMonth(), d.getDate() + offset);
+  return nd;
+}
+function diffDays(keyA, keyB){
+  const a = parseDayKey(keyA), b = parseDayKey(keyB);
+  return Math.round((a - b) / 86400000);
+}
+function fmtDateCN(key){
+  const d = parseDayKey(key);
+  return `${d.getMonth() + 1}月${d.getDate()}日 ${WEEK_CN[d.getDay()]}`;
+}
+function fmtSecShort(sec){
+  sec = Math.max(0, Math.floor(sec));
+  if(sec < 60) return `${sec}s`;
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  if(h > 0) return `${h}h${m}m`;
+  return s ? `${m}m${s}s` : `${m}m`;
+}
+function fmtSecMin(sec){
+  sec = Math.max(0, Math.floor(sec));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m > 0 ? `${m}分${String(s).padStart(2, '0')}秒` : `${s}秒`;
+}
+function fmtTimer(ms){
+  const totalTenth = Math.floor(Math.max(0, ms) / 100);
+  const tenth = totalTenth % 10;
+  const totalSec = Math.floor(totalTenth / 10);
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${tenth}`;
+}
+function seededIndex(seedStr, len){
+  let h = 2166136261;
+  for(let i = 0; i < seedStr.length; i++){
+    h ^= seedStr.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h) % len;
+}
+function debounce(fn, wait){
+  let t = null;
+  const d = (...args) => { clearTimeout(t); t = setTimeout(() => { t = null; fn(...args); }, wait); };
+  d.flush = () => { if(t){ clearTimeout(t); t = null; fn(); } };
+  return d;
+}
+
+/* ===== 2. Store（持久化与迁移） ===== */
+function defaultState(){
+  const now = Date.now();
+  return {
+    version: 1,
+    createdAt: now,
+    settings: {
+      goals: { squat: 60, plank: 120 },
+      sound: true,
+      vibrate: true,
+      volume: 70,
+      rhythm: { down: 2, hold: 1, up: 2, autoCount: true },
+      plankInterval: 15,
+      roastLevel: 2,
+      nickname: ''
+    },
+    days: {},
+    stats: { bestPlank: 0, longestStreak: 0 },
+    levels: { '1': now },
+    achievements: {},
+    session: null
+  };
+}
+
+let state = defaultState();
+let currentTodayKey = dayKey();
+let lastSessionFullCharge = false;
+
+const Store = {
+  load(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw){ state = defaultState(); this.saveNow(); return; }
+      const parsed = JSON.parse(raw);
+      if(!parsed || typeof parsed !== 'object' || typeof parsed.days !== 'object'){
+        throw new Error('结构异常');
+      }
+      const def = defaultState();
+      state = {
+        ...def,
+        ...parsed,
+        settings: {
+          ...def.settings,
+          ...(parsed.settings || {}),
+          goals: { ...def.settings.goals, ...(parsed.settings && parsed.settings.goals || {}) },
+          rhythm: { ...def.settings.rhythm, ...(parsed.settings && parsed.settings.rhythm || {}) }
+        },
+        stats: { ...def.stats, ...(parsed.stats || {}) },
+        levels: { '1': def.createdAt, ...(parsed.levels || {}) },
+        achievements: { ...(parsed.achievements || {}) },
+        days: parsed.days || {}
+      };
+    }catch(e){
+      try{
+        const bad = localStorage.getItem(STORAGE_KEY);
+        if(bad) localStorage.setItem(`legshake_diary_backup_${Date.now()}`, bad);
+      }catch(_){}
+      state = defaultState();
+      this.saveNow();
+      setTimeout(() => FX.toast('本地数据异常，已备份并重置为初始状态'), 400);
+    }
+  },
+  saveNow(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(_){}
+  },
+  save: debounce(() => Store.saveNow(), 300),
+  ensureDay(key){
+    if(!state.days[key]){
+      state.days[key] = {
+        squats: 0,
+        plankSec: 0,
+        plankSessions: 0,
+        plankBest: 0,
+        goal: { ...state.settings.goals },
+        mood: '',
+        note: '',
+        celebrated: false,
+        firstAt: null,
+        lastAt: null
+      };
+    }
+    return state.days[key];
+  },
+  getDay(key){
+    return state.days[key] || {
+      squats: 0, plankSec: 0, plankSessions: 0, plankBest: 0,
+      goal: { ...state.settings.goals }, mood: '', note: '', celebrated: false
+    };
+  },
+  updateDay(key, mutator, opts = {}){
+    const prev = {
+      level: Calc.level().lv,
+      day: { ...this.getDay(key) },
+      charge: Calc.charge(this.getDay(key)),
+      gapBefore: Calc.gapDays(key),
+      hadTodayActivity: (this.getDay(key).squats > 0 || this.getDay(key).plankSec > 0)
+    };
+    const d = this.ensureDay(key);
+    mutator(d);
+    d.squats = clamp(Math.round(d.squats || 0), 0, MAX_SQUAT_DAY);
+    d.plankSec = clamp(Math.round(d.plankSec || 0), 0, MAX_PLANK_DAY);
+    const now = Date.now();
+    if((d.squats > 0 || d.plankSec > 0) && !d.firstAt) d.firstAt = now;
+    if(!opts.silentMeta) d.lastAt = now;
+    // 更新最长连胜缓存
+    const bestS = Calc.longestStreak();
+    if(bestS > state.stats.longestStreak) state.stats.longestStreak = bestS;
+    if(d.plankBest > state.stats.bestPlank) state.stats.bestPlank = d.plankBest;
+    this.save();
+    Progress.afterChange(key, prev, opts);
+  },
+  exportJSON(){
+    return JSON.stringify(state, null, 2);
+  },
+  importJSON(text){
+    const parsed = JSON.parse(text);
+    if(!parsed || typeof parsed !== 'object' || typeof parsed.version !== 'number' || !parsed.days || typeof parsed.days !== 'object'){
+      throw new Error('这不是腿抖日记的备份');
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+    this.load();
+    renderAll();
+  }
+};
+
+/* ===== 3. Calc（汇总、XP、等级、连胜、热力） ===== */
+const Calc = {
+  isValidDay(d){
+    return !!(d && (d.squats >= VALID_MIN_SQUAT || d.plankSec >= VALID_MIN_PLANK));
+  },
+  charge(d){
+    const g = (d && d.goal) || state.settings.goals;
+    const sq = Math.min((d.squats || 0) / Math.max(1, g.squat), 1);
+    const pl = Math.min((d.plankSec || 0) / Math.max(1, g.plank), 1);
+    return (sq + pl) / 2;
+  },
+  heatLevel(d){
+    if(!d || (d.squats === 0 && d.plankSec === 0)) return 0;
+    const s = this.charge(d);
+    if(s >= 1) return 4;
+    if(s >= 0.7) return 3;
+    if(s >= 0.35) return 2;
+    return 1;
+  },
+  totals(){
+    let squats = 0, plankSec = 0, bestPlank = state.stats.bestPlank || 0;
+    for(const k in state.days){
+      const d = state.days[k];
+      squats += d.squats || 0;
+      plankSec += d.plankSec || 0;
+      if((d.plankBest || 0) > bestPlank) bestPlank = d.plankBest;
+    }
+    const xp = Math.floor(squats + plankSec * 0.5);
+    return { squats, plankSec, xp, bestPlank };
+  },
+  level(xpVal){
+    const xp = xpVal !== undefined ? xpVal : this.totals().xp;
+    let cur = LEVELS[0];
+    for(const l of LEVELS){ if(xp >= l.xp) cur = l; else break; }
+    const next = LEVELS.find(l => l.lv === cur.lv + 1) || null;
+    return { ...cur, minXp: cur.xp, xp, next };
+  },
+  currentStreak(){
+    const today = dayKey();
+    let cur = parseDayKey(today);
+    let count = 0;
+    if(!this.isValidDay(state.days[today])){
+      cur = addDays(cur, -1);
+    }
+    while(true){
+      const k = dayKey(cur);
+      if(this.isValidDay(state.days[k])){
+        count++;
+        cur = addDays(cur, -1);
+      }else break;
+    }
+    return count;
+  },
+  longestStreak(){
+    const keys = Object.keys(state.days).filter(k => this.isValidDay(state.days[k])).sort();
+    let best = 0, run = 0, prev = null;
+    for(const k of keys){
+      if(prev && diffDays(k, prev) === 1) run++;
+      else run = 1;
+      if(run > best) best = run;
+      prev = k;
+    }
+    return Math.max(best, state.stats.longestStreak || 0);
+  },
+  // 距离上一次有效打卡的断签天数（排除 refKey 本身）
+  gapDays(refKey = dayKey()){
+    const keys = Object.keys(state.days).filter(k => k < refKey && this.isValidDay(state.days[k])).sort();
+    if(!keys.length) return 0;
+    const last = keys[keys.length - 1];
+    return Math.max(0, diffDays(refKey, last) - 1);
+  }
+};
+
+/* ===== 4. AudioEngine（Web Audio 合成音效） ===== */
+const AudioEngine = {
+  ctx: null,
+  master: null,
+  unlock(){
+    if(!this.ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.connect(this.ctx.destination);
+      this.syncVolume();
+    }
+    if(this.ctx && this.ctx.state === 'suspended'){
+      this.ctx.resume().catch(() => {});
+    }
+  },
+  syncVolume(){
+    if(this.master && this.ctx){
+      const v = clamp((state.settings.volume ?? 70) / 100, 0, 1);
+      this.master.gain.setValueAtTime(v, this.ctx.currentTime);
+    }
+  },
+  tone({ freq, freqEnd, type = 'sine', dur = 0.08, vol = 0.25, delay = 0, attack = 0.005 }){
+    if(!state.settings.sound) return;
+    this.unlock();
+    if(!this.ctx) return;
+    const now = this.ctx.currentTime + delay;
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if(freqEnd) osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + dur);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(vol, now + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g);
+    g.connect(this.master);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  },
+  noise(dur = 0.12, vol = 0.08, delay = 0){
+    if(!state.settings.sound) return;
+    this.unlock();
+    if(!this.ctx) return;
+    const now = this.ctx.currentTime + delay;
+    const len = Math.floor(this.ctx.sampleRate * dur);
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for(let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    src.connect(g);
+    g.connect(this.master);
+    src.start(now);
+  },
+  tick(combo = 0){
+    const freq = 1200 + (combo % 10) * 40;
+    this.tone({ freq, type: 'triangle', dur: 0.04, vol: 0.25 });
+  },
+  pop(){ this.tone({ freq: 600, freqEnd: 900, type: 'sine', dur: 0.09, vol: 0.26 }); },
+  beep(final = false){
+    this.tone({ freq: final ? 1320 : 880, type: 'square', dur: final ? 0.16 : 0.08, vol: 0.14 });
+  },
+  rhythm(phase){
+    if(phase === 'DOWN') this.tone({ freq: 660, freqEnd: 440, dur: 0.26, vol: 0.2 });
+    else if(phase === 'HOLD') this.tone({ freq: 520, dur: 0.12, vol: 0.18 });
+    else if(phase === 'UP') this.tone({ freq: 440, freqEnd: 880, dur: 0.26, vol: 0.22 });
+  },
+  chime(){
+    this.tone({ freq: 880, dur: 0.4, vol: 0.15 });
+    this.tone({ freq: 1320, dur: 0.42, vol: 0.13, delay: 0.03 });
+  },
+  start(){
+    [523.25, 659.25, 783.99].forEach((f, i) => this.tone({ freq: f, dur: 0.1, vol: 0.22, delay: i * 0.09 }));
+  },
+  success(){
+    this.tone({ freq: 659.25, dur: 0.12, vol: 0.24 });
+    this.tone({ freq: 987.77, dur: 0.22, vol: 0.26, delay: 0.11 });
+  },
+  fullCharge(){
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      this.tone({ freq: f, dur: i === 3 ? 0.42 : 0.1, vol: 0.25, delay: i * 0.08 });
+    });
+    this.noise(0.14, 0.07, 0.24);
+  },
+  levelup(){
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      this.tone({ freq: f, dur: 0.12, vol: 0.24, delay: i * 0.07 });
+    });
+    [523.25, 659.25, 783.99].forEach(f => this.tone({ freq: f, dur: 0.6, vol: 0.18, delay: 0.28 }));
+  },
+  error(){ this.tone({ freq: 200, type: 'sawtooth', dur: 0.12, vol: 0.1 }); }
+};
+
+/* ===== 5. Haptics（震动封装） ===== */
+const Haptics = {
+  PRESETS: {
+    light: 10, tap: 12, medium: 30,
+    success: [30, 40, 30], plankTick: 60,
+    milestone: [40, 60, 40], levelup: [50, 50, 50, 50, 120]
+  },
+  fire(keyOrPattern){
+    if(!state.settings.vibrate) return;
+    const pat = typeof keyOrPattern === 'string' ? (this.PRESETS[keyOrPattern] ?? 12) : keyOrPattern;
+    try{
+      const capH = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+      if(isNative() && capH){
+        if(typeof pat === 'number'){
+          if(pat <= 15 && capH.impact) capH.impact({ style: 'LIGHT' }).catch(() => {});
+          else if(capH.vibrate) capH.vibrate({ duration: pat }).catch(() => {});
+        }else if(Array.isArray(pat) && capH.vibrate){
+          capH.vibrate({ duration: pat[0] || 40 }).catch(() => {});
+        }
+        return;
+      }
+      if(navigator.vibrate) navigator.vibrate(pat);
+    }catch(_){}
+  }
+};
+
+/* ===== 6. 嘴毒文案系统 ===== */
+const COPY_POOL = {
+  justDone: [
+    { t:'腿在抖，但脂肪在哭！', lv:2 },
+    { t:'这一下，是对卡路里的物理超度。', lv:2 },
+    { t:'你刚刚又把沙发甩远了一米。', lv:1 },
+    { t:'膝盖：我还行。脂肪：我不行了。', lv:2 },
+    { t:'恭喜{name}，你的屁股正在升级为 Pro 版。', lv:3 },
+    { t:'很好，大腿肌肉正在写表扬信。', lv:1 }
+  ],
+  fullCharge: [
+    { t:'⚡ 电池已满！今天的你可以合法躺平了。', lv:1 },
+    { t:'满电达成！腹肌和大腿正在击掌。', lv:1 },
+    { t:'今日 KPI 完成，脂肪已提交辞职信。', lv:2 },
+    { t:'你现在的状态：插电即可发光。', lv:2 },
+    { t:'满电收工！明天走路带风，下楼扶墙。', lv:3 }
+  ],
+  streak: [
+    { t:'连续 {n} 天，你的膝盖和腹肌正在开庆功宴。', lv:1 },
+    { t:'{n} 天不断！沙发开始怀疑人生了。', lv:2 },
+    { t:'第 {n} 天，懒惰已经找不到你的家庭住址。', lv:2 },
+    { t:'坚持 {n} 天，你已经是小区里最难被推倒的人。', lv:3 }
+  ],
+  streakX: {
+    3: '三天不躺，有点东西！继续保持这股狠劲。',
+    7: '一周铁人！床垫已申请调岗。',
+    14: '两周了，你的腿已经有自己的想法。',
+    30: '三十天！建议给自己颁发一个“钢铁下盘”锦旗。'
+  },
+  broken: [
+    { t:'床垫把你封印了吗？快做 10 个深蹲解封。', lv:2 },
+    { t:'已经 {gap} 天没见你了，你的大腿正在悄悄发面。', lv:3 },
+    { t:'沙发：谢谢你这几天的陪伴，我很温暖。', lv:2 },
+    { t:'你的连胜纪录在风中哭泣，10 个深蹲就能扶它起来。', lv:1 },
+    { t:'偷懒检测：⚠️ 发现一只野生躺平用户。', lv:3 }
+  ],
+  comeback: [
+    { t:'欢迎回来！脂肪以为你不会回来了，它们太天真了。', lv:2 },
+    { t:'浪子回头金不换，深蹲一个顶十个。', lv:1 },
+    { t:'终于破除床垫封印了，这次别再失踪啦。', lv:2 }
+  ],
+  lazyNight: [
+    { t:'都 {time} 了，电量才 {pct}%，你是打算让电池过夜饿着吗？', lv:3 },
+    { t:'睡前 {left} 个深蹲，梦里都是马甲线。', lv:1 },
+    { t:'再不练，今天就要被记成“躺平日”了。', lv:2 }
+  ],
+  halfway: [
+    { t:'电量 {pct}%，再来 {left} 个深蹲离满电更近一步。', lv:1 },
+    { t:'半程了，别停，你的腿只是在假装很累。', lv:2 },
+    { t:'差一点点，就差你那不想动的倔强。', lv:3 }
+  ],
+  morning: [
+    { t:'早起蹲一蹲，一天腰不疼。', lv:1 },
+    { t:'晨间充电，今天的你比咖啡更提神。', lv:1 },
+    { t:'大清早就开工，脂肪还在睡懒觉就被你偷家了。', lv:2 }
+  ],
+  idle: [
+    { t:'今天的电池还空着，第一下最难，点它！', lv:1 },
+    { t:'准备好让大腿开始抖了吗？', lv:2 },
+    { t:'平板支撑 60 秒 = 人生暂停 60 秒，很划算。', lv:2 },
+    { t:'别盯着屏幕看了，屏幕不会帮你长腹肌。', lv:3 }
+  ],
+  plankCheer: [
+    { t:'咬住！别塌腰！', lv:2 },
+    { t:'屁股别撅！你又不是滑梯。', lv:3 },
+    { t:'呼吸！你不是在憋气潜水。', lv:2 },
+    { t:'核心收紧，想象有人要挠你痒痒。', lv:1 },
+    { t:'手肘发抖是正常的，那是力量在加载。', lv:1 },
+    { t:'再撑一下，脂肪正在融化中…', lv:1 },
+    { t:'你现在就是一块会呼吸的钢板。', lv:2 },
+    { t:'坚持住，地板会为你骄傲的。', lv:1 }
+  ],
+  dayReview: [
+    '这天你和床签了一天的合同',
+    '象征性动了动，聊胜于无',
+    '认真了，但没完全认真',
+    '差一口气满电，可惜了',
+    '满电日！这天的你闪闪发光'
+  ]
+};
+
+const Copy = {
+  recent: [],
+  format(tpl, extra = {}){
+    const d = Store.getDay(currentTodayKey);
+    const goal = d.goal || state.settings.goals;
+    const now = new Date();
+    const vars = {
+      n: Calc.currentStreak(),
+      gap: Math.max(1, Calc.gapDays(currentTodayKey)),
+      left: Math.max(0, goal.squat - d.squats),
+      pct: Math.round(Calc.charge(d) * 100),
+      time: `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`,
+      name: state.settings.nickname ? ` ${state.settings.nickname}` : '',
+      ...extra
+    };
+    return tpl.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ''));
+  },
+  detectScene(forceJustDone = false){
+    const d = Store.getDay(currentTodayKey);
+    const ch = Calc.charge(d);
+    const streak = Calc.currentStreak();
+    const gap = Calc.gapDays(currentTodayKey);
+    const hr = new Date().getHours();
+    if(lastSessionFullCharge && ch >= 1) return 'fullCharge';
+    if(forceJustDone) return 'justDone';
+    if(d.squats > 0 || d.plankSec > 0){
+      if(gap >= 2 && !this._comebackShown){ this._comebackShown = true; return 'comeback'; }
+      if(ch >= 1) return 'fullCharge';
+      if(hr >= 21 && ch < 0.5) return 'lazyNight';
+      if(ch >= 0.3) return 'halfway';
+      if([3,7,14,30].includes(streak)) return 'streakX';
+      if(streak >= 2) return 'streak';
+      return 'justDone';
+    }
+    if(gap >= 1) return 'broken';
+    if([3,7,14,30].includes(streak)) return 'streakX';
+    if(streak >= 2) return 'streak';
+    if(hr >= 21) return 'lazyNight';
+    if(hr >= 5 && hr <= 10) return 'morning';
+    return 'idle';
+  },
+  pick(sceneKey, extra = {}){
+    if(sceneKey === 'streakX'){
+      const s = Calc.currentStreak();
+      const hit = COPY_POOL.streakX[s];
+      if(hit) return this.format(hit, extra);
+      sceneKey = 'streak';
+    }
+    const pool = COPY_POOL[sceneKey] || COPY_POOL.idle;
+    const lv = state.settings.roastLevel || 2;
+    let candidates = [];
+    pool.forEach(item => {
+      if(lv === 1 && item.lv <= 1) candidates.push(item.t);
+      else if(lv === 2 && item.lv <= 2) candidates.push(item.t);
+      else if(lv === 3){
+        candidates.push(item.t);
+        if(item.lv === 3) candidates.push(item.t); // 3 级权重 ×2
+      }
+    });
+    if(!candidates.length) candidates = pool.map(i => i.t);
+    const fresh = candidates.filter(t => !this.recent.includes(t));
+    const list = fresh.length ? fresh : candidates;
+    const chosen = list[Math.floor(Math.random() * list.length)];
+    this.recent.push(chosen);
+    if(this.recent.length > 3) this.recent.shift();
+    return this.format(chosen, extra);
+  },
+  showRoast(sceneKey, animate = true){
+    const text = this.pick(sceneKey || this.detectScene());
+    const el = $('#roastText');
+    if(!animate){ el.textContent = text; return; }
+    el.classList.add('out');
+    setTimeout(() => {
+      el.textContent = text;
+      el.classList.remove('out');
+      el.classList.add('in');
+      requestAnimationFrame(() => el.classList.remove('in'));
+    }, 180);
+  }
+};
+
+/* ===== 7. FX（撒花、涟漪、飘字、Toast） ===== */
+const FX = {
+  toastQueue: [],
+  toastBusy: false,
+  toast(msg){
+    this.toastQueue.push(msg);
+    if(!this.toastBusy) this._nextToast();
+  },
+  _nextToast(){
+    if(!this.toastQueue.length){ this.toastBusy = false; return; }
+    this.toastBusy = true;
+    const el = $('#toast');
+    el.textContent = this.toastQueue.shift();
+    el.classList.add('show');
+    setTimeout(() => {
+      el.classList.remove('show');
+      setTimeout(() => this._nextToast(), 260);
+    }, 2200);
+  },
+  ripple(parent){
+    const r = document.createElement('div');
+    r.className = 'ripple';
+    parent.appendChild(r);
+    setTimeout(() => r.remove(), 520);
+  },
+  floatText(parent, text){
+    const f = document.createElement('div');
+    f.className = 'float-num tnum';
+    f.textContent = text;
+    f.style.left = `${50 + (Math.random() * 24 - 12)}%`;
+    f.style.top = '18%';
+    parent.appendChild(f);
+    setTimeout(() => f.remove(), 720);
+  },
+  confetti(count = 140, originEl = null){
+    if(prefersReducedMotion()) return;
+    const canvas = $('#confetti');
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth, h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    canvas.style.display = 'block';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    let ox = w / 2, oy = h * 0.28;
+    if(originEl){
+      const rect = originEl.getBoundingClientRect();
+      if(rect.width > 0){ ox = rect.left + rect.width / 2; oy = rect.top + rect.height * 0.4; }
+    }
+    const colors = ['#CCFF00', '#00E5FF', '#FF6B1A', '#FFFFFF'];
+    const parts = [];
+    for(let i = 0; i < count; i++){
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+      const speed = 5 + Math.random() * 11;
+      parts.push({
+        x: ox + (Math.random() - 0.5) * 24,
+        y: oy + (Math.random() - 0.5) * 24,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 2,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.25,
+        size: 6 + Math.random() * 4,
+        color: colors[i % colors.length],
+        shape: i % 3,
+        life: 0,
+        maxLife: 110 + Math.random() * 55
+      });
+    }
+    if(this._confRaf) cancelAnimationFrame(this._confRaf);
+    const step = () => {
+      if(document.hidden){ this._confRaf = requestAnimationFrame(step); return; }
+      ctx.clearRect(0, 0, w, h);
+      let alive = 0;
+      for(const p of parts){
+        p.life++;
+        if(p.life > p.maxLife) continue;
+        alive++;
+        p.vy += 0.25;
+        p.vx *= 0.99;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        const alpha = p.life > p.maxLife * 0.7 ? 1 - (p.life - p.maxLife * 0.7) / (p.maxLife * 0.3) : 1;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if(p.shape === 0) ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+        else if(p.shape === 1){ ctx.beginPath(); ctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2); ctx.fill(); }
+        else { ctx.beginPath(); ctx.moveTo(0, -p.size / 2); ctx.lineTo(p.size / 2, p.size / 2); ctx.lineTo(-p.size / 2, p.size / 2); ctx.closePath(); ctx.fill(); }
+        ctx.restore();
+      }
+      if(alive > 0) this._confRaf = requestAnimationFrame(step);
+      else { ctx.clearRect(0, 0, w, h); canvas.style.display = 'none'; this._confRaf = null; }
+    };
+    this._confRaf = requestAnimationFrame(step);
+  }
+};
+
+/* ===== 8. UI 渲染 ===== */
+function renderHeader(){
+  const lv = Calc.level();
+  $('#topSub').textContent = `${fmtDateCN(currentTodayKey)} · Lv.${lv.lv} ${lv.name}`;
+  const streak = Calc.currentStreak();
+  const pill = $('#streakPill');
+  pill.classList.toggle('active', streak > 0);
+  $('#streakText').textContent = `${streak} 天`;
+  const d = Store.getDay(currentTodayKey);
+  $('#todayDot').classList.toggle('show', !Calc.isValidDay(d));
+}
+
+function renderBattery(){
+  const d = Store.getDay(currentTodayKey);
+  const g = d.goal || state.settings.goals;
+  const sqRatio = d.squats / Math.max(1, g.squat);
+  const plRatio = d.plankSec / Math.max(1, g.plank);
+  const charge = Calc.charge(d);
+  const pct = Math.round(charge * 100);
+
+  // 左环
+  $('#squatRing').style.strokeDashoffset = RING_C * (1 - Math.min(sqRatio, 1));
+  $('#squatRingNum').textContent = d.squats;
+  $('#squatRingGoal').textContent = `/${g.squat}`;
+  $('#squatOverRing').classList.toggle('show', sqRatio > 1);
+
+  // 右环
+  $('#plankRing').style.strokeDashoffset = RING_C * (1 - Math.min(plRatio, 1));
+  $('#plankRingNum').textContent = fmtSecShort(d.plankSec);
+  $('#plankRingGoal').textContent = `/${g.plank}s`;
+  $('#plankOverRing').classList.toggle('show', plRatio > 1);
+
+  // 电池液面：0% -> translateY(156px), 100% -> translateY(12px)
+  const y = 156 - charge * 144;
+  $('#batLiquid').style.transform = `translateY(${y.toFixed(1)}px)`;
+
+  const wrap = $('#batteryWrap');
+  wrap.classList.toggle('empty', pct === 0);
+  wrap.classList.toggle('full', pct >= 100);
+  if(pct === 0){
+    $('#batPct').textContent = '没电了';
+    $('#batSub').textContent = '点我充电';
+  }else if(pct >= 100){
+    $('#batPct').textContent = '100%';
+    $('#batSub').innerHTML = `${ICONS.boltSolid} 满电`;
+  }else{
+    $('#batPct').textContent = `${pct}%`;
+    $('#batSub').textContent = '充能中';
+  }
+}
+
+function renderSquatPanel(){
+  const d = Store.getDay(currentTodayKey);
+  if(!Rhythm.running){
+    $('#squatCount').textContent = d.squats;
+    $('#squatHint').textContent = '点我 +1 · 长按连加';
+  }
+  $('#undoBtn').disabled = SquatCtrl.undoStack.length === 0;
+}
+
+function renderPlankCard(){
+  const d = Store.getDay(currentTodayKey);
+  const g = d.goal || state.settings.goals;
+  $('#plankTodayRatio').textContent = `${fmtSecShort(d.plankSec)} / ${g.plank}s`;
+  $('#plankBestText').textContent = fmtSecShort(Calc.totals().bestPlank);
+  $('#plankSessionsText').textContent = d.plankSessions || 0;
+}
+
+function renderStatsTab(){
+  const totals = Calc.totals();
+  $('#statCurStreak').textContent = `${Calc.currentStreak()} 天`;
+  $('#statBestStreak').textContent = `${Calc.longestStreak()} 天`;
+  $('#statTotalSquat').textContent = totals.squats.toLocaleString();
+  $('#statTotalPlank').textContent = fmtSecShort(totals.plankSec);
+  renderHeatmap();
+  renderWeekChart();
+}
+
+function renderHeatmap(){
+  const grid = $('#heatmapGrid');
+  grid.innerHTML = '';
+  const today = parseDayKey(currentTodayKey);
+  const start = addDays(today, -29);
+  // 周一=0 .. 周日=6
+  const leadEmpty = (start.getDay() + 6) % 7;
+  for(let i = 0; i < leadEmpty; i++){
+    const sp = document.createElement('div');
+    sp.className = 'hm-cell spacer';
+    grid.appendChild(sp);
+  }
+  for(let i = 0; i < 30; i++){
+    const dt = addDays(start, i);
+    const k = dayKey(dt);
+    const d = state.days[k];
+    const lv = Calc.heatLevel(d);
+    const cell = document.createElement('button');
+    cell.className = `hm-cell${lv ? ' l' + lv : ''}${k === currentTodayKey ? ' today' : ''}`;
+    cell.style.animationDelay = `${i * 15}ms`;
+    cell.textContent = dt.getDate();
+    cell.dataset.day = k;
+    cell.setAttribute('aria-label', `${fmtDateCN(k)} ${HEAT_LABELS[lv]}`);
+    grid.appendChild(cell);
+  }
+}
+
+function renderWeekChart(){
+  const svg = $('#weekChart');
+  const today = parseDayKey(currentTodayKey);
+  const maxH = 110, baseY = 128;
+  let html = `<line x1="8" y1="${baseY - maxH * (100/150)}" x2="312" y2="${baseY - maxH * (100/150)}" stroke="rgba(255,255,255,.12)" stroke-dasharray="4 4"/>`;
+  html += `<text x="312" y="${baseY - maxH * (100/150) - 4}" text-anchor="end" fill="#5C6570" font-size="9">100%</text>`;
+  for(let i = 0; i < 7; i++){
+    const dt = addDays(today, i - 6);
+    const k = dayKey(dt);
+    const d = Store.getDay(k);
+    const g = d.goal || state.settings.goals;
+    const sqR = Math.min((d.squats || 0) / Math.max(1, g.squat), 1.5);
+    const plR = Math.min((d.plankSec || 0) / Math.max(1, g.plank), 1.5);
+    const sqH = Math.max(sqR > 0 ? 4 : 2, (sqR / 1.5) * maxH);
+    const plH = Math.max(plR > 0 ? 4 : 2, (plR / 1.5) * maxH);
+    const cx = 24 + i * 45;
+    const isT = k === currentTodayKey;
+    html += `<rect class="bar-rect" x="${cx - 11}" y="${baseY - sqH}" width="9" height="${sqH}" rx="4" fill="${sqR > 0 ? '#CCFF00' : '#232833'}" style="animation-delay:${i * 40}ms"/>`;
+    html += `<rect class="bar-rect" x="${cx + 2}" y="${baseY - plH}" width="9" height="${plH}" rx="4" fill="${plR > 0 ? '#00E5FF' : '#232833'}" style="animation-delay:${i * 40 + 40}ms"/>`;
+    html += `<text x="${cx}" y="148" text-anchor="middle" fill="${isT ? '#CCFF00' : '#9AA3AE'}" font-size="11" font-weight="${isT ? '800' : '600'}">${WEEK_CN[dt.getDay()].slice(1)}</text>`;
+  }
+  svg.innerHTML = html;
+}
+
+function renderMeTab(){
+  const lv = Calc.level();
+  $('#meLevelIcon').innerHTML = ICONS[lv.icon];
+  $('#meLevelName').textContent = `Lv.${lv.lv} ${lv.name}`;
+  $('#meLevelSlogan').textContent = `“${lv.slogan}”`;
+  if(lv.next){
+    const span = Math.max(1, lv.next.xp - lv.minXp);
+    const pct = clamp(((lv.xp - lv.minXp) / span) * 100, 0, 100);
+    const diff = Math.max(0, lv.next.xp - lv.xp);
+    $('#meXpFill').style.width = `${pct.toFixed(1)}%`;
+    $('#meXpText').textContent = `${lv.xp.toLocaleString()} XP`;
+    $('#meXpTarget').textContent = `Lv.${lv.next.lv} 需 ${lv.next.xp.toLocaleString()} XP`;
+    const mins = Math.ceil((diff * 2) / 60);
+    $('#meXpDiff').textContent = `距 Lv.${lv.next.lv} ${lv.next.hidden ? '???' : lv.next.name} 还差 ≈ ${diff.toLocaleString()} 个深蹲 或 ${mins} 分钟平板`;
+  }else{
+    $('#meXpFill').style.width = '100%';
+    $('#meXpText').textContent = `${Calc.totals().xp.toLocaleString()} XP`;
+    $('#meXpTarget').textContent = '已登顶传说';
+    $('#meXpDiff').textContent = '你已经解锁了最高称号！';
+  }
+
+  // 称号墙
+  const wall = $('#titleWall');
+  wall.innerHTML = '';
+  let unlockedCnt = 0;
+  LEVELS.forEach(item => {
+    const unlocked = Calc.totals().xp >= item.xp || !!state.levels[item.lv];
+    if(unlocked) unlockedCnt++;
+    const div = document.createElement('div');
+    div.className = `title-item ${unlocked ? 'unlocked' : 'locked'}`;
+    const dtStr = state.levels[item.lv] ? dayKey(new Date(state.levels[item.lv])).slice(5) + ' 解锁' : `需 ${item.xp.toLocaleString()} XP`;
+    div.innerHTML = `
+      <div class="title-ico">${ICONS[item.icon]}</div>
+      <div class="title-info">
+        <div class="title-lv">Lv.${item.lv}</div>
+        <div class="title-n">${!unlocked && item.hidden ? '???' : item.name}</div>
+        <div class="title-d tnum">${unlocked ? dtStr : `需 ${item.xp.toLocaleString()} XP`}</div>
+      </div>`;
+    wall.appendChild(div);
+  });
+  $('#titleUnlockCount').textContent = `${unlockedCnt} / ${LEVELS.length}`;
+
+  // 成就墙
+  const aw = $('#achWall');
+  aw.innerHTML = '';
+  let achCnt = 0;
+  ACHIEVEMENTS.forEach(a => {
+    const ts = state.achievements[a.id];
+    if(ts) achCnt++;
+    const btn = document.createElement('button');
+    btn.className = `ach-item ${ts ? 'unlocked' : 'locked'}`;
+    btn.innerHTML = `<span class="ach-emoji">${a.emoji}</span><span class="ach-name">${a.name}</span>`;
+    btn.onclick = () => {
+      Haptics.fire('light');
+      const status = ts ? `（已于 ${dayKey(new Date(ts))} 解锁）` : '（未解锁）';
+      FX.toast(`${a.emoji} ${a.name}：${a.desc}${status}`);
+    };
+    aw.appendChild(btn);
+  });
+  $('#achUnlockCount').textContent = `${achCnt} / ${ACHIEVEMENTS.length}`;
+
+  // 设置项同步
+  const s = state.settings;
+  $('#setSquatGoal').textContent = `${s.goals.squat} 个`;
+  $('#setPlankGoal').textContent = `${s.goals.plank}s`;
+  $('#setSound').classList.toggle('on', s.sound);
+  $('#setVibrate').classList.toggle('on', s.vibrate);
+  $('#setVolume').value = s.volume;
+  $('#setVolText').textContent = `${s.volume}%`;
+  $('#rhyDownVal').textContent = `${s.rhythm.down}s`;
+  $('#rhyHoldVal').textContent = `${s.rhythm.hold}s`;
+  $('#rhyUpVal').textContent = `${s.rhythm.up}s`;
+  $('#setAutoCount').classList.toggle('on', s.rhythm.autoCount);
+  $$('#segPlankInt .seg-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.val) === s.plankInterval));
+  $$('#segRoast .seg-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.val) === s.roastLevel));
+  if(document.activeElement !== $('#setNickname')) $('#setNickname').value = s.nickname || '';
+}
+
+function renderAll(){
+  renderHeader();
+  renderBattery();
+  renderSquatPanel();
+  renderPlankCard();
+  if(Router.current === 'stats') renderStatsTab();
+  if(Router.current === 'me') renderMeTab();
+}
+
+/* ===== 9. 深蹲控制器（单击 / 长按连加 / 预设 / 撤销） ===== */
+const SquatCtrl = {
+  undoStack: [],
+  holdTimer: null,
+  repeatTimer: null,
+  isHolding: false,
+  combo: 0,
+  add(delta, source = 'tap'){
+    if(delta === 0) return;
+    const d = Store.getDay(currentTodayKey);
+    const actual = Math.min(delta, MAX_SQUAT_DAY - d.squats);
+    if(actual <= 0){ AudioEngine.error(); FX.toast('今日深蹲已达上限 9999'); return; }
+    this.undoStack.push(actual);
+    if(this.undoStack.length > 50) this.undoStack.shift();
+    Store.updateDay(currentTodayKey, day => { day.squats += actual; }, { fromSquat: true, source });
+
+    // 数字弹跳动画
+    const cntEl = $('#squatCount');
+    cntEl.classList.remove('pop');
+    void cntEl.offsetWidth;
+    cntEl.classList.add('pop');
+
+    if(source === 'tap'){
+      AudioEngine.tick(0);
+      Haptics.fire('tap');
+      FX.ripple($('#squatOrbArea'));
+    }else if(source === 'hold'){
+      AudioEngine.tick(this.combo);
+      Haptics.fire(8);
+    }else if(source === 'preset'){
+      AudioEngine.pop();
+      Haptics.fire('medium');
+      FX.ripple($('#squatOrbArea'));
+      FX.floatText($('#squatOrbArea'), `+${actual}`);
+    }else if(source === 'rhythm'){
+      AudioEngine.tick(0);
+      Haptics.fire('tap');
+      FX.ripple($('#squatOrbArea'));
+    }
+  },
+  undo(){
+    if(!this.undoStack.length){ AudioEngine.error(); return; }
+    const last = this.undoStack.pop();
+    Store.updateDay(currentTodayKey, day => { day.squats = Math.max(0, day.squats - last); }, { isUndo: true });
+    AudioEngine.tone({ freq: 380, freqEnd: 260, dur: 0.08, vol: 0.16 });
+    Haptics.fire('light');
+    FX.toast(`已撤销 -${last}`);
+  },
+  stopHold(){
+    clearTimeout(this.holdTimer);
+    clearTimeout(this.repeatTimer);
+    this.holdTimer = null;
+    this.repeatTimer = null;
+    $('#squatOrbArea').classList.remove('holding');
+    $('#squatBtn').classList.remove('pressed');
+  },
+  bind(){
+    const btn = $('#squatBtn');
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+    btn.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      AudioEngine.unlock();
+      if(Rhythm.running && state.settings.rhythm.autoCount){
+        // 自动计数开启时点击仍可手动额外加一
+      }
+      this.isHolding = false;
+      this.combo = 0;
+      btn.classList.add('pressed');
+      this.holdTimer = setTimeout(() => {
+        this.isHolding = true;
+        $('#squatOrbArea').classList.add('holding');
+        let interval = 220;
+        const loop = () => {
+          this.combo++;
+          this.add(1, 'hold');
+          interval = Math.max(70, Math.round(interval * 0.88));
+          this.repeatTimer = setTimeout(loop, interval);
+        };
+        loop();
+      }, 400);
+    });
+    const finish = (triggerTap) => {
+      const wasPressed = btn.classList.contains('pressed');
+      const wasHolding = this.isHolding;
+      this.stopHold();
+      this.isHolding = false;
+      if(triggerTap && wasPressed && !wasHolding){
+        this.add(1, 'tap');
+      }
+    };
+    btn.addEventListener('pointerup', () => finish(true));
+    btn.addEventListener('pointercancel', () => finish(false));
+    btn.addEventListener('pointerleave', () => finish(false));
+
+    $$('.preset-btn[data-add]').forEach(b => {
+      b.addEventListener('click', () => this.add(Number(b.dataset.add), 'preset'));
+    });
+    $('#undoBtn').addEventListener('click', () => this.undo());
+  }
+};
+
+/* ===== 10. 节奏引导器（rAF 状态机） ===== */
+const Rhythm = {
+  running: false,
+  raf: null,
+  startTs: 0,
+  lastPhase: '',
+  sessionCount: 0,
+  toggle(){
+    if(this.running) this.stop();
+    else this.start();
+  },
+  start(){
+    AudioEngine.unlock();
+    this.running = true;
+    this.sessionCount = 0;
+    this.lastPhase = '';
+    $('#rhythmSwitch').classList.add('on');
+    $('#rhythmSwitch').setAttribute('aria-checked', 'true');
+    $('#rhythmBar').classList.add('show');
+    $('#rhythmSessionText').textContent = '本轮 0 次';
+    $('#squatCount').textContent = '0';
+    $('#squatHint').textContent = `今日 ${Store.getDay(currentTodayKey).squats} 个 · 引导中`;
+
+    runCountdown(() => {
+      if(!this.running) return;
+      $('#rhythmRing').classList.add('active');
+      this.startTs = performance.now();
+      this.loop();
+    });
+  },
+  stop(){
+    this.running = false;
+    if(this.raf){ cancelAnimationFrame(this.raf); this.raf = null; }
+    $('#rhythmSwitch').classList.remove('on');
+    $('#rhythmSwitch').setAttribute('aria-checked', 'false');
+    $('#rhythmBar').classList.remove('show');
+    const ring = $('#rhythmRing');
+    ring.classList.remove('active', 'hold-flash');
+    ring.style.transform = 'scale(1)';
+    ring.style.opacity = '';
+    renderSquatPanel();
+  },
+  loop(){
+    if(!this.running) return;
+    const cfg = state.settings.rhythm;
+    const dDown = cfg.down * 1000, dHold = cfg.hold * 1000, dUp = cfg.up * 1000;
+    const cycle = dDown + dHold + dUp;
+    const elapsed = performance.now() - this.startTs;
+    const cycleIdx = Math.floor(elapsed / cycle);
+    const t = elapsed % cycle;
+
+    // 检测完成 1 次循环
+    if(cycleIdx > this.sessionCount){
+      this.sessionCount = cycleIdx;
+      $('#rhythmSessionText').textContent = `本轮 ${this.sessionCount} 次`;
+      $('#squatCount').textContent = this.sessionCount;
+      if(cfg.autoCount) SquatCtrl.add(1, 'rhythm');
+      $('#squatHint').textContent = `今日 ${Store.getDay(currentTodayKey).squats} 个 · 引导中`;
+    }
+
+    let phase, p, scale, text, op;
+    if(t < dDown){
+      phase = 'DOWN'; p = t / dDown;
+      scale = 1 - 0.22 * p; op = 1 - 0.35 * p; text = '慢慢蹲下…';
+    }else if(t < dDown + dHold){
+      phase = 'HOLD'; p = (t - dDown) / dHold;
+      scale = 0.78; op = 0.75; text = '停住！稳住核心';
+    }else{
+      phase = 'UP'; p = (t - dDown - dHold) / dUp;
+      scale = 0.78 + 0.22 * p; op = 0.7 + 0.3 * p; text = '发力起身！';
+    }
+
+    if(phase !== this.lastPhase){
+      this.lastPhase = phase;
+      AudioEngine.rhythm(phase);
+      $('#rhythmPhase').textContent = text;
+      $('#rhythmRing').classList.toggle('hold-flash', phase === 'HOLD');
+    }
+    const ring = $('#rhythmRing');
+    ring.style.transform = `scale(${scale.toFixed(3)})`;
+    ring.style.opacity = op.toFixed(2);
+    $('#rhythmProgFill').style.width = `${(t / cycle * 100).toFixed(1)}%`;
+
+    this.raf = requestAnimationFrame(() => this.loop());
+  }
+};
+
+function runCountdown(onDone){
+  const ov = $('#countdownOverlay');
+  const num = $('#countdownNum');
+  ov.classList.add('show');
+  let n = 3;
+  const tick = () => {
+    num.textContent = n;
+    num.style.animation = 'none';
+    void num.offsetWidth;
+    num.style.animation = '';
+    AudioEngine.beep(n === 1);
+    Haptics.fire('light');
+    if(n <= 1){
+      setTimeout(() => {
+        ov.classList.remove('show');
+        onDone();
+      }, 650);
+    }else{
+      n--;
+      setTimeout(tick, 850);
+    }
+  };
+  tick();
+}
+
+/* ===== 11. 平板支撑专注模式控制器 ===== */
+const PlankCtrl = {
+  active: false,
+  running: false,
+  startedAt: 0,
+  accumulatedMs: 0,
+  raf: null,
+  saveTimer: null,
+  wakeLock: null,
+  lastIntervalMark: 0,
+  milestonesHit: new Set(),
+  cheerTimer: null,
+  lastCheer: '',
+
+  getElapsedMs(){
+    return this.accumulatedMs + (this.running ? (Date.now() - this.startedAt) : 0);
+  },
+  async requestWakeLock(){
+    try{
+      if('wakeLock' in navigator && !this.wakeLock){
+        this.wakeLock = await navigator.wakeLock.request('screen');
+        this.wakeLock.addEventListener('release', () => { this.wakeLock = null; });
+      }
+    }catch(_){}
+  },
+  releaseWakeLock(){
+    try{ if(this.wakeLock){ this.wakeLock.release(); this.wakeLock = null; } }catch(_){}
+  },
+  open(){
+    if(Rhythm.running) Rhythm.stop();
+    AudioEngine.unlock();
+    this.active = true;
+    this.running = false;
+    this.accumulatedMs = 0;
+    this.startedAt = 0;
+    this.lastIntervalMark = 0;
+    this.milestonesHit = new Set();
+    const layer = $('#focusLayer');
+    layer.classList.add('show');
+    layer.classList.remove('paused');
+    layer.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => layer.classList.add('visible'));
+    $('#plankPauseBtn').textContent = '❚❚ 暂停';
+    $('#plankTimer').textContent = '00:00.0';
+    $('#plankTimerSub').textContent = `目标 ${state.settings.goals.plank}s · 0%`;
+    $('#cheerBubble').classList.remove('show');
+
+    runCountdown(() => {
+      if(!this.active) return;
+      this.running = true;
+      this.startedAt = Date.now();
+      AudioEngine.start();
+      Haptics.fire(50);
+      this.requestWakeLock();
+      this.persistSession();
+      this.saveTimer = setInterval(() => this.persistSession(), 5000);
+      this.loop();
+    });
+  },
+  togglePause(){
+    if(!this.active) return;
+    if(this.running){
+      this.accumulatedMs += Date.now() - this.startedAt;
+      this.running = false;
+      $('#focusLayer').classList.add('paused');
+      $('#plankPauseBtn').textContent = '▶ 继续';
+      $('#plankBreath').textContent = '已暂停 · 腰还好吗？';
+      this.persistSession();
+    }else{
+      this.startedAt = Date.now();
+      this.running = true;
+      $('#focusLayer').classList.remove('paused');
+      $('#plankPauseBtn').textContent = '❚❚ 暂停';
+      this.requestWakeLock();
+      this.persistSession();
+    }
+    Haptics.fire('light');
+  },
+  requestStop(){
+    if(!this.active) return;
+    const sec = Math.floor(this.getElapsedMs() / 1000);
+    if(sec < 5){
+      const wasRunning = this.running;
+      if(wasRunning) this.togglePause();
+      Sheets.confirm(
+        `才 ${sec} 秒，确定不算数吗？`,
+        '不满 5 秒不会写入今日记录。',
+        '不算了',
+        () => this.close(false),
+        '继续撑',
+        () => { if(wasRunning && !this.running) this.togglePause(); }
+      );
+      return;
+    }
+    this.close(true);
+  },
+  close(saveRecord){
+    const elapsedSec = Math.floor(this.getElapsedMs() / 1000);
+    this.active = false;
+    this.running = false;
+    if(this.raf){ cancelAnimationFrame(this.raf); this.raf = null; }
+    clearInterval(this.saveTimer);
+    clearTimeout(this.cheerTimer);
+    this.releaseWakeLock();
+    state.session = null;
+    Store.saveNow();
+
+    const layer = $('#focusLayer');
+    layer.classList.remove('visible');
+    layer.setAttribute('aria-hidden', 'true');
+    setTimeout(() => layer.classList.remove('show'), 300);
+
+    if(saveRecord && elapsedSec > 0){
+      const prevBest = Calc.totals().bestPlank;
+      const isNewRecord = elapsedSec > prevBest;
+      Store.updateDay(currentTodayKey, d => {
+        d.plankSec += elapsedSec;
+        d.plankSessions = (d.plankSessions || 0) + 1;
+        if(elapsedSec > (d.plankBest || 0)) d.plankBest = elapsedSec;
+      }, { fromPlank: true, sessionSec: elapsedSec });
+      Sheets.plankResult(elapsedSec, isNewRecord);
+    }
+  },
+  persistSession(){
+    if(!this.active) return;
+    state.session = {
+      startedAt: this.startedAt,
+      accumulatedMs: this.accumulatedMs,
+      running: this.running,
+      savedAt: Date.now()
+    };
+    Store.saveNow();
+  },
+  showCheer(text){
+    const b = $('#cheerBubble');
+    b.textContent = text;
+    b.classList.add('show');
+    clearTimeout(this.cheerTimer);
+    this.cheerTimer = setTimeout(() => b.classList.remove('show'), 2500);
+  },
+  loop(){
+    if(!this.active) return;
+    const ms = this.getElapsedMs();
+    const sec = Math.floor(ms / 1000);
+    const goal = Math.max(1, state.settings.goals.plank);
+    const ratio = ms / (goal * 1000);
+
+    $('#plankTimer').textContent = fmtTimer(ms);
+    $('#plankTimerSub').textContent = `目标 ${goal}s · ${Math.round(ratio * 100)}%`;
+
+    // 4 秒呼吸节奏提示
+    if(this.running){
+      $('#plankBreath').textContent = (ms % 4000) < 2000 ? '吸气…' : '呼气…';
+    }
+
+    // 圆环与波浪
+    const ring = $('#plankFocusRing');
+    const C1 = 753.98;
+    ring.style.strokeDashoffset = C1 * (1 - Math.min(ratio, 1));
+    ring.setAttribute('stroke', ratio >= 1 ? 'url(#plankFocusGrad)' : '#00E5FF');
+
+    const over = $('#plankOverFocusRing');
+    if(ratio > 1){
+      over.setAttribute('opacity', '1');
+      over.style.strokeDashoffset = 810.53 * (1 - ((ratio - 1) % 1));
+    }else{
+      over.setAttribute('opacity', '0');
+    }
+
+    const wy = 240 - Math.min(ratio, 1) * 216;
+    $('#plankWaveGroup').style.transform = `translateY(${wy.toFixed(1)}px)`;
+
+    // 里程碑与周期提醒
+    if(this.running && sec > 0){
+      let milestoneMsg = null;
+      if(sec >= goal && !this.milestonesHit.has('goal')){
+        this.milestonesHit.add('goal');
+        milestoneMsg = '🎯 目标达成！再撑就是额外利息';
+        const burst = $('#plankBurst');
+        burst.classList.remove('fire');
+        void burst.offsetWidth;
+        burst.classList.add('fire');
+        FX.confetti(40);
+        AudioEngine.success();
+        Haptics.fire('milestone');
+      }else if(sec >= 30 && goal > 30 && !this.milestonesHit.has('30')){
+        this.milestonesHit.add('30');
+        milestoneMsg = '30 秒！热身结束，真正的考验开始';
+        AudioEngine.chime(); Haptics.fire('milestone');
+      }else if(sec >= 60 && goal > 60 && !this.milestonesHit.has('60')){
+        this.milestonesHit.add('60');
+        milestoneMsg = '一分钟！你已经打败了 70% 的懒人';
+        AudioEngine.chime(); Haptics.fire('milestone');
+      }else if(sec > goal && (sec - goal) % 30 === 0 && !this.milestonesHit.has('over_' + sec)){
+        this.milestonesHit.add('over_' + sec);
+        milestoneMsg = `超额 +${sec - goal}s，你是想把地板撑穿吗？`;
+        AudioEngine.chime(); Haptics.fire('milestone');
+      }
+
+      const interval = state.settings.plankInterval || 15;
+      const mark = Math.floor(sec / interval);
+      if(milestoneMsg){
+        this.lastIntervalMark = mark;
+        this.showCheer(milestoneMsg);
+      }else if(mark > this.lastIntervalMark){
+        this.lastIntervalMark = mark;
+        let msg = Copy.pick('plankCheer');
+        if(msg === this.lastCheer) msg = Copy.pick('plankCheer');
+        this.lastCheer = msg;
+        AudioEngine.chime();
+        Haptics.fire('plankTick');
+        this.showCheer(msg);
+      }
+    }
+
+    this.raf = requestAnimationFrame(() => this.loop());
+  },
+  checkRecovery(){
+    const s = state.session;
+    if(!s || !s.savedAt) return;
+    if(Date.now() - s.savedAt > 30 * 60 * 1000){
+      state.session = null; Store.saveNow(); return;
+    }
+    const ms = (s.accumulatedMs || 0) + (s.running ? Math.max(0, s.savedAt - s.startedAt) : 0);
+    const sec = Math.floor(ms / 1000);
+    state.session = null;
+    Store.saveNow();
+    if(sec < 5) return;
+    Sheets.confirm(
+      `检测到未结束的平板支撑（${fmtSecMin(sec)}）`,
+      '是否将这段时间计入今日记录？',
+      '计入今天',
+      () => {
+        Store.updateDay(currentTodayKey, d => {
+          d.plankSec += sec;
+          d.plankSessions = (d.plankSessions || 0) + 1;
+          if(sec > (d.plankBest || 0)) d.plankBest = sec;
+        }, { fromPlank: true, sessionSec: sec });
+        FX.toast(`已恢复并计入 ${fmtSecMin(sec)}`);
+      },
+      '丢弃'
+    );
+  }
+};
+
+/* ===== 12. Progress（达标 / 满电 / 升级 / 成就统一入口） ===== */
+const Progress = {
+  afterChange(key, prev, opts = {}){
+    const isToday = key === currentTodayKey;
+    const d = Store.getDay(key);
+    const g = d.goal || state.settings.goals;
+
+    if(isToday && !opts.isUndo){
+      // 深蹲单项首次达标
+      if(prev.day.squats < g.squat && d.squats >= g.squat && d.plankSec < g.plank){
+        FX.toast('动能已充满 ⚡');
+        AudioEngine.success();
+        Haptics.fire('success');
+      }
+      // 满电庆祝
+      const nowCharge = Calc.charge(d);
+      if(nowCharge >= 1 && !d.celebrated){
+        d.celebrated = true;
+        lastSessionFullCharge = true;
+        Store.save();
+        AudioEngine.fullCharge();
+        Haptics.fire('success');
+        FX.confetti(140, $('#batteryWrap'));
+        FX.toast('⚡ 今日满电！干得漂亮！');
+        Copy.showRoast('fullCharge');
+      }else if(opts.fromSquat || opts.fromPlank){
+        if(opts.fromPlank || d.squats % 5 === 0 || prev.day.squats === 0){
+          Copy.showRoast(Copy.detectScene(true));
+        }
+      }
+    }
+
+    // 等级检查
+    const newLv = Calc.level();
+    if(newLv.lv > prev.level && !opts.isUndo){
+      for(let l = prev.level + 1; l <= newLv.lv; l++){
+        if(!state.levels[l]) state.levels[l] = Date.now();
+      }
+      Store.save();
+      this.showLevelUp(prev.level, newLv);
+    }
+
+    // 成就检查
+    if(!opts.isUndo){
+      this.checkAchievements(d, prev, opts);
+    }
+
+    renderAll();
+  },
+  checkAchievements(d, prev, opts){
+    const unlock = (id) => {
+      if(state.achievements[id]) return;
+      state.achievements[id] = Date.now();
+      Store.save();
+      const info = ACHIEVEMENTS.find(a => a.id === id);
+      if(info) FX.toast(`🏅 解锁成就：${info.name}`);
+    };
+    const hasAny = d.squats > 0 || d.plankSec > 0;
+    if(hasAny) unlock('first_blood');
+    if(Calc.charge(d) >= 1) unlock('full_charge');
+    const streak = Calc.currentStreak();
+    if(streak >= 3) unlock('streak_3');
+    if(streak >= 7) unlock('streak_7');
+    if(streak >= 30) unlock('streak_30');
+    if(d.squats >= 100) unlock('squat_100_day');
+    if((opts.sessionSec || d.plankBest || 0) >= 300) unlock('plank_5min');
+    const hr = new Date().getHours();
+    if(hasAny && hr >= 23) unlock('night_owl');
+    if(hasAny && hr < 7) unlock('early_bird');
+    if(!prev.hadTodayActivity && hasAny && prev.gapBefore >= 3) unlock('comeback');
+  },
+  showLevelUp(oldLv, newLvObj){
+    $('#luBadge').innerHTML = `<div style="color:var(--squat);transform:scale(2.2)">${ICONS[newLvObj.icon]}</div>`;
+    $('#luTag').textContent = `Lv.${oldLv} → Lv.${newLvObj.lv}`;
+    $('#luTitle').textContent = newLvObj.name;
+    $('#luSub').textContent = `“${newLvObj.slogan}”`;
+    $('#levelupModal').classList.add('show');
+    AudioEngine.levelup();
+    Haptics.fire('levelup');
+    FX.confetti(160);
+  }
+};
+
+/* ===== 13. 底部弹层（目标编辑 / 某日详情 / 平板结果 / 导入 / 重置 / 确认） ===== */
+const Sheets = {
+  isOpen: false,
+  open(html, onReady){
+    this.isOpen = true;
+    $('#sheetBody').innerHTML = html;
+    $('#sheetMask').classList.add('show');
+    $('#sheet').classList.add('show');
+    if(onReady) onReady($('#sheetBody'));
+  },
+  close(){
+    this.isOpen = false;
+    $('#sheetMask').classList.remove('show');
+    $('#sheet').classList.remove('show');
+  },
+  confirm(title, desc, okText, onOk, cancelText = '取消', onCancel = null){
+    this.open(`
+      <div class="sheet-title">${title}</div>
+      <p style="margin:0 0 18px;color:var(--text-2);font-size:14px;">${desc}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button class="btn btn-ghost" id="cfCancel">${cancelText}</button>
+        <button class="btn btn-primary" id="cfOk">${okText}</button>
+      </div>
+    `, root => {
+      $('#cfCancel', root).onclick = () => { this.close(); if(onCancel) onCancel(); };
+      $('#cfOk', root).onclick = () => { this.close(); if(onOk) onOk(); };
+    });
+  },
+  goalEditor(){
+    let sq = state.settings.goals.squat;
+    let pl = state.settings.goals.plank;
+    this.open(`
+      <div class="sheet-title">编辑每日目标</div>
+      <div class="set-list" style="margin-bottom:12px;">
+        <div class="set-row">
+          <div class="set-label">深蹲目标</div>
+          <div class="stepper">
+            <button class="step-btn" id="gSqSub">−</button>
+            <span class="step-val tnum" id="gSqVal">${sq} 个</span>
+            <button class="step-btn" id="gSqAdd">+</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div class="set-label">平板目标</div>
+          <div class="stepper">
+            <button class="step-btn" id="gPlSub">−</button>
+            <span class="step-val tnum" id="gPlVal">${fmtSecMin(pl)}</span>
+            <button class="step-btn" id="gPlAdd">+</button>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-2);margin-bottom:6px;">快捷预设</div>
+      <div class="chip-group" id="goalPresets">
+        <button class="chip" data-sq="30" data-pl="60">轻松 30 / 60s</button>
+        <button class="chip" data-sq="60" data-pl="120">标准 60 / 120s</button>
+        <button class="chip" data-sq="100" data-pl="180">硬核 100 / 180s</button>
+        <button class="chip" data-sq="200" data-pl="300">地狱 200 / 300s</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-3);margin:8px 0 16px;">修改从今天开始生效，历史记录按当时目标计算。</p>
+      <button class="btn btn-primary" style="width:100%" id="goalSaveBtn">保存目标</button>
+    `, root => {
+      const sync = () => {
+        $('#gSqVal', root).textContent = `${sq} 个`;
+        $('#gPlVal', root).textContent = fmtSecMin(pl);
+      };
+      const bindHold = (el, fn) => {
+        let tm, iv;
+        const stop = () => { clearTimeout(tm); clearInterval(iv); };
+        el.addEventListener('pointerdown', e => {
+          e.preventDefault(); fn(); Haptics.fire('light');
+          tm = setTimeout(() => { iv = setInterval(() => { fn(); Haptics.fire(8); }, 110); }, 380);
+        });
+        el.addEventListener('pointerup', stop);
+        el.addEventListener('pointercancel', stop);
+        el.addEventListener('pointerleave', stop);
+      };
+      bindHold($('#gSqSub', root), () => { sq = clamp(sq - 5, 10, 500); sync(); });
+      bindHold($('#gSqAdd', root), () => { sq = clamp(sq + 5, 10, 500); sync(); });
+      bindHold($('#gPlSub', root), () => { pl = clamp(pl - 10, 20, 900); sync(); });
+      bindHold($('#gPlAdd', root), () => { pl = clamp(pl + 10, 20, 900); sync(); });
+      $$('#goalPresets .chip', root).forEach(c => {
+        c.onclick = () => { sq = Number(c.dataset.sq); pl = Number(c.dataset.pl); sync(); Haptics.fire('light'); };
+      });
+      $('#goalSaveBtn', root).onclick = () => {
+        state.settings.goals = { squat: sq, plank: pl };
+        if(state.days[currentTodayKey]) state.days[currentTodayKey].goal = { squat: sq, plank: pl };
+        Store.saveNow();
+        this.close();
+        renderAll();
+        FX.toast(`今日目标已更新：${sq}深蹲 / ${pl}s平板`);
+      };
+    });
+  },
+  dayDetail(key){
+    const d = Store.getDay(key);
+    const g = d.goal || state.settings.goals;
+    const canEdit = diffDays(currentTodayKey, key) >= 0 && diffDays(currentTodayKey, key) <= 6;
+    let editing = false;
+
+    const renderBody = () => {
+      const cur = Store.getDay(key);
+      const curLv = Calc.heatLevel(cur);
+      this.open(`
+        <div class="sheet-title">
+          <span>${fmtDateCN(key)}</span>
+          <span class="chip active" style="padding:4px 10px;font-size:12px;">${HEAT_LABELS[curLv]}</span>
+        </div>
+        <div class="stat-grid" style="margin-bottom:12px;">
+          <div class="stat-card" style="background:var(--bg-3)">
+            <div class="stat-k">深蹲</div>
+            <div class="stat-v squat tnum">${cur.squats}<span style="font-size:13px;color:var(--text-2)"> / ${g.squat}</span></div>
+          </div>
+          <div class="stat-card" style="background:var(--bg-3)">
+            <div class="stat-k">平板支撑（${cur.plankSessions || 0} 组）</div>
+            <div class="stat-v plank tnum">${fmtSecShort(cur.plankSec)}<span style="font-size:13px;color:var(--text-2)"> / ${g.plank}s</span></div>
+          </div>
+        </div>
+        ${cur.plankBest ? `<div style="font-size:12px;color:var(--text-2);margin-bottom:10px;">当日单次最长：<strong class="tnum" style="color:var(--plank)">${fmtSecMin(cur.plankBest)}</strong></div>` : ''}
+        <div style="font-size:12px;color:var(--text-2);font-weight:600;">心情 / 吐槽标签</div>
+        <div class="chip-group" id="moodChips">
+          ${MOODS.map(m => `<button class="chip${cur.mood === m ? ' active' : ''}" data-m="${m}">${m}</button>`).join('')}
+        </div>
+        <div style="margin:10px 0 12px;">
+          <input class="text-input" id="dayNoteInput" maxlength="20" placeholder="写一句今日腿抖吐槽（≤20字）" style="width:100%;text-align:left;padding:10px 12px;">
+        </div>
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:14px;">💬 毒舌点评：${COPY_POOL.dayReview[curLv]}</div>
+        <div id="editArea" style="display:${editing ? 'block' : 'none'};margin-bottom:12px;">
+          <div class="set-list" style="margin-bottom:10px;">
+            <div class="set-row">
+              <span class="set-label">补录深蹲</span>
+              <div class="stepper">
+                <button class="step-btn" id="edSqSub">−</button>
+                <span class="step-val tnum" id="edSqVal">${cur.squats}</span>
+                <button class="step-btn" id="edSqAdd">+</button>
+              </div>
+            </div>
+            <div class="set-row">
+              <span class="set-label">补录平板(秒)</span>
+              <div class="stepper">
+                <button class="step-btn" id="edPlSub">−</button>
+                <span class="step-val tnum" id="edPlVal">${cur.plankSec}</span>
+                <button class="step-btn" id="edPlAdd">+</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%" id="saveEditBtn">保存补录</button>
+        </div>
+        ${canEdit && !editing ? `<button class="btn btn-ghost" style="width:100%" id="openEditBtn">补录 / 修改当日数据</button>` : ''}
+      `, root => {
+        const noteInput = $('#dayNoteInput', root);
+        noteInput.value = cur.note || '';
+        noteInput.addEventListener('change', () => {
+          Store.updateDay(key, day => { day.note = noteInput.value.trim().slice(0, 20); }, { silentMeta: true, isUndo: true });
+          FX.toast('备注已保存');
+        });
+        $$('#moodChips .chip', root).forEach(c => {
+          c.onclick = () => {
+            const m = c.dataset.m;
+            Store.updateDay(key, day => { day.mood = day.mood === m ? '' : m; }, { silentMeta: true, isUndo: true });
+            Haptics.fire('light');
+            renderBody();
+          };
+        });
+        if(canEdit && !editing){
+          $('#openEditBtn', root).onclick = () => { editing = true; renderBody(); };
+        }
+        if(editing){
+          let sq = cur.squats, pl = cur.plankSec;
+          $('#edSqSub', root).onclick = () => { sq = Math.max(0, sq - 5); $('#edSqVal', root).textContent = sq; };
+          $('#edSqAdd', root).onclick = () => { sq = Math.min(MAX_SQUAT_DAY, sq + 5); $('#edSqVal', root).textContent = sq; };
+          $('#edPlSub', root).onclick = () => { pl = Math.max(0, pl - 10); $('#edPlVal', root).textContent = pl; };
+          $('#edPlAdd', root).onclick = () => { pl = Math.min(MAX_PLANK_DAY, pl + 10); $('#edPlVal', root).textContent = pl; };
+          $('#saveEditBtn', root).onclick = () => {
+            Store.updateDay(key, day => {
+              day.squats = sq;
+              day.plankSec = pl;
+              if(pl > (day.plankBest || 0)) day.plankBest = pl;
+              if(pl > 0 && !day.plankSessions) day.plankSessions = 1;
+            });
+            editing = false;
+            FX.toast('补录已保存，连胜已重新计算');
+            renderBody();
+          };
+        }
+      });
+    };
+    renderBody();
+  },
+  plankResult(sec, isNewRecord){
+    const d = Store.getDay(currentTodayKey);
+    this.open(`
+      <div class="sheet-title">
+        <span>平板支撑结算</span>
+        ${isNewRecord ? '<span class="chip active" style="padding:4px 10px;font-size:12px;">🏆 新纪录！</span>' : ''}
+      </div>
+      <div style="text-align:center;padding:12px 0 18px;">
+        <div class="tnum" style="font-size:48px;font-weight:800;color:var(--plank);line-height:1;">${fmtSecMin(sec)}</div>
+        <div style="font-size:13px;color:var(--text-2);margin-top:8px;">今日累计 ${fmtSecMin(d.plankSec)} · 已完成 ${d.plankSessions} 组</div>
+      </div>
+      <button class="btn btn-primary" style="width:100%" id="prClose">漂亮，收下战绩</button>
+    `, root => {
+      $('#prClose', root).onclick = () => this.close();
+    });
+  },
+  importSheet(){
+    this.open(`
+      <div class="sheet-title">导入数据备份</div>
+      <p style="font-size:13px;color:var(--text-2);margin:0 0 10px;">选择之前导出的 JSON 文件，或直接粘贴备份文本。导入会覆盖当前数据。</p>
+      <input type="file" id="impFile" accept=".json,application/json" style="width:100%;margin-bottom:10px;font-size:13px;color:var(--text-2);">
+      <textarea id="impText" rows="5" placeholder="或在此粘贴 JSON 备份内容…" style="width:100%;background:var(--bg-3);border:1px solid var(--line-strong);border-radius:12px;padding:10px;font-size:12px;resize:none;outline:none;margin-bottom:14px;"></textarea>
+      <button class="btn btn-primary" style="width:100%" id="impSubmit">校验并导入</button>
+    `, root => {
+      $('#impFile', root).addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if(!f) return;
+        const r = new FileReader();
+        r.onload = () => { $('#impText', root).value = r.result; };
+        r.readAsText(f);
+      });
+      $('#impSubmit', root).onclick = () => {
+        const txt = $('#impText', root).value.trim();
+        if(!txt){ FX.toast('请先选择文件或粘贴内容'); return; }
+        try{
+          const parsed = JSON.parse(txt);
+          if(!parsed || typeof parsed.version !== 'number' || !parsed.days) throw new Error();
+        }catch(_){
+          AudioEngine.error(); FX.toast('这不是腿抖日记的备份'); return;
+        }
+        this.confirm('确认覆盖当前数据？', '现有本地记录将被备份内容替换。', '确认导入', () => {
+          Store.importJSON(txt);
+          FX.toast('数据导入成功！');
+        });
+      };
+    });
+  },
+  resetSheet(){
+    this.open(`
+      <div class="sheet-title" style="color:var(--danger)">重置所有数据</div>
+      <p style="font-size:13px;color:var(--text-2);margin:0 0 12px;">此操作将清空全部打卡记录、连胜、等级与成就，且无法恢复。请输入 <strong>我要躺平</strong> 确认：</p>
+      <input class="text-input" id="resetConfirmInput" placeholder="输入：我要躺平" style="width:100%;text-align:left;padding:12px;margin-bottom:14px;">
+      <button class="btn btn-danger" style="width:100%" id="doResetBtn">彻底清空</button>
+    `, root => {
+      $('#doResetBtn', root).onclick = () => {
+        if($('#resetConfirmInput', root).value.trim() !== '我要躺平'){
+          AudioEngine.error(); FX.toast('请输入“我要躺平”后再确认'); return;
+        }
+        state = defaultState();
+        SquatCtrl.undoStack = [];
+        lastSessionFullCharge = false;
+        Store.saveNow();
+        this.close();
+        renderAll();
+        Copy.showRoast('idle');
+        FX.toast('已重置，祝你早日重回战场');
+      };
+    });
+  }
+};
+
+/* ===== 14. Router & Android 返回键 ===== */
+const Router = {
+  tabs: ['today', 'stats', 'me'],
+  current: 'today',
+  lastBackAt: 0,
+  go(tab){
+    if(tab === this.current) return;
+    if(Rhythm.running) Rhythm.stop();
+    const oldIdx = this.tabs.indexOf(this.current);
+    const newIdx = this.tabs.indexOf(tab);
+    this.current = tab;
+
+    $$('.page').forEach(p => p.classList.remove('active', 'from-left', 'from-right'));
+    const target = $(`#tab-${tab}`);
+    target.classList.add('active', newIdx > oldIdx ? 'from-right' : 'from-left');
+
+    $$('.tab-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    $('#tabSlider').style.transform = `translateX(${newIdx * 100}%)`;
+    Haptics.fire(8);
+
+    if(tab === 'today') Copy.showRoast(null, false);
+    if(tab === 'stats') renderStatsTab();
+    if(tab === 'me') renderMeTab();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  },
+  bindBackButton(){
+    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if(!capApp || !capApp.addListener) return;
+    capApp.addListener('backButton', () => {
+      if($('#levelupModal').classList.contains('show')){ $('#levelupModal').classList.remove('show'); return; }
+      if(Sheets.isOpen){ Sheets.close(); return; }
+      if(PlankCtrl.active){ PlankCtrl.requestStop(); return; }
+      if(this.current !== 'today'){ this.go('today'); return; }
+      const now = Date.now();
+      if(now - this.lastBackAt < 2000){
+        capApp.exitApp();
+      }else{
+        this.lastBackAt = now;
+        FX.toast('再按一次退出腿抖日记');
+      }
+    });
+  }
+};
+
+/* ===== 15. 导出、剪贴板、初始化与事件绑定 ===== */
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  }
+  return fallbackCopy(text);
+}
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); }catch(_){}
+  ta.remove();
+}
+
+function bindEvents(){
+  // 注入静态图标
+  $('#streakFlame').innerHTML = ICONS.flame;
+  $('#goalBtn').innerHTML = ICONS.target;
+  $('#roastIcon').innerHTML = ICONS.chat;
+  $('#roastRefresh').innerHTML = ICONS.refresh;
+  $('#plankPlayIcon').innerHTML = ICONS.play;
+  $('#focusCloseBtn').innerHTML = ICONS.close;
+  $$('.tab-ico').forEach(el => { el.innerHTML = ICONS[el.dataset.ico]; });
+
+  // 防双指缩放 & 双击放大
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', e => {
+    if(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    const now = Date.now();
+    if(now - lastTouchEnd < 300) e.preventDefault();
+    lastTouchEnd = now;
+  }, { passive: false });
+
+  // 首次手势解锁 AudioContext
+  document.addEventListener('pointerdown', () => AudioEngine.unlock(), { once: true });
+
+  // 顶部与今日页交互
+  $('#goalBtn').onclick = () => { Haptics.fire('light'); Sheets.goalEditor(); };
+  $('#streakPill').onclick = () => { Haptics.fire('light'); Router.go('stats'); };
+  $('#batteryWrap').onclick = () => { Haptics.fire('light'); Copy.showRoast(); };
+  $('#roastRefresh').onclick = () => { Haptics.fire('light'); Copy.showRoast(); };
+  $('#rhythmSwitch').onclick = () => { Haptics.fire('light'); Rhythm.toggle(); };
+  $('#startPlankBtn').onclick = () => { Haptics.fire('medium'); PlankCtrl.open(); };
+
+  // 深蹲与平板按钮
+  SquatCtrl.bind();
+  $('#plankPauseBtn').onclick = () => PlankCtrl.togglePause();
+  $('#plankStopBtn').onclick = () => PlankCtrl.requestStop();
+  $('#focusCloseBtn').onclick = () => PlankCtrl.requestStop();
+
+  // 底部导航
+  $$('.tab-item').forEach(btn => btn.addEventListener('click', () => Router.go(btn.dataset.tab)));
+
+  // 热力图点击委托
+  $('#heatmapGrid').addEventListener('click', e => {
+    const cell = e.target.closest('.hm-cell[data-day]');
+    if(!cell) return;
+    Haptics.fire('light');
+    Sheets.dayDetail(cell.dataset.day);
+  });
+
+  // 弹层与升级弹窗关闭
+  $('#sheetMask').onclick = () => Sheets.close();
+  $('#luCloseBtn').onclick = () => { Haptics.fire('light'); $('#levelupModal').classList.remove('show'); };
+
+  // 设置页交互
+  $$('[data-set-goal]').forEach(btn => {
+    btn.onclick = () => {
+      const k = btn.dataset.setGoal;
+      const d = Number(btn.dataset.delta);
+      const min = k === 'squat' ? 10 : 20, max = k === 'squat' ? 500 : 900;
+      state.settings.goals[k] = clamp(state.settings.goals[k] + d, min, max);
+      if(state.days[currentTodayKey]) state.days[currentTodayKey].goal[k] = state.settings.goals[k];
+      Store.save(); Haptics.fire('light'); renderAll();
+    };
+  });
+  $('#setSound').onclick = () => { state.settings.sound = !state.settings.sound; Store.save(); renderMeTab(); if(state.settings.sound) AudioEngine.tick(); };
+  $('#setVibrate').onclick = () => { state.settings.vibrate = !state.settings.vibrate; Store.save(); renderMeTab(); if(state.settings.vibrate) Haptics.fire('tap'); };
+  $('#setVolume').addEventListener('input', e => {
+    state.settings.volume = Number(e.target.value);
+    $('#setVolText').textContent = `${state.settings.volume}%`;
+    AudioEngine.syncVolume();
+    Store.save();
+  });
+  $$('[data-rhythm]').forEach(btn => {
+    btn.onclick = () => {
+      const k = btn.dataset.rhythm, d = Number(btn.dataset.delta);
+      state.settings.rhythm[k] = Math.round(clamp(state.settings.rhythm[k] + d, 0.5, 5) * 10) / 10;
+      Store.save(); Haptics.fire('light'); renderMeTab();
+    };
+  });
+  $('#setAutoCount').onclick = () => { state.settings.rhythm.autoCount = !state.settings.rhythm.autoCount; Store.save(); Haptics.fire('light'); renderMeTab(); };
+  $$('#segPlankInt .seg-btn').forEach(b => {
+    b.onclick = () => { state.settings.plankInterval = Number(b.dataset.val); Store.save(); Haptics.fire('light'); renderMeTab(); };
+  });
+  $$('#segRoast .seg-btn').forEach(b => {
+    b.onclick = () => { state.settings.roastLevel = Number(b.dataset.val); Store.save(); Haptics.fire('light'); renderMeTab(); Copy.showRoast(); };
+  });
+  $('#setNickname').addEventListener('change', e => {
+    state.settings.nickname = e.target.value.trim().slice(0, 8);
+    Store.saveNow(); FX.toast('昵称已更新');
+  });
+
+  $('#exportBtn').onclick = () => {
+    const json = Store.exportJSON();
+    try{
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `腿抖日记备份_${currentTodayKey.replace(/-/g, '')}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      FX.toast('已触发备份文件下载');
+    }catch(_){
+      copyText(json);
+      FX.toast('下载受限，已复制 JSON 到剪贴板');
+    }
+  };
+  $('#copyExportBtn').onclick = () => {
+    copyText(Store.exportJSON());
+    Haptics.fire('light');
+    FX.toast('备份 JSON 已复制到剪贴板');
+  };
+  $('#importBtn').onclick = () => Sheets.importSheet();
+  $('#resetBtn').onclick = () => Sheets.resetSheet();
+
+  // 后台切回 & 跨零点刷新 & 防丢失 flush
+  const checkMidnight = () => {
+    const nowKey = dayKey();
+    if(nowKey !== currentTodayKey){
+      currentTodayKey = nowKey;
+      lastSessionFullCharge = false;
+      SquatCtrl.undoStack = [];
+      renderAll();
+      Copy.showRoast();
+      FX.toast('新的一天开始，电池已清零 ⚡');
+    }
+  };
+  setInterval(checkMidnight, 60000);
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden){
+      Store.save.flush();
+    }else{
+      checkMidnight();
+      if(PlankCtrl.active && PlankCtrl.running) PlankCtrl.requestWakeLock();
+    }
+  });
+  window.addEventListener('pagehide', () => Store.save.flush());
+  Router.bindBackButton();
+}
+
+function init(){
+  Store.load();
+  bindEvents();
+  renderAll();
+  Copy.showRoast(null, false);
+  PlankCtrl.checkRecovery();
+}
+
+init();
+</script>
+</body>
+</html>
