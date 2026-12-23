@@ -1241,7 +1241,7 @@ main{padding:0 var(--space-page);}
   background:#11151C;border:1px solid var(--line-strong);
   box-shadow:0 18px 44px rgba(0,0,0,.6);
 }
-.cam-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.cam-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#090B0E;}
 .cam-video.mirror{transform:scaleX(-1);}
 .cam-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 .cam-guide-box{
@@ -1867,7 +1867,7 @@ main{padding:0 var(--space-page);}
             <div class="set-label">关于《腿抖日记》</div>
             <div class="set-desc">Core & Iron Legs · 腿在抖，脂肪在哭</div>
           </div>
-          <span class="about-ver tnum">v3.0.0</span>
+          <span class="about-ver tnum">v3.0.1</span>
         </div>
       </div>
     </section>
@@ -1965,7 +1965,7 @@ main{padding:0 var(--space-page);}
 <!-- AI 镜子全屏层 -->
 <div class="cam-layer" id="cameraLayer" aria-hidden="true">
   <div class="cam-top">
-    <span class="focus-badge" id="camTopBadge">AI 镜子 · 标准深度</span>
+    <button class="focus-badge" id="camTopBadge" aria-label="点击切换深蹲判定标准">AI 镜子 · 标准深度 ▾</button>
     <div class="cam-top-btns">
       <button class="focus-close" id="camSwitchBtn" aria-label="切换前后摄像头"></button>
       <button class="focus-close" id="camCloseBtn" aria-label="结束 AI 镜子"></button>
@@ -3204,21 +3204,128 @@ const RestTimer = {
   }
 };
 
+/* ===== 8.9 揣兜传感器纯函数引擎（PocketDetector） ===== */
+const PocketDetector = {
+  presetOpts(sensitivity = 2){
+    if(sensitivity === 1) return { tiltDown: 45, tiltUp: 18, accDrop: 1.5, accRise: 1.3, calibMs: 600, minDurMs: 350, maxDurMs: 6500, cooldownMs: 600 };
+    if(sensitivity === 3) return { tiltDown: 24, tiltUp: 10, accDrop: 0.75, accRise: 0.7, calibMs: 600, minDurMs: 350, maxDurMs: 6500, cooldownMs: 600 };
+    return { tiltDown: 34, tiltUp: 14, accDrop: 1.1, accRise: 1.0, calibMs: 600, minDurMs: 350, maxDurMs: 6500, cooldownMs: 600 };
+  },
+  create(){
+    return {
+      phase: 'CALIB',
+      calibStart: null,
+      sumX: 0, sumY: 0, sumZ: 0, calibN: 0,
+      baseVec: null,
+      baseMag: 9.8,
+      gVec: null,
+      magSmooth: 9.8,
+      downAt: 0,
+      lastHitAt: -9999,
+      trigger: '',
+      peakTilt: 0,
+      tiltDeg: 0,
+      deltaMag: 0,
+      progress: 0
+    };
+  },
+  step(st, sample, opts){
+    const x = sample.x || 0, y = sample.y || 0, z = sample.z || 0;
+    const t = sample.t;
+    const mag = Math.hypot(x, y, z);
+    if(mag < 0.1) return { st, rep: false };
+
+    // 1. 站立校准阶段：采集静止三维重力基准向量与模长
+    if(st.phase === 'CALIB'){
+      if(st.calibStart === null) st.calibStart = t;
+      st.sumX += x; st.sumY += y; st.sumZ += z; st.calibN += 1;
+      const elapsed = t - st.calibStart;
+      st.progress = clamp(elapsed / opts.calibMs, 0, 1);
+      if(elapsed >= opts.calibMs && st.calibN >= 3){
+        const mx = st.sumX / st.calibN;
+        const my = st.sumY / st.calibN;
+        const mz = st.sumZ / st.calibN;
+        const bm = Math.hypot(mx, my, mz) || 9.8;
+        st.baseVec = { x: mx / bm, y: my / bm, z: mz / bm };
+        st.baseMag = bm;
+        st.gVec = { x: mx, y: my, z: mz };
+        st.magSmooth = bm;
+        st.phase = 'IDLE';
+        st.progress = 0;
+      }
+      return { st, rep: false };
+    }
+
+    // 2. 低通滤波与双通道特征提取（倾角 + 相对加速度）
+    st.gVec = {
+      x: 0.75 * st.gVec.x + 0.25 * x,
+      y: 0.75 * st.gVec.y + 0.25 * y,
+      z: 0.75 * st.gVec.z + 0.25 * z
+    };
+    st.magSmooth = 0.55 * st.magSmooth + 0.45 * mag;
+    const gm = Math.hypot(st.gVec.x, st.gVec.y, st.gVec.z) || 1;
+    const dot = (st.gVec.x / gm) * st.baseVec.x + (st.gVec.y / gm) * st.baseVec.y + (st.gVec.z / gm) * st.baseVec.z;
+    st.tiltDeg = Math.acos(clamp(dot, -1, 1)) * 180 / Math.PI;
+
+    // 静止时缓慢自适应加速度基线，消除机型漂移
+    if(st.phase === 'IDLE' && st.tiltDeg < opts.tiltUp && Math.abs(mag - st.baseMag) < 0.8){
+      st.baseMag = 0.985 * st.baseMag + 0.015 * mag;
+    }
+
+    st.deltaMag = st.magSmooth - st.baseMag;
+    st.progress = clamp(Math.max(st.tiltDeg / opts.tiltDown, Math.abs(st.deltaMag) / Math.max(0.5, opts.accDrop)), 0, 1);
+
+    // 冷却保护
+    if(t - st.lastHitAt < opts.cooldownMs) return { st, rep: false };
+
+    // 3. 双通道状态机
+    let rep = false;
+    if(st.phase === 'IDLE'){
+      if(st.tiltDeg >= opts.tiltDown){
+        st.phase = 'DOWN';
+        st.trigger = 'tilt';
+        st.downAt = t;
+        st.peakTilt = st.tiltDeg;
+      }else if(st.deltaMag <= -opts.accDrop){
+        st.phase = 'DOWN';
+        st.trigger = 'acc';
+        st.downAt = t;
+        st.peakTilt = st.tiltDeg;
+      }
+    }else if(st.phase === 'DOWN'){
+      if(st.tiltDeg > st.peakTilt) st.peakTilt = st.tiltDeg;
+      // 裤兜深蹲可能先由失重脉冲进入 DOWN，随后大腿倾角超过阈值时升级为倾角主通道
+      if(st.peakTilt >= opts.tiltDown) st.trigger = 'tilt';
+      const dt = t - st.downAt;
+      if(dt > opts.maxDurMs){
+        st.phase = 'IDLE';
+        st.trigger = '';
+        st.peakTilt = 0;
+      }else if(st.trigger === 'tilt' && st.tiltDeg <= opts.tiltUp && dt >= opts.minDurMs){
+        rep = true;
+        st.phase = 'IDLE';
+        st.lastHitAt = t;
+        st.trigger = '';
+        st.peakTilt = 0;
+      }else if(st.trigger === 'acc' && st.deltaMag >= opts.accRise && dt >= opts.minDurMs){
+        rep = true;
+        st.phase = 'IDLE';
+        st.lastHitAt = t;
+        st.trigger = '';
+        st.peakTilt = 0;
+      }
+    }
+    return { st, rep };
+  }
+};
+/* ===== 8.9.1 PocketSensor 控制器 ===== */
+
 const PocketSensor = {
   active: false,
   gotEvent: false,
   detectTimer: null,
-  smooth: 9.8,
-  phase: 'IDLE',
-  downAt: 0,
-  lastHitAt: 0,
+  det: null,
   handler: null,
-  thresholds(){
-    const s = state.settings.sensorSensitivity || 2;
-    if(s === 1) return { low: 7.6, high: 12.0 };
-    if(s === 3) return { low: 8.7, high: 10.9 };
-    return { low: 8.2, high: 11.4 };
-  },
   async toggle(){
     if(this.active){ this.stop(); return; }
     if(Rhythm.running) Rhythm.stop();
@@ -3241,12 +3348,12 @@ const PocketSensor = {
     AudioEngine.unlock();
     this.active = true;
     this.gotEvent = false;
-    this.phase = 'IDLE';
-    this.smooth = 9.8;
+    this.det = PocketDetector.create();
     $('#sensorBtn').classList.add('on');
     $('#sensorBtn').setAttribute('aria-pressed', 'true');
     $('#sensorBar').classList.add('show');
-    $('#sensorValText').textContent = '校准中';
+    $('#sensorValText').textContent = '站立校准中…';
+    $('#sensorWaveFill').style.width = '6%';
     renderSquatPanel();
     NativeBridge.keepAwake();
 
@@ -3254,29 +3361,20 @@ const PocketSensor = {
       const a = e.accelerationIncludingGravity;
       if(!a || (a.x === null && a.y === null && a.z === null)) return;
       this.gotEvent = true;
-      const mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
-      this.smooth = 0.8 * this.smooth + 0.2 * mag;
-      const pct = clamp(((this.smooth - 6) / 8) * 100, 4, 100);
-      $('#sensorWaveFill').style.width = `${pct.toFixed(0)}%`;
-      $('#sensorValText').textContent = `${this.smooth.toFixed(1)} m/s²`;
-
-      const now = Date.now();
-      if(now - this.lastHitAt < 700) return;
-      const th = this.thresholds();
-      if(this.phase === 'IDLE'){
-        if(this.smooth < th.low){
-          this.phase = 'DOWN';
-          this.downAt = now;
-        }
-      }else if(this.phase === 'DOWN'){
-        const dt = now - this.downAt;
-        if(dt > 2500){
-          this.phase = 'IDLE';
-        }else if(this.smooth > th.high && dt >= 350){
-          this.phase = 'IDLE';
-          this.lastHitAt = now;
-          SquatCtrl.add(1, 'sensor');
-        }
+      const opts = PocketDetector.presetOpts(state.settings.sensorSensitivity || 2);
+      const res = PocketDetector.step(this.det, { x: a.x || 0, y: a.y || 0, z: a.z || 0, t: performance.now() }, opts);
+      const st = res.st;
+      const pct = clamp(Math.round(st.progress * 100), 6, 100);
+      $('#sensorWaveFill').style.width = `${pct}%`;
+      if(st.phase === 'CALIB'){
+        $('#sensorValText').textContent = '站立校准中…';
+      }else if(st.phase === 'DOWN'){
+        $('#sensorValText').textContent = `下蹲中 · ${Math.round(st.tiltDeg)}°`;
+      }else{
+        $('#sensorValText').textContent = `就绪 · ${Math.round(st.tiltDeg)}°`;
+      }
+      if(res.rep){
+        SquatCtrl.add(1, 'sensor');
       }
     };
     window.addEventListener('devicemotion', this.handler);
@@ -3287,11 +3385,12 @@ const PocketSensor = {
         FX.toast('未检测到加速度传感器，已自动关闭揣兜模式');
       }
     }, 1500);
-    FX.toast('揣兜感应已开启，把手机放裤兜蹲一蹲');
+    FX.toast('揣兜感应已开启，站稳 1 秒校准后开蹲');
   },
   stop(){
     if(!this.active) return;
     this.active = false;
+    this.det = null;
     clearTimeout(this.detectTimer);
     if(this.handler){
       window.removeEventListener('devicemotion', this.handler);
@@ -3550,61 +3649,116 @@ const PoseFeatures = {
     const mag = Math.hypot(abx, aby) * Math.hypot(cbx, cby) + 1e-6;
     return Math.acos(clamp(dot / mag, -1, 1)) * 180 / Math.PI;
   },
+  angle3D(a, b, c){
+    const abx = a.x - b.x, aby = a.y - b.y, abz = (a.z || 0) - (b.z || 0);
+    const cbx = c.x - b.x, cby = c.y - b.y, cbz = (c.z || 0) - (b.z || 0);
+    const dot = abx * cbx + aby * cby + abz * cbz;
+    const mag = Math.hypot(abx, aby, abz) * Math.hypot(cbx, cby, cbz) + 1e-6;
+    return Math.acos(clamp(dot / mag, -1, 1)) * 180 / Math.PI;
+  },
   vis(p){ return p && typeof p.visibility === 'number' ? p.visibility : 0; },
-  extract(lm, aspect = 1, calib = null){
-    if(!lm || lm.length < 29) return { valid: false, fullBody: false };
+  extract(lm, aspect = 1, calib = null, worldLm = null){
+    if(!lm || lm.length < 29) return { valid: false, fullBody: false, hasKnee: false, mode: 'none' };
     const ls = lm[11], rs = lm[12], lh = lm[23], rh = lm[24], lk = lm[25], rk = lm[26], la = lm[27], ra = lm[28];
-    const lVis = Math.min(this.vis(lh), this.vis(lk), this.vis(la));
-    const rVis = Math.min(this.vis(rh), this.vis(rk), this.vis(ra));
-    const shoulderVis = Math.max(this.vis(ls), this.vis(rs));
-    const fullBody = Math.max(lVis, rVis) >= 0.5 && shoulderVis >= 0.5;
-    if(!fullBody) return { valid: false, fullBody: false };
+    const visTh = 0.35;
+    const lSh = this.vis(ls), rSh = this.vis(rs);
+    const lHip = this.vis(lh), rHip = this.vis(rh);
+    const lKnee = this.vis(lk), rKnee = this.vis(rk);
+    const lAnk = this.vis(la), rAnk = this.vis(ra);
 
-    let kneeAngle;
-    if(lVis > 0.7 && rVis > 0.7){
-      kneeAngle = (this.angle(lh, lk, la, aspect) + this.angle(rh, rk, ra, aspect)) / 2;
-    }else if(lVis >= rVis){
-      kneeAngle = this.angle(lh, lk, la, aspect);
+    const hasUpper = Math.max(lSh, rSh) >= visTh && Math.max(lHip, rHip) >= visTh;
+    if(!hasUpper) return { valid: false, fullBody: false, hasKnee: false, mode: 'none' };
+
+    const hasKnee = Math.max(lKnee, rKnee) >= visTh;
+    const lLower = Math.min(lHip, lKnee, lAnk);
+    const rLower = Math.min(rHip, rKnee, rAnk);
+    const hasLower = Math.max(lLower, rLower) >= visTh;
+
+    const pickPair = (a, b, va, vb) => {
+      if(va >= 0.55 && vb >= 0.55) return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      return va >= vb ? a : b;
+    };
+    const sh = pickPair(ls, rs, lSh, rSh);
+    const hip = pickPair(lh, rh, lHip, rHip);
+    const knee = hasKnee ? pickPair(lk, rk, lKnee, rKnee) : null;
+
+    const torsoLen = Math.max(0.08, hip.y - sh.y);
+    const thighLen = knee ? Math.max(0.06, Math.abs(knee.y - hip.y)) : torsoLen * 0.75;
+    const trunkAngle = Math.atan2(Math.abs(sh.x - hip.x) * aspect, Math.max(1e-4, hip.y - sh.y)) * 180 / Math.PI;
+
+    let depthByDrop = null;
+    if(calib && calib.torsoLen > 0.05){
+      const hipDrop = hip.y - calib.standHipY;
+      const shDrop = sh.y - calib.standShY;
+      const combinedDrop = (hipDrop * 0.65 + shDrop * 0.35) / calib.torsoLen;
+      depthByDrop = clamp(combinedDrop / 0.68, 0, 1);
+    }
+
+    // 优先使用 3D worldLandmarks 算真实膝角（不受正拍/斜拍 2D 透视畸变影响）
+    let kneeAngle = null;
+    if(hasLower){
+      const use3D = !!(worldLm && worldLm.length >= 29);
+      const calcSide = (side) => {
+        const hi = side === 'L' ? 23 : 24, ki = side === 'L' ? 25 : 26, ai = side === 'L' ? 27 : 28;
+        return use3D
+          ? this.angle3D(worldLm[hi], worldLm[ki], worldLm[ai])
+          : this.angle(lm[hi], lm[ki], lm[ai], aspect);
+      };
+      if(lLower >= 0.55 && rLower >= 0.55){
+        kneeAngle = (calcSide('L') + calcSide('R')) / 2;
+      }else if(lLower >= rLower){
+        kneeAngle = calcSide('L');
+      }else{
+        kneeAngle = calcSide('R');
+      }
+    }
+
+    let depth = 0;
+    let mode = 'torso';
+    if(kneeAngle !== null){
+      mode = 'full';
+      const depthByAngle = clamp((168 - kneeAngle) / (168 - 88), 0, 1);
+      depth = depthByDrop !== null
+        ? Math.max(depthByAngle, 0.7 * depthByAngle + 0.3 * depthByDrop)
+        : depthByAngle;
+    }else if(depthByDrop !== null){
+      // 蹲太低导致脚踝被遮挡或出画时，无缝改用肩/髋下沉量继续计数
+      mode = 'torso';
+      depth = depthByDrop;
+      kneeAngle = 168 - depth * 80;
     }else{
-      kneeAngle = this.angle(rh, rk, ra, aspect);
+      kneeAngle = 168;
+      depth = 0;
     }
 
-    const hipY = (lVis > 0.7 && rVis > 0.7) ? (lh.y + rh.y) / 2 : (lVis >= rVis ? lh.y : rh.y);
-    const hipX = (lVis > 0.7 && rVis > 0.7) ? (lh.x + rh.x) / 2 : (lVis >= rVis ? lh.x : rh.x);
-    const kneeY = (lVis > 0.7 && rVis > 0.7) ? (lk.y + rk.y) / 2 : (lVis >= rVis ? lk.y : rk.y);
-    const shX = (this.vis(ls) > 0.7 && this.vis(rs) > 0.7) ? (ls.x + rs.x) / 2 : (this.vis(ls) >= this.vis(rs) ? ls.x : rs.x);
-    const shY = (this.vis(ls) > 0.7 && this.vis(rs) > 0.7) ? (ls.y + rs.y) / 2 : (this.vis(ls) >= this.vis(rs) ? ls.y : rs.y);
-
-    const thighLen = Math.max(0.06, Math.abs(kneeY - hipY));
-    const trunkAngle = Math.atan2(Math.abs(shX - hipX) * aspect, Math.max(1e-4, hipY - shY)) * 180 / Math.PI;
-
-    const depthByAngle = clamp((170 - kneeAngle) / (170 - 85), 0, 1);
-    let depth = depthByAngle;
-    if(calib && calib.thighLen > 0.04){
-      const hipDrop = (hipY - calib.standHipY) / calib.thighLen;
-      const depthByHip = clamp(hipDrop / 0.55, 0, 1);
-      const kneeSpread = Math.abs(lk.x - rk.x) * aspect;
-      const isFrontView = kneeSpread > calib.thighLen * 0.65;
-      depth = isFrontView
-        ? (0.4 * depthByAngle + 0.6 * depthByHip)
-        : (0.7 * depthByAngle + 0.3 * depthByHip);
-    }
-    return { valid: true, fullBody: true, kneeAngle, hipY, hipX, thighLen, trunkAngle, depth };
+    return {
+      valid: true,
+      fullBody: hasUpper && hasKnee,
+      hasKnee,
+      mode,
+      kneeAngle,
+      hipY: hip.y,
+      shY: sh.y,
+      torsoLen,
+      thighLen,
+      trunkAngle,
+      depth
+    };
   }
 };
 
 const RepCounter = {
-  PRESETS: { loose: 0.55, normal: 0.70, strict: 0.85 },
+  PRESETS: { loose: 0.50, normal: 0.65, strict: 0.82 },
   presetOpts(strictness = 'normal'){
     return {
-      minDepth: this.PRESETS[strictness] || 0.70,
-      enterDepth: 0.25,
-      exitDepth: 0.15,
-      ascendDelta: 0.08,
-      minRepMs: 600,
-      maxRepMs: 8000,
-      maxLostFrames: 5,
-      lostMs: 1000
+      minDepth: this.PRESETS[strictness] || 0.65,
+      enterDepth: 0.22,
+      exitDepth: 0.14,
+      ascendDelta: 0.07,
+      minRepMs: 550,
+      maxRepMs: 9000,
+      maxLostFrames: 12,
+      lostMs: 2000
     };
   },
   create(opts){
@@ -3649,8 +3803,11 @@ const RepCounter = {
       st.lostFrames = (st.lostFrames || 0) + 1;
       if(!st.lostSinceTs) st.lostSinceTs = t;
       if(st.phase !== 'LOST' && st.lostFrames > o.maxLostFrames && (t - st.lostSinceTs) >= o.lostMs){
+        // 若已在底部/起身阶段，保留 peak 不清零，防止蹲太低短暂丢帧丢计数
+        if(st.phase !== 'BOTTOM' && st.phase !== 'ASCENDING'){
+          st.peak = 0; st.startTs = 0;
+        }
         st.phase = 'LOST';
-        st.peak = 0; st.startTs = 0;
         return { st, event: { type: 'lost' } };
       }
       return { st, event: null };
@@ -3659,7 +3816,7 @@ const RepCounter = {
     st.lostFrames = 0;
     st.lostSinceTs = 0;
     if(st.phase === 'LOST'){
-      st.phase = 'STANDING';
+      st.phase = (st.peak >= o.minDepth && st.startTs > 0) ? 'ASCENDING' : 'STANDING';
     }
 
     const d = frame.depth;
@@ -3681,7 +3838,7 @@ const RepCounter = {
         st.phase = 'BOTTOM';
       }else if(d < o.exitDepth){
         const dur = t - st.startTs;
-        if(st.peak >= 0.32 && dur >= 350){
+        if(st.peak >= 0.34 && dur >= 400){
           st.partial += 1;
           event = { type: 'partial', peak: st.peak };
         }
@@ -3716,14 +3873,27 @@ const RepCounter = {
 const SkeletonRenderer = {
   TORSO_EDGES: [[11,12],[11,23],[12,24],[23,24],[11,13],[13,15],[12,14],[14,16]],
   LEG_EDGES: [[23,25],[25,27],[24,26],[26,28]],
+  // 计算 object-fit:contain 模式下视频在 canvas 内的真实渲染矩形，保证骨架 100% 对齐画面
+  containRect(cw, ch, vw, vh){
+    if(!vw || !vh) return { ox: 0, oy: 0, rw: cw, rh: ch };
+    const cr = cw / ch, vr = vw / vh;
+    if(vr > cr){
+      const rw = cw, rh = cw / vr;
+      return { ox: 0, oy: (ch - rh) / 2, rw, rh };
+    }else{
+      const rh = ch, rw = ch * vr;
+      return { ox: (cw - rw) / 2, oy: 0, rw, rh };
+    }
+  },
   draw(ctx, w, h, lm, opts = {}){
     ctx.clearRect(0, 0, w, h);
     if(!lm || !opts.showSkeleton) return;
     const mirror = !!opts.mirror;
+    const box = this.containRect(w, h, opts.videoW, opts.videoH);
     const pt = (i) => {
       const p = lm[i];
-      if(!p || (p.visibility !== undefined && p.visibility < 0.45)) return null;
-      return { x: (mirror ? (1 - p.x) : p.x) * w, y: p.y * h };
+      if(!p || (p.visibility !== undefined && p.visibility < 0.35)) return null;
+      return { x: box.ox + (mirror ? (1 - p.x) : p.x) * box.rw, y: box.oy + p.y * box.rh };
     };
     ctx.save();
     ctx.lineCap = 'round';
@@ -3817,7 +3987,8 @@ const CameraCoach = {
   phase: 'IDLE', // CALIBRATING | COUNTING
   calibStart: 0,
   calibHipSamples: [],
-  calibThighSamples: [],
+  calibShSamples: [],
+  calibTorsoSamples: [],
   calib: null,
   smoothDepth: 0,
   smoothKnee: 170,
@@ -3866,7 +4037,8 @@ const CameraCoach = {
     this.phase = 'CALIBRATING';
     this.calibStart = 0;
     this.calibHipSamples = [];
-    this.calibThighSamples = [];
+    this.calibShSamples = [];
+    this.calibTorsoSamples = [];
     this.calib = null;
     this.smoothDepth = 0;
     this.smoothKnee = 170;
@@ -3884,7 +4056,7 @@ const CameraCoach = {
     this.lowPerf = false;
     this.lowFpsWarned = false;
 
-    $('#camTopBadge').textContent = `AI 镜子 · ${this.strictLabel(cfg.strictness)}`;
+    $('#camTopBadge').textContent = `AI 镜子 · ${this.strictLabel(cfg.strictness)} ▾`;
     $('#camDepthLine').style.bottom = `${Math.round(opts.minDepth * 100)}%`;
     $('#camDepthFill').style.height = '0%';
     $('#camCount').textContent = '0';
@@ -3958,12 +4130,27 @@ const CameraCoach = {
       this.phase = 'CALIBRATING';
       this.calibStart = 0;
       this.calibHipSamples = [];
-      this.calibThighSamples = [];
+      this.calibShSamples = [];
+      this.calibTorsoSamples = [];
       $('#camGuideBox').classList.remove('hidden', 'ready');
       $('#camFeedback').textContent = '已切换摄像头，请重新站立校准';
     }catch(_){
       FX.toast('切换摄像头失败');
     }
+  },
+  cycleStrictness(){
+    if(!this.active) return;
+    const order = ['normal', 'loose', 'strict'];
+    const cfg = state.settings.camera;
+    const next = order[(order.indexOf(cfg.strictness || 'normal') + 1) % order.length];
+    cfg.strictness = next;
+    Store.save();
+    const opts = RepCounter.presetOpts(next);
+    $('#camTopBadge').textContent = `AI 镜子 · ${this.strictLabel(next)} ▾`;
+    $('#camDepthLine').style.bottom = `${Math.round(opts.minDepth * 100)}%`;
+    Haptics.fire('light');
+    FX.toast(`已切换为：${this.strictLabel(next)}`);
+    if(Router.current === 'me') renderMeTab();
   },
   setPaused(flag){
     this.paused = flag;
@@ -4017,6 +4204,7 @@ const CameraCoach = {
 
       const res = PoseEngine.landmarker.detectForVideo(video, now);
       const lm = res && res.landmarks && res.landmarks[0];
+      const worldLm = res && res.worldLandmarks && res.worldLandmarks[0];
       const canvas = $('#camCanvas');
       const rect = canvas.getBoundingClientRect();
       if(canvas.width !== Math.round(rect.width) || canvas.height !== Math.round(rect.height)){
@@ -4025,12 +4213,17 @@ const CameraCoach = {
       }
       const ctx = canvas.getContext('2d');
       const aspect = video.videoWidth / Math.max(1, video.videoHeight);
-      const feat = PoseFeatures.extract(lm, aspect, this.calib);
+      const feat = PoseFeatures.extract(lm, aspect, this.calib, worldLm);
       const cfg = state.settings.camera;
 
       const bodyChip = $('#camChipBody');
-      bodyChip.textContent = feat.fullBody ? '✓ 全身入镜' : '请退后让全身入镜';
-      bodyChip.className = `cam-chip ${feat.fullBody ? 'ok' : 'warn'}`;
+      if(feat.valid){
+        bodyChip.textContent = feat.mode === 'full' ? '✓ 3D 追踪中' : '✓ 躯干接管中';
+        bodyChip.className = 'cam-chip ok';
+      }else{
+        bodyChip.textContent = '请站回镜头内';
+        bodyChip.className = 'cam-chip warn';
+      }
 
       if(feat.valid){
         this.smoothDepth = 0.35 * feat.depth + 0.65 * this.smoothDepth;
@@ -4042,15 +4235,20 @@ const CameraCoach = {
 
       if(this.phase === 'CALIBRATING'){
         $('#camChipPhase').textContent = '校准站位';
-        if(feat.fullBody && feat.kneeAngle > 145){
+        if(feat.valid && feat.hasKnee && feat.kneeAngle > 140){
           if(!this.calibStart) this.calibStart = now;
           this.calibHipSamples.push(feat.hipY);
-          this.calibThighSamples.push(feat.thighLen);
+          this.calibShSamples.push(feat.shY);
+          this.calibTorsoSamples.push(feat.torsoLen);
           const pct = Math.min(100, Math.round((now - this.calibStart) / 1500 * 100));
           $('#camGuideTip').textContent = `站立校准中 ${pct}%…`;
           if(now - this.calibStart >= 1500){
             const avg = arr => arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length);
-            this.calib = { standHipY: avg(this.calibHipSamples), thighLen: avg(this.calibThighSamples) };
+            this.calib = {
+              standHipY: avg(this.calibHipSamples),
+              standShY: avg(this.calibShSamples),
+              torsoLen: avg(this.calibTorsoSamples)
+            };
             $('#camGuideBox').classList.add('ready');
             $('#camGuideTip').textContent = '✓ 校准完成！';
             AudioEngine.success();
@@ -4068,8 +4266,9 @@ const CameraCoach = {
         }else{
           this.calibStart = 0;
           this.calibHipSamples = [];
-          this.calibThighSamples = [];
-          $('#camGuideTip').textContent = feat.fullBody ? '请保持自然直立 1.5 秒' : '请退后 2–3 米，让全身入镜';
+          this.calibShSamples = [];
+          this.calibTorsoSamples = [];
+          $('#camGuideTip').textContent = feat.valid ? '请保持自然直立 1.5 秒' : '请让肩、髋、膝入镜并直立 1.5 秒';
         }
       }else if(this.phase === 'COUNTING'){
         const opts = RepCounter.presetOpts(cfg.strictness);
@@ -4122,7 +4321,9 @@ const CameraCoach = {
         lost: !feat.valid,
         pulse: now < this.pulseUntil,
         lowPerf: this.lowPerf,
-        kneeAngle: feat.valid ? this.smoothKnee : null
+        kneeAngle: feat.valid ? this.smoothKnee : null,
+        videoW: video.videoWidth,
+        videoH: video.videoHeight
       });
     }finally{
       this.busy = false;
@@ -5194,6 +5395,7 @@ function bindEvents(){
   $('#rhythmSwitch').onclick = () => { Haptics.fire('light'); Rhythm.toggle(); };
   $('#sensorBtn').onclick = () => { Haptics.fire('light'); PocketSensor.toggle(); };
   $('#cameraBtn').onclick = () => { Haptics.fire('light'); CameraCoach.open(); };
+  $('#camTopBadge').onclick = () => CameraCoach.cycleStrictness();
   $('#camSwitchBtn').onclick = () => CameraCoach.switchFacing();
   $('#camCloseBtn').onclick = () => CameraCoach.close(true);
   $('#camPauseBtn').onclick = () => CameraCoach.togglePause();
