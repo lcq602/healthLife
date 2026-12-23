@@ -7,7 +7,7 @@
     "cap:sync": "cap sync android"
   },
   "dependencies": {
-    "@capacitor-community/keep-awake": "^6.0.0",
+    "@capacitor-community/keep-awake": "^5.0.1",
     "@capacitor/android": "^6.1.0",
     "@capacitor/app": "^6.0.0",
     "@capacitor/core": "^6.1.0",
