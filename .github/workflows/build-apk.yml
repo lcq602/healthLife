@@ -27,6 +27,12 @@ jobs:
       - name: Install deps
         run: npm install
 
+      - name: Copy pose assets
+        run: npm run pose:assets
+
+      - name: Unit tests
+        run: npm test
+
       - name: Add Android platform
         run: npx cap add android
 
@@ -36,6 +42,7 @@ jobs:
           grep -q 'android.permission.VIBRATE' "$MANIFEST" || sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.VIBRATE" />#' "$MANIFEST"
           grep -q 'android.permission.POST_NOTIFICATIONS' "$MANIFEST" || sed -i 's#<uses-permission android:name="android.permission.VIBRATE" />#<uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />#' "$MANIFEST"
           grep -q 'android.permission.SCHEDULE_EXACT_ALARM' "$MANIFEST" || sed -i 's#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />#' "$MANIFEST"
+          grep -q 'android.permission.CAMERA' "$MANIFEST" || sed -i 's#<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />#<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />#' "$MANIFEST"
           grep -q 'android:screenOrientation=' "$MANIFEST" || sed -i 's#<activity#<activity android:screenOrientation="portrait"#' "$MANIFEST"
 
       - name: Generate icons & splash screens

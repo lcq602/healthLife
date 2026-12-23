@@ -936,6 +936,113 @@ main{padding:12px 16px 0;}
 }
 .time-input:focus{border-color:var(--squat);}
 
+/* ===== v3.0 AI 镜子全屏层 ===== */
+.cam-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  min-height:30px;padding:0 10px;border-radius:999px;
+  background:var(--plank-dim);border:1px solid rgba(0,229,255,.45);
+  font-size:12px;font-weight:700;color:var(--plank);
+  transition:transform 120ms,box-shadow 150ms;
+}
+.cam-pill:active{transform:scale(.94);}
+.cam-pill.disabled{opacity:.42;filter:grayscale(1);}
+
+.cam-layer{
+  position:fixed;inset:0;z-index:102;
+  display:none;flex-direction:column;justify-content:space-between;
+  padding:calc(12px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+  background:#090B0E;
+  opacity:0;transition:opacity 260ms ease;
+}
+.cam-layer.show{display:flex;}
+.cam-layer.visible{opacity:1;}
+.cam-top{
+  width:100%;max-width:460px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.cam-top-btns{display:flex;align-items:center;gap:8px;}
+.cam-stage{
+  position:relative;width:100%;max-width:460px;margin:10px auto;
+  flex:1;min-height:280px;max-height:58dvh;
+  border-radius:22px;overflow:hidden;
+  background:#11151C;border:1px solid var(--line-strong);
+  box-shadow:0 16px 40px rgba(0,0,0,.6);
+}
+.cam-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.cam-video.mirror{transform:scaleX(-1);}
+.cam-canvas{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.cam-guide-box{
+  position:absolute;inset:10% 18%;
+  border:2px dashed rgba(0,229,255,.55);border-radius:24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding-bottom:14px;pointer-events:none;
+  transition:border-color 220ms,opacity 320ms;
+}
+.cam-guide-box.ready{border-color:var(--squat);box-shadow:inset 0 0 24px rgba(204,255,0,.18);}
+.cam-guide-box.hidden{opacity:0;}
+.cam-guide-tip{
+  font-size:12px;font-weight:700;color:#fff;
+  background:rgba(15,17,21,.75);padding:5px 12px;border-radius:999px;
+}
+.cam-depth-wrap{
+  position:absolute;right:12px;top:14%;bottom:14%;width:12px;
+  border-radius:999px;background:rgba(15,17,21,.68);
+  border:1px solid rgba(255,255,255,.18);overflow:hidden;pointer-events:none;
+}
+.cam-depth-fill{
+  position:absolute;left:0;right:0;bottom:0;height:0%;
+  background:var(--grad-energy);border-radius:999px;
+  transition:height 70ms linear;
+}
+.cam-depth-line{
+  position:absolute;left:-2px;right:-2px;height:2px;
+  background:#CCFF00;box-shadow:0 0 8px #CCFF00;
+}
+.cam-loading{
+  position:absolute;inset:0;z-index:4;
+  background:rgba(15,17,21,.86);backdrop-filter:blur(6px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  text-align:center;padding:20px;
+}
+.cam-loading.show{display:flex;}
+.cam-spinner{
+  width:38px;height:38px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.12);border-top-color:var(--plank);
+  animation:spinFast .8s linear infinite;
+}
+.cam-status-row{
+  width:100%;max-width:460px;margin:0 auto 8px;
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.cam-chip{
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:var(--bg-2);border:1px solid var(--line);color:var(--text-2);
+}
+.cam-chip.ok{background:var(--squat-dim);border-color:rgba(204,255,0,.4);color:var(--squat);}
+.cam-chip.warn{background:var(--hot-dim);border-color:rgba(255,107,26,.45);color:var(--hot);}
+.cam-hud{
+  width:100%;max-width:460px;margin:0 auto 10px;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
+}
+.cam-big-num{font-size:48px;font-weight:900;color:var(--squat);line-height:1;text-align:center;}
+.cam-hud-box{text-align:center;}
+.cam-hud-k{font-size:11px;color:var(--text-2);font-weight:600;}
+.cam-hud-v{font-size:20px;font-weight:800;color:var(--plank);margin-top:2px;}
+.cam-feedback{
+  min-height:36px;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 10px;max-width:460px;width:100%;
+}
+.cam-fb-pill{
+  padding:6px 14px;border-radius:999px;
+  background:rgba(204,255,0,.14);border:1px solid rgba(204,255,0,.35);
+  color:#fff;font-size:13px;font-weight:700;text-align:center;
+}
+.cam-fb-pill.warn{background:var(--hot-dim);border-color:rgba(255,107,26,.5);color:#ffd2b8;}
+
 @media (prefers-reduced-motion:reduce){
   .bat-wave-1,.bat-wave-2,.focus-layer,.plank-ring-wrap,.levelup-rays,.xp-fill::after,.ring-over.show,.sensor-dot{animation:none !important;}
   .page.active{animation:fadeIn 150ms ease;}
@@ -1043,6 +1150,9 @@ main{padding:12px 16px 0;}
         <div class="card-head">
           <div class="card-title"><span class="tag-dot squat"></span>深蹲 · 动能</div>
           <div class="squat-tools">
+            <button class="cam-pill" id="cameraBtn" aria-label="打开 AI 镜子摄像头深蹲计数">
+              <span id="cameraIco"></span><span>AI镜子</span>
+            </button>
             <button class="sensor-pill" id="sensorBtn" aria-pressed="false">
               <span id="sensorIco"></span><span>揣兜</span>
             </button>
@@ -1377,6 +1487,33 @@ main{padding:12px 16px 0;}
         </div>
       </div>
 
+      <div class="set-group-title">AI 镜子（摄像头深蹲）</div>
+      <div class="set-list">
+        <div class="set-row">
+          <div><div class="set-label">深蹲判定标准</div><div class="set-desc">默认标准（膝角 ≈ 110°）</div></div>
+          <div class="seg" id="segCamStrict">
+            <button class="seg-btn" data-val="loose">宽松</button>
+            <button class="seg-btn active" data-val="normal">标准</button>
+            <button class="seg-btn" data-val="strict">严格</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div><div class="set-label">显示霓虹骨架</div><div class="set-desc">关闭可略微降低发热</div></div>
+          <div class="switch on" id="setCamSkeleton"><span class="switch-track"><span class="switch-thumb"></span></span></div>
+        </div>
+        <div class="set-row">
+          <div class="set-label">默认摄像头</div>
+          <div class="seg" id="segCamFacing">
+            <button class="seg-btn active" data-val="user">前置</button>
+            <button class="seg-btn" data-val="environment">后置</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div><div class="set-label">站位引导说明</div><div class="set-desc">查看最佳拍摄角度与隐私说明</div></div>
+          <button class="btn btn-ghost" style="min-height:36px;padding:0 12px;font-size:12px;" id="camGuideAgainBtn">查看</button>
+        </div>
+      </div>
+
       <div class="set-group-title">提醒设置</div>
       <div class="set-list">
         <div class="set-row">
@@ -1430,7 +1567,7 @@ main{padding:12px 16px 0;}
             <div class="set-label">关于《腿抖日记》</div>
             <div class="set-desc">Core & Iron Legs · 腿在抖，脂肪在哭</div>
           </div>
-          <span class="tnum" style="font-size:12px;color:var(--text-3)">v2.0.0</span>
+          <span class="tnum" style="font-size:12px;color:var(--text-3)">v3.0.0</span>
         </div>
       </div>
     </section>
@@ -1525,6 +1662,61 @@ main{padding:12px 16px 0;}
   </div>
 </div>
 
+<!-- AI 镜子全屏层 -->
+<div class="cam-layer" id="cameraLayer" aria-hidden="true">
+  <div class="cam-top">
+    <span class="focus-badge" id="camTopBadge">AI 镜子 · 标准深度</span>
+    <div class="cam-top-btns">
+      <button class="focus-close" id="camSwitchBtn" aria-label="切换前后摄像头"></button>
+      <button class="focus-close" id="camCloseBtn" aria-label="结束 AI 镜子"></button>
+    </div>
+  </div>
+
+  <div class="cam-stage">
+    <video class="cam-video mirror" id="camVideo" playsinline muted autoplay></video>
+    <canvas class="cam-canvas" id="camCanvas"></canvas>
+    <div class="cam-guide-box" id="camGuideBox">
+      <div class="cam-guide-tip" id="camGuideTip">请退后 2–3 米，让全身入镜并保持站立 1.5 秒</div>
+    </div>
+    <div class="cam-depth-wrap" aria-hidden="true">
+      <div class="cam-depth-fill" id="camDepthFill"></div>
+      <div class="cam-depth-line" id="camDepthLine" style="bottom:70%"></div>
+    </div>
+    <div class="cam-loading" id="camLoading">
+      <div class="cam-spinner"></div>
+      <div style="font-size:15px;font-weight:700" id="camLoadingText">AI 教练加载中…</div>
+      <div style="font-size:12px;color:var(--text-2)">纯本地离线分析 · 画面不录像不上传</div>
+    </div>
+  </div>
+
+  <div class="cam-status-row">
+    <span class="cam-chip" id="camChipBody">等待入镜</span>
+    <span class="cam-chip" id="camChipPhase">待校准</span>
+    <span class="cam-chip tnum" id="camChipFps">-- FPS</span>
+  </div>
+
+  <div class="cam-hud">
+    <div class="cam-hud-box">
+      <div class="cam-hud-k">本次质量</div>
+      <div class="cam-hud-v tnum" id="camScore">--</div>
+    </div>
+    <div class="cam-big-num tnum" id="camCount">0</div>
+    <div class="cam-hud-box">
+      <div class="cam-hud-k">实时膝角</div>
+      <div class="cam-hud-v tnum" id="camAngle">--°</div>
+    </div>
+  </div>
+
+  <div class="cam-feedback">
+    <div class="cam-fb-pill" id="camFeedback">站在镜头侧前方 45°，准备开始！</div>
+  </div>
+
+  <div class="focus-actions" style="margin:0 auto;">
+    <button class="btn btn-ghost" id="camPauseBtn">❚❚ 暂停</button>
+    <button class="btn btn-primary" id="camStopBtn">■ 结束结算</button>
+  </div>
+</div>
+
 <!-- 倒计时遮罩 -->
 <div class="countdown-overlay" id="countdownOverlay">
   <div class="countdown-num tnum" id="countdownNum">3</div>
@@ -1577,6 +1769,8 @@ const ICONS = {
   close: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
   share: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
   pocket: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>',
+  camera: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+  flip: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
   lv1: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 11h20v6H2z"/><path d="M5 17v3M19 17v3"/></svg>',
   lv2: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v8H7z"/><path d="M5 12h14v3H5z"/><path d="M12 15v5M8 20h8"/></svg>',
   lv3: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v7l-3 5v6h4v-5l2-3 2 3v5h4v-6l-3-5V3z"/></svg>',
@@ -1608,7 +1802,10 @@ const ACHIEVEMENTS = [
   { id:'plank_5min', name:'五分钟石像', emoji:'🗿', desc:'单次平板支撑达到 300 秒' },
   { id:'night_owl', name:'夜猫健身', emoji:'🦉', desc:'23:00 后完成打卡' },
   { id:'early_bird', name:'闻鸡起蹲', emoji:'🐓', desc:'7:00 前完成打卡' },
-  { id:'comeback', name:'浪子回头', emoji:'🚀', desc:'断签 ≥ 3 天后重新打卡' }
+  { id:'comeback', name:'浪子回头', emoji:'🚀', desc:'断签 ≥ 3 天后重新打卡' },
+  { id:'ai_verified', name:'AI 认证', emoji:'🤖', desc:'使用 AI 镜子累计完成 20 个深蹲' },
+  { id:'textbook_form', name:'标准教科书', emoji:'📐', desc:'单次 AI 镜子训练（≥5个）平均分 ≥ 90' },
+  { id:'abyss_gazer', name:'深渊凝视者', emoji:'🕳️', desc:'严格深度档累计完成 50 个深蹲' }
 ];
 
 const MOODS = ['🔥燃爆了','😵腿废了','🥲勉强完成','😤报复性训练','🛌被床封印','🍗吃多了来赎罪','🧘佛系打卡','💀明天下不了楼'];
@@ -1698,7 +1895,8 @@ function defaultState(){
       plankMode: 'up',
       soundPack: 'tech',
       sensorSensitivity: 2,
-      reminder: { enabled: false, hour: 21, minute: 0 }
+      reminder: { enabled: false, hour: 21, minute: 0 },
+      camera: { facing: 'user', strictness: 'normal', showSkeleton: true, guideSeen: false }
     },
     days: {},
     stats: { bestPlank: 0, longestStreak: 0 },
@@ -1731,7 +1929,8 @@ const Store = {
           goals: { ...def.settings.goals, ...(parsed.settings && parsed.settings.goals || {}) },
           rhythm: { ...def.settings.rhythm, ...(parsed.settings && parsed.settings.rhythm || {}) },
           squatSet: { ...def.settings.squatSet, ...(parsed.settings && parsed.settings.squatSet || {}) },
-          reminder: { ...def.settings.reminder, ...(parsed.settings && parsed.settings.reminder || {}) }
+          reminder: { ...def.settings.reminder, ...(parsed.settings && parsed.settings.reminder || {}) },
+          camera: { ...def.settings.camera, ...(parsed.settings && parsed.settings.camera || {}) }
         },
         stats: { ...def.stats, ...(parsed.stats || {}) },
         levels: { '1': def.createdAt, ...(parsed.levels || {}) },
@@ -2636,6 +2835,10 @@ function renderMeTab(){
   const rem = s.reminder || { enabled: false, hour: 21, minute: 0 };
   $('#setReminderOn').classList.toggle('on', !!rem.enabled);
   $('#setReminderTime').value = `${String(rem.hour).padStart(2,'0')}:${String(rem.minute).padStart(2,'0')}`;
+  const camCfg = s.camera || { facing: 'user', strictness: 'normal', showSkeleton: true, guideSeen: false };
+  $$('#segCamStrict .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === camCfg.strictness));
+  $('#setCamSkeleton').classList.toggle('on', camCfg.showSkeleton !== false);
+  $$('#segCamFacing .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === camCfg.facing));
   $('#rhyDownVal').textContent = `${s.rhythm.down}s`;
   $('#rhyHoldVal').textContent = `${s.rhythm.hold}s`;
   $('#rhyUpVal').textContent = `${s.rhythm.up}s`;
@@ -2681,6 +2884,10 @@ const RestTimer = {
       AudioEngine.start();
       Haptics.fire('milestone');
       FX.toast('别刷手机了，下一组开始！');
+    }
+    if(typeof CameraCoach !== 'undefined' && CameraCoach.active && CameraCoach.pausedByRest){
+      CameraCoach.pausedByRest = false;
+      CameraCoach.setPaused(false);
     }
   },
   loop(){
@@ -2839,11 +3046,11 @@ const SquatCtrl = {
       Haptics.fire('medium');
       FX.ripple($('#squatOrbArea'));
       FX.floatText($('#squatOrbArea'), isMuyu ? `功德 +${actual}` : `+${actual}`);
-    }else if(source === 'rhythm' || source === 'sensor'){
+    }else if(source === 'rhythm' || source === 'sensor' || source === 'camera'){
       AudioEngine.tick(0);
       Haptics.fire('tap');
-      FX.ripple($('#squatOrbArea'));
-      if(isMuyu) FX.floatText($('#squatOrbArea'), muyuWord());
+      if(source !== 'camera') FX.ripple($('#squatOrbArea'));
+      if(isMuyu && source !== 'camera') FX.floatText($('#squatOrbArea'), muyuWord());
     }
 
     // 整组模式：跨越每组整数倍时触发休息倒计时
@@ -2853,6 +3060,10 @@ const SquatCtrl = {
       const nextSquats = prevSquats + actual;
       if(Math.floor(nextSquats / reps) > Math.floor(prevSquats / reps)){
         RestTimer.start(setCfg.restSec || 45);
+        if(source === 'camera' && CameraCoach.active && !CameraCoach.paused){
+          CameraCoach.pausedByRest = true;
+          CameraCoach.setPaused(true);
+        }
       }
     }
   },
@@ -3029,6 +3240,632 @@ function runCountdown(onDone){
   };
   tick();
 }
+
+/* ===== 10.5 AI 镜子纯函数引擎（PoseFeatures & RepCounter） ===== */
+const PoseFeatures = {
+  angle(a, b, c, aspect = 1){
+    const abx = (a.x - b.x) * aspect, aby = a.y - b.y;
+    const cbx = (c.x - b.x) * aspect, cby = c.y - b.y;
+    const dot = abx * cbx + aby * cby;
+    const mag = Math.hypot(abx, aby) * Math.hypot(cbx, cby) + 1e-6;
+    return Math.acos(clamp(dot / mag, -1, 1)) * 180 / Math.PI;
+  },
+  vis(p){ return p && typeof p.visibility === 'number' ? p.visibility : 0; },
+  extract(lm, aspect = 1, calib = null){
+    if(!lm || lm.length < 29) return { valid: false, fullBody: false };
+    const ls = lm[11], rs = lm[12], lh = lm[23], rh = lm[24], lk = lm[25], rk = lm[26], la = lm[27], ra = lm[28];
+    const lVis = Math.min(this.vis(lh), this.vis(lk), this.vis(la));
+    const rVis = Math.min(this.vis(rh), this.vis(rk), this.vis(ra));
+    const shoulderVis = Math.max(this.vis(ls), this.vis(rs));
+    const fullBody = Math.max(lVis, rVis) >= 0.5 && shoulderVis >= 0.5;
+    if(!fullBody) return { valid: false, fullBody: false };
+
+    let kneeAngle;
+    if(lVis > 0.7 && rVis > 0.7){
+      kneeAngle = (this.angle(lh, lk, la, aspect) + this.angle(rh, rk, ra, aspect)) / 2;
+    }else if(lVis >= rVis){
+      kneeAngle = this.angle(lh, lk, la, aspect);
+    }else{
+      kneeAngle = this.angle(rh, rk, ra, aspect);
+    }
+
+    const hipY = (lVis > 0.7 && rVis > 0.7) ? (lh.y + rh.y) / 2 : (lVis >= rVis ? lh.y : rh.y);
+    const hipX = (lVis > 0.7 && rVis > 0.7) ? (lh.x + rh.x) / 2 : (lVis >= rVis ? lh.x : rh.x);
+    const kneeY = (lVis > 0.7 && rVis > 0.7) ? (lk.y + rk.y) / 2 : (lVis >= rVis ? lk.y : rk.y);
+    const shX = (this.vis(ls) > 0.7 && this.vis(rs) > 0.7) ? (ls.x + rs.x) / 2 : (this.vis(ls) >= this.vis(rs) ? ls.x : rs.x);
+    const shY = (this.vis(ls) > 0.7 && this.vis(rs) > 0.7) ? (ls.y + rs.y) / 2 : (this.vis(ls) >= this.vis(rs) ? ls.y : rs.y);
+
+    const thighLen = Math.max(0.06, Math.abs(kneeY - hipY));
+    const trunkAngle = Math.atan2(Math.abs(shX - hipX) * aspect, Math.max(1e-4, hipY - shY)) * 180 / Math.PI;
+
+    const depthByAngle = clamp((170 - kneeAngle) / (170 - 85), 0, 1);
+    let depth = depthByAngle;
+    if(calib && calib.thighLen > 0.04){
+      const hipDrop = (hipY - calib.standHipY) / calib.thighLen;
+      const depthByHip = clamp(hipDrop / 0.55, 0, 1);
+      const kneeSpread = Math.abs(lk.x - rk.x) * aspect;
+      const isFrontView = kneeSpread > calib.thighLen * 0.65;
+      depth = isFrontView
+        ? (0.4 * depthByAngle + 0.6 * depthByHip)
+        : (0.7 * depthByAngle + 0.3 * depthByHip);
+    }
+    return { valid: true, fullBody: true, kneeAngle, hipY, hipX, thighLen, trunkAngle, depth };
+  }
+};
+
+const RepCounter = {
+  PRESETS: { loose: 0.55, normal: 0.70, strict: 0.85 },
+  presetOpts(strictness = 'normal'){
+    return {
+      minDepth: this.PRESETS[strictness] || 0.70,
+      enterDepth: 0.25,
+      exitDepth: 0.15,
+      ascendDelta: 0.08,
+      minRepMs: 600,
+      maxRepMs: 8000,
+      maxLostFrames: 5,
+      lostMs: 1000
+    };
+  },
+  create(opts){
+    return {
+      phase: 'STANDING',
+      peak: 0,
+      startTs: 0,
+      bottomTs: 0,
+      maxTrunk: 0,
+      count: 0,
+      partial: 0,
+      lostFrames: 0,
+      lostSinceTs: 0
+    };
+  },
+  scoreRep(peak, downMs, maxTrunk, minDepth){
+    const depthNorm = clamp((peak - minDepth) / Math.max(0.1, 1 - minDepth), 0, 1);
+    const depthScore = 36 + depthNorm * 14; // 满分 50
+    let tempoScore = 25;
+    if(downMs < 500) tempoScore = 10;
+    else if(downMs < 800) tempoScore = 17;
+    else if(downMs > 3200) tempoScore = 20;
+    let trunkScore = 25;
+    if(maxTrunk > 52) trunkScore = 10;
+    else if(maxTrunk > 45) trunkScore = 16;
+    else if(maxTrunk > 38) trunkScore = 21;
+    const score = Math.round(clamp(depthScore + tempoScore + trunkScore, 40, 100));
+
+    let feedback = '达标 ✓ 稳步推进';
+    let warn = false;
+    if(maxTrunk > 45){ feedback = '挺胸！别弯腰驼背'; warn = true; }
+    else if(downMs < 800){ feedback = '慢一点，别砸下去'; warn = true; }
+    else if(peak >= 0.85){ feedback = '深度满分 🔥 腿在发光！'; }
+    return { score, feedback, warn };
+  },
+  step(prev, frame, opts){
+    const o = { ...this.presetOpts('normal'), ...(opts || {}) };
+    const st = { ...prev };
+    const t = frame.t;
+
+    if(!frame.valid){
+      st.lostFrames = (st.lostFrames || 0) + 1;
+      if(!st.lostSinceTs) st.lostSinceTs = t;
+      if(st.phase !== 'LOST' && st.lostFrames > o.maxLostFrames && (t - st.lostSinceTs) >= o.lostMs){
+        st.phase = 'LOST';
+        st.peak = 0; st.startTs = 0;
+        return { st, event: { type: 'lost' } };
+      }
+      return { st, event: null };
+    }
+
+    st.lostFrames = 0;
+    st.lostSinceTs = 0;
+    if(st.phase === 'LOST'){
+      st.phase = 'STANDING';
+    }
+
+    const d = frame.depth;
+    const trunk = frame.trunkAngle || 0;
+    let event = null;
+
+    if(st.phase === 'STANDING'){
+      if(d > o.enterDepth){
+        st.phase = 'DESCENDING';
+        st.startTs = t;
+        st.peak = d;
+        st.bottomTs = t;
+        st.maxTrunk = trunk;
+      }
+    }else if(st.phase === 'DESCENDING'){
+      if(d > st.peak){ st.peak = d; st.bottomTs = t; }
+      if(trunk > st.maxTrunk) st.maxTrunk = trunk;
+      if(d >= o.minDepth){
+        st.phase = 'BOTTOM';
+      }else if(d < o.exitDepth){
+        const dur = t - st.startTs;
+        if(st.peak >= 0.32 && dur >= 350){
+          st.partial += 1;
+          event = { type: 'partial', peak: st.peak };
+        }
+        st.phase = 'STANDING';
+        st.peak = 0; st.startTs = 0;
+      }
+    }else if(st.phase === 'BOTTOM'){
+      if(d > st.peak){ st.peak = d; st.bottomTs = t; }
+      if(trunk > st.maxTrunk) st.maxTrunk = trunk;
+      if(d < st.peak - o.ascendDelta){
+        st.phase = 'ASCENDING';
+      }
+    }else if(st.phase === 'ASCENDING'){
+      if(d > st.peak){ st.peak = d; }
+      if(d < o.exitDepth){
+        const durMs = t - st.startTs;
+        const downMs = Math.max(100, st.bottomTs - st.startTs);
+        if(durMs >= o.minRepMs && durMs <= o.maxRepMs){
+          st.count += 1;
+          const { score, feedback, warn } = this.scoreRep(st.peak, downMs, st.maxTrunk, o.minDepth);
+          event = { type: 'rep', count: st.count, score, depth: st.peak, durMs, downMs, trunkAngle: st.maxTrunk, feedback, warn };
+        }
+        st.phase = 'STANDING';
+        st.peak = 0; st.startTs = 0;
+      }
+    }
+    return { st, event };
+  }
+};
+
+/* ===== 10.6 SkeletonRenderer & PoseEngine & CameraCoach ===== */
+const SkeletonRenderer = {
+  TORSO_EDGES: [[11,12],[11,23],[12,24],[23,24],[11,13],[13,15],[12,14],[14,16]],
+  LEG_EDGES: [[23,25],[25,27],[24,26],[26,28]],
+  draw(ctx, w, h, lm, opts = {}){
+    ctx.clearRect(0, 0, w, h);
+    if(!lm || !opts.showSkeleton) return;
+    const mirror = !!opts.mirror;
+    const pt = (i) => {
+      const p = lm[i];
+      if(!p || (p.visibility !== undefined && p.visibility < 0.45)) return null;
+      return { x: (mirror ? (1 - p.x) : p.x) * w, y: p.y * h };
+    };
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 3;
+
+    const drawEdges = (edges, color, glow) => {
+      ctx.strokeStyle = opts.lost ? 'rgba(160,170,180,0.45)' : color;
+      ctx.shadowColor = glow ? color : 'transparent';
+      ctx.shadowBlur = glow ? 14 : 0;
+      ctx.beginPath();
+      for(const [a, b] of edges){
+        const pa = pt(a), pb = pt(b);
+        if(pa && pb){ ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); }
+      }
+      ctx.stroke();
+    };
+
+    drawEdges(this.TORSO_EDGES, '#00E5FF', false);
+    drawEdges(this.LEG_EDGES, '#CCFF00', !!opts.pulse && !opts.lowPerf);
+
+    // 关键关节点白点
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = opts.lost ? 'rgba(200,200,200,0.5)' : '#FFFFFF';
+    [11,12,13,14,15,16,23,24,25,26,27,28].forEach(i => {
+      const p = pt(i);
+      if(!p) return;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // 膝关节旁标注角度
+    if(opts.kneeAngle && !opts.lost){
+      const kp = pt(25) || pt(26);
+      if(kp){
+        ctx.font = '700 13px sans-serif';
+        ctx.fillStyle = '#0F1115';
+        const label = `${Math.round(opts.kneeAngle)}°`;
+        const tw = ctx.measureText(label).width + 10;
+        ctx.fillRect(kp.x + 8, kp.y - 11, tw, 20);
+        ctx.fillStyle = '#CCFF00';
+        ctx.fillText(label, kp.x + 13, kp.y + 4);
+      }
+    }
+    ctx.restore();
+  }
+};
+
+const PoseEngine = {
+  landmarker: null,
+  async load(onStatus){
+    if(this.landmarker) return this.landmarker;
+    if(location.protocol === 'file:'){
+      throw new Error('FILE_PROTOCOL');
+    }
+    if(onStatus) onStatus('加载 AI 姿态引擎…');
+    const mod = await import('./vendor/pose/vision_bundle.mjs');
+    const { FilesetResolver, PoseLandmarker } = mod;
+    const fileset = await FilesetResolver.forVisionTasks('./vendor/pose/wasm');
+    const makeOpts = (delegate) => ({
+      baseOptions: { modelAssetPath: './vendor/pose/pose_landmarker_lite.task', delegate },
+      runningMode: 'VIDEO',
+      numPoses: 1,
+      minPoseDetectionConfidence: 0.5,
+      minPosePresenceConfidence: 0.5,
+      minTrackingConfidence: 0.5
+    });
+    if(onStatus) onStatus('初始化神经网络模型…');
+    try{
+      this.landmarker = await PoseLandmarker.createFromOptions(fileset, makeOpts('GPU'));
+    }catch(_){
+      this.landmarker = await PoseLandmarker.createFromOptions(fileset, makeOpts('CPU'));
+    }
+    return this.landmarker;
+  },
+  close(){
+    try{ if(this.landmarker){ this.landmarker.close(); this.landmarker = null; } }catch(_){}
+  }
+};
+
+const CameraCoach = {
+  active: false,
+  paused: false,
+  pausedByRest: false,
+  busy: false,
+  stream: null,
+  rafId: null,
+  vfcId: null,
+  startedAt: 0,
+  heatWarned: false,
+  phase: 'IDLE', // CALIBRATING | COUNTING
+  calibStart: 0,
+  calibHipSamples: [],
+  calibThighSamples: [],
+  calib: null,
+  smoothDepth: 0,
+  smoothKnee: 170,
+  smoothTrunk: 10,
+  repState: null,
+  scores: [],
+  depths: [],
+  durs: [],
+  bestStreak: 0,
+  curStreak: 0,
+  pulseUntil: 0,
+  fpsFrames: 0,
+  fpsLastTs: 0,
+  lowPerf: false,
+  lowFpsWarned: false,
+
+  strictLabel(s){
+    return s === 'loose' ? '宽松深度' : (s === 'strict' ? '严格深度' : '标准深度');
+  },
+  open(){
+    if(Rhythm.running) Rhythm.stop();
+    if(PocketSensor.active) PocketSensor.stop();
+    if(location.protocol === 'file:'){
+      FX.toast('AI 镜子需要用 npx serve www 或安装 APK 后使用');
+      return;
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      FX.toast('当前环境不支持摄像头，请改用揣兜感应或按钮计数');
+      return;
+    }
+    const cfg = state.settings.camera || { facing: 'user', strictness: 'normal', showSkeleton: true, guideSeen: false };
+    if(!cfg.guideSeen){
+      Sheets.cameraGuide(() => this._launch());
+      return;
+    }
+    this._launch();
+  },
+  async _launch(){
+    AudioEngine.unlock();
+    const cfg = state.settings.camera;
+    const opts = RepCounter.presetOpts(cfg.strictness);
+    this.active = true;
+    this.paused = false;
+    this.pausedByRest = false;
+    this.busy = false;
+    this.phase = 'CALIBRATING';
+    this.calibStart = 0;
+    this.calibHipSamples = [];
+    this.calibThighSamples = [];
+    this.calib = null;
+    this.smoothDepth = 0;
+    this.smoothKnee = 170;
+    this.smoothTrunk = 10;
+    this.repState = RepCounter.create(opts);
+    this.scores = [];
+    this.depths = [];
+    this.durs = [];
+    this.bestStreak = 0;
+    this.curStreak = 0;
+    this.startedAt = Date.now();
+    this.heatWarned = false;
+    this.fpsFrames = 0;
+    this.fpsLastTs = performance.now();
+    this.lowPerf = false;
+    this.lowFpsWarned = false;
+
+    $('#camTopBadge').textContent = `AI 镜子 · ${this.strictLabel(cfg.strictness)}`;
+    $('#camDepthLine').style.bottom = `${Math.round(opts.minDepth * 100)}%`;
+    $('#camDepthFill').style.height = '0%';
+    $('#camCount').textContent = '0';
+    $('#camScore').textContent = '--';
+    $('#camAngle').textContent = '--°';
+    $('#camPauseBtn').textContent = '❚❚ 暂停';
+    $('#camGuideBox').classList.remove('hidden', 'ready');
+    $('#camGuideTip').textContent = '请退后 2–3 米，让全身入镜并保持站立 1.5 秒';
+    $('#camFeedback').textContent = '正在准备摄像头与 AI 教练…';
+    $('#camFeedback').classList.remove('warn');
+    $('#camLoading').classList.add('show');
+
+    const layer = $('#cameraLayer');
+    layer.classList.add('show');
+    layer.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => layer.classList.add('visible'));
+    NativeBridge.keepAwake();
+
+    try{
+      $('#camLoadingText').textContent = '请求相机权限…';
+      await this.startCamera();
+      await PoseEngine.load(msg => { $('#camLoadingText').textContent = msg; });
+      if(!this.active) return;
+      $('#camLoading').classList.remove('show');
+      $('#camFeedback').textContent = '请站入虚线框内，保持全身入镜 1.5 秒校准';
+      this.scheduleNextFrame();
+    }catch(err){
+      const msg = err && err.message === 'FILE_PROTOCOL'
+        ? 'AI 镜子需要用 npx serve www 或安装 APK 后使用'
+        : (err && err.name === 'NotAllowedError'
+          ? '未授予相机权限，请到系统设置开启'
+          : 'AI 镜子启动失败，请检查相机或设备性能');
+      this.close(false);
+      Sheets.confirm(
+        '无法启动 AI 镜子',
+        msg,
+        '改用揣兜感应',
+        () => PocketSensor.toggle(),
+        '知道了'
+      );
+    }
+  },
+  async startCamera(){
+    this.stopCamera();
+    const facing = (state.settings.camera && state.settings.camera.facing) || 'user';
+    const video = $('#camVideo');
+    video.classList.toggle('mirror', facing === 'user');
+    this.stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: facing }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30, max: 30 } },
+      audio: false
+    });
+    video.srcObject = this.stream;
+    await video.play();
+  },
+  stopCamera(){
+    if(this.stream){
+      this.stream.getTracks().forEach(t => { try{ t.stop(); }catch(_){} });
+      this.stream = null;
+    }
+    const video = $('#camVideo');
+    if(video) video.srcObject = null;
+  },
+  async switchFacing(){
+    if(!this.active) return;
+    const cfg = state.settings.camera;
+    cfg.facing = cfg.facing === 'user' ? 'environment' : 'user';
+    Store.save();
+    Haptics.fire('light');
+    try{
+      await this.startCamera();
+      this.phase = 'CALIBRATING';
+      this.calibStart = 0;
+      this.calibHipSamples = [];
+      this.calibThighSamples = [];
+      $('#camGuideBox').classList.remove('hidden', 'ready');
+      $('#camFeedback').textContent = '已切换摄像头，请重新站立校准';
+    }catch(_){
+      FX.toast('切换摄像头失败');
+    }
+  },
+  setPaused(flag){
+    this.paused = flag;
+    $('#camPauseBtn').textContent = flag ? '▶ 继续' : '❚❚ 暂停';
+    $('#camChipPhase').textContent = flag ? '已暂停' : (this.phase === 'COUNTING' ? '识别中' : '校准中');
+    if(flag) $('#camFeedback').textContent = this.pausedByRest ? '组间休息中，休息完自动继续…' : '已暂停识别';
+  },
+  togglePause(){
+    if(!this.active) return;
+    this.pausedByRest = false;
+    this.setPaused(!this.paused);
+    Haptics.fire('light');
+  },
+  scheduleNextFrame(){
+    if(!this.active) return;
+    const video = $('#camVideo');
+    if(video && typeof video.requestVideoFrameCallback === 'function'){
+      this.vfcId = video.requestVideoFrameCallback(() => this.onFrame());
+    }else{
+      this.rafId = requestAnimationFrame(() => this.onFrame());
+    }
+  },
+  onFrame(){
+    if(!this.active) return;
+    this.scheduleNextFrame();
+    if(this.paused || this.busy || !PoseEngine.landmarker) return;
+    const video = $('#camVideo');
+    if(!video || video.readyState < 2 || !video.videoWidth) return;
+
+    this.busy = true;
+    try{
+      const now = performance.now();
+      // FPS 监测与自适应降级
+      this.fpsFrames++;
+      if(now - this.fpsLastTs >= 2000){
+        const fps = Math.round(this.fpsFrames * 1000 / (now - this.fpsLastTs));
+        $('#camChipFps').textContent = `${fps} FPS`;
+        this.lowPerf = fps < 12;
+        if(fps < 8 && !this.lowFpsWarned && this.phase === 'COUNTING'){
+          this.lowFpsWarned = true;
+          FX.toast('当前帧率偏低，若卡顿可关闭骨架或改用揣兜感应');
+        }
+        this.fpsFrames = 0;
+        this.fpsLastTs = now;
+      }
+      // 15 分钟发热温和提醒
+      if(!this.heatWarned && Date.now() - this.startedAt > 15 * 60 * 1000){
+        this.heatWarned = true;
+        FX.toast('手机有点热，休息一下再继续？');
+      }
+
+      const res = PoseEngine.landmarker.detectForVideo(video, now);
+      const lm = res && res.landmarks && res.landmarks[0];
+      const canvas = $('#camCanvas');
+      const rect = canvas.getBoundingClientRect();
+      if(canvas.width !== Math.round(rect.width) || canvas.height !== Math.round(rect.height)){
+        canvas.width = Math.max(1, Math.round(rect.width));
+        canvas.height = Math.max(1, Math.round(rect.height));
+      }
+      const ctx = canvas.getContext('2d');
+      const aspect = video.videoWidth / Math.max(1, video.videoHeight);
+      const feat = PoseFeatures.extract(lm, aspect, this.calib);
+      const cfg = state.settings.camera;
+
+      const bodyChip = $('#camChipBody');
+      bodyChip.textContent = feat.fullBody ? '✓ 全身入镜' : '请退后让全身入镜';
+      bodyChip.className = `cam-chip ${feat.fullBody ? 'ok' : 'warn'}`;
+
+      if(feat.valid){
+        this.smoothDepth = 0.35 * feat.depth + 0.65 * this.smoothDepth;
+        this.smoothKnee = 0.35 * feat.kneeAngle + 0.65 * this.smoothKnee;
+        this.smoothTrunk = 0.35 * feat.trunkAngle + 0.65 * this.smoothTrunk;
+        $('#camAngle').textContent = `${Math.round(this.smoothKnee)}°`;
+        $('#camDepthFill').style.height = `${Math.round(this.smoothDepth * 100)}%`;
+      }
+
+      if(this.phase === 'CALIBRATING'){
+        $('#camChipPhase').textContent = '校准站位';
+        if(feat.fullBody && feat.kneeAngle > 145){
+          if(!this.calibStart) this.calibStart = now;
+          this.calibHipSamples.push(feat.hipY);
+          this.calibThighSamples.push(feat.thighLen);
+          const pct = Math.min(100, Math.round((now - this.calibStart) / 1500 * 100));
+          $('#camGuideTip').textContent = `站立校准中 ${pct}%…`;
+          if(now - this.calibStart >= 1500){
+            const avg = arr => arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length);
+            this.calib = { standHipY: avg(this.calibHipSamples), thighLen: avg(this.calibThighSamples) };
+            $('#camGuideBox').classList.add('ready');
+            $('#camGuideTip').textContent = '✓ 校准完成！';
+            AudioEngine.success();
+            Haptics.fire('medium');
+            this.phase = 'COUNTDOWN';
+            runCountdown(() => {
+              if(!this.active) return;
+              $('#camGuideBox').classList.add('hidden');
+              this.phase = 'COUNTING';
+              $('#camChipPhase').textContent = '识别中';
+              $('#camFeedback').textContent = '开始深蹲！蹲到位自动计数';
+              AudioEngine.start();
+            });
+          }
+        }else{
+          this.calibStart = 0;
+          this.calibHipSamples = [];
+          this.calibThighSamples = [];
+          $('#camGuideTip').textContent = feat.fullBody ? '请保持自然直立 1.5 秒' : '请退后 2–3 米，让全身入镜';
+        }
+      }else if(this.phase === 'COUNTING'){
+        const opts = RepCounter.presetOpts(cfg.strictness);
+        const { st, event } = RepCounter.step(this.repState, {
+          t: now,
+          depth: this.smoothDepth,
+          trunkAngle: this.smoothTrunk,
+          valid: feat.valid
+        }, opts);
+        this.repState = st;
+
+        if(event){
+          const fb = $('#camFeedback');
+          if(event.type === 'rep'){
+            this.pulseUntil = now + 450;
+            this.scores.push(event.score);
+            this.depths.push(event.depth);
+            this.durs.push(event.durMs);
+            this.curStreak += 1;
+            if(this.curStreak > this.bestStreak) this.bestStreak = this.curStreak;
+            $('#camCount').textContent = st.count;
+            $('#camScore').textContent = `${event.score}分`;
+            fb.textContent = event.feedback;
+            fb.classList.toggle('warn', !!event.warn);
+            // 实时写入今日记录与统计
+            SquatCtrl.add(1, 'camera');
+            Store.updateDay(currentTodayKey, d => {
+              d.cameraReps = (d.cameraReps || 0) + 1;
+              if(cfg.strictness === 'strict') d.cameraStrictReps = (d.cameraStrictReps || 0) + 1;
+              if(event.score > (d.cameraBestScore || 0)) d.cameraBestScore = event.score;
+              const sum = this.scores.reduce((a, b) => a + b, 0);
+              d.cameraAvgScore = Math.round(sum / this.scores.length);
+            }, { silentMeta: true, isUndo: true });
+          }else if(event.type === 'partial'){
+            this.curStreak = 0;
+            fb.textContent = '再蹲低一点 👇 半蹲不算数哦';
+            fb.classList.add('warn');
+            AudioEngine.error();
+            Store.updateDay(currentTodayKey, d => { d.cameraPartial = (d.cameraPartial || 0) + 1; }, { silentMeta: true, isUndo: true });
+          }else if(event.type === 'lost'){
+            fb.textContent = '画面丢失！请回到镜头内';
+            fb.classList.add('warn');
+          }
+        }
+      }
+
+      SkeletonRenderer.draw(ctx, canvas.width, canvas.height, lm, {
+        showSkeleton: cfg.showSkeleton !== false,
+        mirror: cfg.facing === 'user',
+        lost: !feat.valid,
+        pulse: now < this.pulseUntil,
+        lowPerf: this.lowPerf,
+        kneeAngle: feat.valid ? this.smoothKnee : null
+      });
+    }finally{
+      this.busy = false;
+    }
+  },
+  close(showReport = true){
+    if(!this.active) return;
+    const summary = {
+      reps: this.repState ? this.repState.count : 0,
+      partial: this.repState ? this.repState.partial : 0,
+      avgScore: this.scores.length ? Math.round(this.scores.reduce((a, b) => a + b, 0) / this.scores.length) : 0,
+      bestStreak: this.bestStreak,
+      avgDepth: this.depths.length ? (this.depths.reduce((a, b) => a + b, 0) / this.depths.length).toFixed(2) : '0.00',
+      avgDur: this.durs.length ? (this.durs.reduce((a, b) => a + b, 0) / this.durs.length / 1000).toFixed(1) : '0.0'
+    };
+
+    this.active = false;
+    this.paused = false;
+    this.pausedByRest = false;
+    if(this.rafId){ cancelAnimationFrame(this.rafId); this.rafId = null; }
+    const video = $('#camVideo');
+    if(this.vfcId && video && typeof video.cancelVideoFrameCallback === 'function'){
+      try{ video.cancelVideoFrameCallback(this.vfcId); }catch(_){}
+      this.vfcId = null;
+    }
+    this.stopCamera();
+    PoseEngine.close();
+    if(!PlankCtrl.active && !PocketSensor.active) NativeBridge.allowSleep();
+
+    const layer = $('#cameraLayer');
+    layer.classList.remove('visible');
+    layer.setAttribute('aria-hidden', 'true');
+    setTimeout(() => layer.classList.remove('show'), 260);
+
+    // 检查 AI 专属成就
+    if(summary.reps > 0){
+      Progress.checkCameraAchievements(summary);
+    }
+    if(showReport && (summary.reps > 0 || summary.partial > 0)){
+      Sheets.cameraResult(summary);
+    }
+  }
+};
 
 /* ===== 11. 平板支撑专注模式控制器 ===== */
 const PlankCtrl = {
@@ -3372,6 +4209,23 @@ const Progress = {
     if(hasAny && hr < 7) unlock('early_bird');
     if(!prev.hadTodayActivity && hasAny && prev.gapBefore >= 3) unlock('comeback');
   },
+  checkCameraAchievements(summary){
+    const unlock = (id) => {
+      if(state.achievements[id]) return;
+      state.achievements[id] = Date.now();
+      Store.save();
+      const info = ACHIEVEMENTS.find(a => a.id === id);
+      if(info) FX.toast(`🏅 解锁成就：${info.name}`);
+    };
+    let totalCam = 0, totalStrict = 0;
+    for(const k in state.days){
+      totalCam += state.days[k].cameraReps || 0;
+      totalStrict += state.days[k].cameraStrictReps || 0;
+    }
+    if(totalCam >= 20) unlock('ai_verified');
+    if(summary.reps >= 5 && summary.avgScore >= 90) unlock('textbook_form');
+    if(totalStrict >= 50) unlock('abyss_gazer');
+  },
   showLevelUp(oldLv, newLvObj){
     $('#luBadge').innerHTML = `<div style="color:var(--squat);transform:scale(2.2)">${ICONS[newLvObj.icon]}</div>`;
     $('#luTag').textContent = `Lv.${oldLv} → Lv.${newLvObj.lv}`;
@@ -3552,9 +4406,14 @@ const Poster = {
 
     // 底部水印
     ctx.textAlign = 'center';
+    if(d.cameraReps > 0 && d.cameraAvgScore > 0){
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = `700 22px ${fontStack}`;
+      ctx.fillText(`🤖 AI 镜子认证 · 平均质量 ${d.cameraAvgScore} 分`, W / 2, 1126);
+    }
     ctx.fillStyle = '#5C6570';
     ctx.font = `600 20px ${fontStack}`;
-    ctx.fillText('腿在抖，但脂肪在哭 · 《腿抖日记》v2.0', W / 2, 1146);
+    ctx.fillText('腿在抖，但脂肪在哭 · 《腿抖日记》v3.0', W / 2, 1164);
     return canvas.toDataURL('image/png');
   }
 };
@@ -3767,6 +4626,73 @@ const Sheets = {
       $('#prPoster', root).onclick = () => this.posterSheet();
     });
   },
+  cameraGuide(onStart){
+    this.open(`
+      <div class="sheet-title">🤖 AI 镜子站位引导</div>
+      <div style="background:var(--bg-3);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;text-align:center;">
+        <svg viewBox="0 0 260 110" width="100%" height="96" style="max-width:260px;margin:0 auto;">
+          <rect x="24" y="42" width="18" height="32" rx="4" fill="#1E232C" stroke="#00E5FF" stroke-width="2"/>
+          <path d="M44 50 L150 20 M44 66 L150 96" stroke="rgba(0,229,255,.35)" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <circle cx="176" cy="28" r="9" fill="none" stroke="#CCFF00" stroke-width="2.5"/>
+          <path d="M176 37 L176 62 L162 82 L168 98 M176 62 L190 80 L186 98 M160 48 L192 48" fill="none" stroke="#CCFF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="100" y="102" fill="#9AA3AE" font-size="11" text-anchor="middle">侧前方 45° · 距 2–3 米</text>
+        </svg>
+        <div style="font-size:13px;color:var(--text);font-weight:700;margin-top:6px;">手机靠墙立稳，全身入镜，半蹲不算数</div>
+      </div>
+      <p style="font-size:12px;color:var(--text-2);margin:0 0 12px;line-height:1.5;">🔒 隐私说明：摄像头画面仅在手机本地实时分析，绝不录像、不上传、不保存任何图像。</p>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);margin-bottom:14px;">
+        <input type="checkbox" id="camNoMoreGuide" checked style="width:16px;height:16px;accent-color:var(--squat);">
+        <span>不再提示此引导</span>
+      </label>
+      <button class="btn btn-primary" style="width:100%" id="camGuideGo">我知道了，打开 AI 镜子</button>
+    `, root => {
+      $('#camGuideGo', root).onclick = () => {
+        if($('#camNoMoreGuide', root).checked){
+          state.settings.camera.guideSeen = true;
+          Store.save();
+        }
+        this.close();
+        if(onStart) onStart();
+      };
+    });
+  },
+  cameraResult(s){
+    const quote = s.reps >= 10
+      ? `${s.reps} 个全是真蹲，AI 都替你腿酸！`
+      : (s.reps > 0 ? '动作已被 AI 认证，继续保持节奏！' : '这次都是半蹲热身，下次再蹲低一点！');
+    this.open(`
+      <div class="sheet-title">
+        <span>🤖 AI 镜子训练报告</span>
+        ${s.avgScore >= 85 ? '<span class="chip active" style="padding:4px 10px;font-size:12px;">动作标准</span>' : ''}
+      </div>
+      <div class="stat-grid" style="margin-bottom:10px;">
+        <div class="stat-card" style="background:var(--bg-3)">
+          <div class="stat-k">有效深蹲</div>
+          <div class="stat-v squat tnum">${s.reps} 个</div>
+        </div>
+        <div class="stat-card" style="background:var(--bg-3)">
+          <div class="stat-k">平均质量</div>
+          <div class="stat-v plank tnum">${s.avgScore || '--'} 分</div>
+        </div>
+        <div class="stat-card" style="background:var(--bg-3)">
+          <div class="stat-k">半蹲未计 / 连击</div>
+          <div class="stat-v tnum" style="font-size:18px">${s.partial} / ${s.bestStreak}</div>
+        </div>
+        <div class="stat-card" style="background:var(--bg-3)">
+          <div class="stat-k">深度 / 节奏</div>
+          <div class="stat-v tnum" style="font-size:18px">${s.avgDepth} · ${s.avgDur}s</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--text-2);margin:4px 0 16px;">💬 “${quote}”</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button class="btn btn-ghost" id="crPoster">生成战报图</button>
+        <button class="btn btn-primary" id="crClose">收下战绩</button>
+      </div>
+    `, root => {
+      $('#crClose', root).onclick = () => this.close();
+      $('#crPoster', root).onclick = () => this.posterSheet();
+    });
+  },
   posterSheet(){
     let curQuote = Copy.pick(Copy.detectScene());
     let curDataUrl = Poster.render(curQuote);
@@ -3898,6 +4824,7 @@ const Router = {
     capApp.addListener('backButton', () => {
       if($('#levelupModal').classList.contains('show')){ $('#levelupModal').classList.remove('show'); return; }
       if(Sheets.isOpen){ Sheets.close(); return; }
+      if(CameraCoach.active){ CameraCoach.close(true); return; }
       if(PlankCtrl.active){ PlankCtrl.requestStop(); return; }
       if(this.current !== 'today'){ this.go('today'); return; }
       const now = Date.now();
@@ -3938,6 +4865,12 @@ function bindEvents(){
   $('#focusCloseBtn').innerHTML = ICONS.close;
   $('#posterBtn').innerHTML = ICONS.share;
   $('#sensorIco').innerHTML = ICONS.pocket;
+  $('#cameraIco').innerHTML = ICONS.camera;
+  $('#camSwitchBtn').innerHTML = ICONS.flip;
+  $('#camCloseBtn').innerHTML = ICONS.close;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    $('#cameraBtn').classList.add('disabled');
+  }
   $$('.tab-ico').forEach(el => { el.innerHTML = ICONS[el.dataset.ico]; });
 
   // 防双指缩放 & 双击放大
@@ -3960,6 +4893,11 @@ function bindEvents(){
   $('#roastRefresh').onclick = () => { Haptics.fire('light'); Copy.showRoast(); };
   $('#rhythmSwitch').onclick = () => { Haptics.fire('light'); Rhythm.toggle(); };
   $('#sensorBtn').onclick = () => { Haptics.fire('light'); PocketSensor.toggle(); };
+  $('#cameraBtn').onclick = () => { Haptics.fire('light'); CameraCoach.open(); };
+  $('#camSwitchBtn').onclick = () => CameraCoach.switchFacing();
+  $('#camCloseBtn').onclick = () => CameraCoach.close(true);
+  $('#camPauseBtn').onclick = () => CameraCoach.togglePause();
+  $('#camStopBtn').onclick = () => CameraCoach.close(true);
   $('#posterBtn').onclick = () => { Haptics.fire('light'); Sheets.posterSheet(); };
   $('#restAddBtn').onclick = () => RestTimer.add(15);
   $('#restSkipBtn').onclick = () => RestTimer.stop(false);
@@ -4056,6 +4994,23 @@ function bindEvents(){
       if(state.settings.reminder.enabled) NativeBridge.syncReminder(true, true);
     }
   });
+  $$('#segCamStrict .seg-btn').forEach(b => {
+    b.onclick = () => {
+      state.settings.camera.strictness = b.dataset.val;
+      Store.save(); Haptics.fire('light'); renderMeTab();
+    };
+  });
+  $('#setCamSkeleton').onclick = () => {
+    state.settings.camera.showSkeleton = !state.settings.camera.showSkeleton;
+    Store.save(); Haptics.fire('light'); renderMeTab();
+  };
+  $$('#segCamFacing .seg-btn').forEach(b => {
+    b.onclick = () => {
+      state.settings.camera.facing = b.dataset.val;
+      Store.save(); Haptics.fire('light'); renderMeTab();
+    };
+  });
+  $('#camGuideAgainBtn').onclick = () => { Haptics.fire('light'); Sheets.cameraGuide(); };
   $$('[data-rhythm]').forEach(btn => {
     btn.onclick = () => {
       const k = btn.dataset.rhythm, d = Number(btn.dataset.delta);
@@ -4117,9 +5072,13 @@ function bindEvents(){
   document.addEventListener('visibilitychange', () => {
     if(document.hidden){
       Store.save.flush();
+      if(CameraCoach.active) CameraCoach.stopCamera();
     }else{
       checkMidnight();
       if(PlankCtrl.active && PlankCtrl.running) PlankCtrl.requestWakeLock();
+      if(CameraCoach.active && !CameraCoach.stream){
+        CameraCoach.startCamera().catch(() => CameraCoach.close(true));
+      }
     }
   });
   window.addEventListener('pagehide', () => Store.save.flush());

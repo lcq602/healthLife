@@ -4,3 +4,5 @@ ios/
 dist/
 *.keystore
 .DS_Store
+www/vendor/pose/wasm/
+www/vendor/pose/vision_bundle.mjs
