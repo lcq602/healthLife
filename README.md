@@ -1,5 +1,7 @@
 # 腿抖日记（Core & Iron Legs）v3.0
 
+> 📦 **直接下载 Android 安装包**：前往本仓库右侧 **[Releases 页面](https://github.com/lcq602/healthLife/releases/latest)** 直接下载最新 `app-debug.apk`（无需登录 GitHub 即可下载）。
+
 一个会“嘴毒”的深蹲与平板支撑打卡 App：深蹲充**动能**，平板支撑充**定力**，充满电触发撒花庆祝；偷懒会阴阳你，坚持会给你封号。
 
 - **零依赖单文件**：全部 HTML / CSS / JS 打包在 `www/index.html`，离线直接打开即可使用。
