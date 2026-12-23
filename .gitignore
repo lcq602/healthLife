@@ -1,5 +1,6 @@
 node_modules/
 android/
 ios/
+dist/
 *.keystore
 .DS_Store

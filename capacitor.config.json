@@ -5,5 +5,20 @@
   "backgroundColor": "#0F1115",
   "android": {
     "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "backgroundColor": "#0F1115",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0F1115"
+    },
+    "LocalNotifications": {
+      "iconColor": "#CCFF00"
+    }
   }
 }
