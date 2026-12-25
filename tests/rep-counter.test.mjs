@@ -279,3 +279,58 @@ test('PocketDetector 灵敏度档位：30° 浅蹲在高灵敏度计数 1 次，
   assert.equal(high.reps, 1);
   assert.equal(low.reps, 0);
 });
+
+test('面对镜头防作弊：仅弯腰点头或原地单腿抬膝（重心未下蹲）不计数', () => {
+  const mk = (x, y, z = 0, v = 0.92) => ({ x, y, z, visibility: v });
+  const calib = { standHipY: 0.52, standShY: 0.24, torsoLen: 0.28 };
+
+  // 1) 仅弯腰低头（肩下沉，但髋部未下蹲）
+  const bowLm = Array.from({ length: 33 }, () => mk(0, 0, 0, 0));
+  bowLm[11] = mk(0.45, 0.36); bowLm[12] = mk(0.55, 0.36);
+  bowLm[23] = mk(0.46, 0.525); bowLm[24] = mk(0.54, 0.525);
+  const bowFeat = PoseFeatures.extract(bowLm, 0.75, calib, null);
+  assert.ok(bowFeat.depth < 0.15, `仅弯腰不应触发下蹲深度，实际 ${bowFeat.depth}`);
+
+  // 2) 原地抬单腿（3D 膝角 95°，但肩髋未下沉）
+  const liftLm = Array.from({ length: 33 }, () => mk(0, 0, 0, 0));
+  liftLm[11] = mk(0.45, 0.245); liftLm[12] = mk(0.55, 0.245);
+  liftLm[23] = mk(0.46, 0.525); liftLm[24] = mk(0.54, 0.525);
+  liftLm[25] = mk(0.46, 0.62);  liftLm[26] = mk(0.54, 0.72);
+  liftLm[27] = mk(0.46, 0.78);  liftLm[28] = mk(0.54, 0.92);
+  const worldLm = Array.from({ length: 33 }, () => mk(0, 0, 0, 0));
+  worldLm[23] = mk(0, 0, 0); worldLm[25] = mk(0, 0, -0.4); worldLm[27] = mk(0, 0.4, -0.37);
+  worldLm[24] = mk(0, 0, 0); worldLm[26] = mk(0, 0.4, 0);   worldLm[28] = mk(0, 0.8, 0);
+  const liftFeat = PoseFeatures.extract(liftLm, 0.75, calib, worldLm);
+  assert.ok(liftFeat.depth < 0.15, `原地抬腿不应算作深蹲，实际 ${liftFeat.depth}`);
+});
+
+test('面对镜头完整蹲起动作：只蹲不起身计 0 次，真实蹲下并站起计 1 次', () => {
+  const mk = (x, y, v = 0.92) => ({ x, y, visibility: v });
+  const calib = { standHipY: 0.52, standShY: 0.24, torsoLen: 0.28 };
+  const opts = RepCounter.presetOpts('normal');
+
+  const frameAt = (dropRatio) => {
+    const lm = Array.from({ length: 33 }, () => mk(0, 0, 0));
+    const drop = dropRatio * 0.21;
+    lm[11] = mk(0.45, 0.24 + drop); lm[12] = mk(0.55, 0.24 + drop);
+    lm[23] = mk(0.46, 0.52 + drop); lm[24] = mk(0.54, 0.52 + drop);
+    return PoseFeatures.extract(lm, 0.75, calib, null);
+  };
+
+  // 1) 只蹲到底部不起身 -> 0 次
+  let stDownOnly = RepCounter.create(opts);
+  for (let i = 0; i <= 20; i++) {
+    const f = frameAt(i / 20);
+    stDownOnly = RepCounter.step(stDownOnly, { t: i * 60, depth: f.depth, trunkAngle: f.trunkAngle, valid: f.valid }, opts).st;
+  }
+  assert.equal(stDownOnly.count, 0);
+
+  // 2) 蹲下 + 站起 -> 1 次
+  let stFull = RepCounter.create(opts);
+  for (let i = 0; i <= 40; i++) {
+    const ratio = i <= 20 ? (i / 20) : ((40 - i) / 20);
+    const f = frameAt(ratio);
+    stFull = RepCounter.step(stFull, { t: i * 50, depth: f.depth, trunkAngle: f.trunkAngle, valid: f.valid }, opts).st;
+  }
+  assert.equal(stFull.count, 1);
+});

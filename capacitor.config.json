@@ -2,23 +2,23 @@
   "appId": "com.legshake.diary",
   "appName": "腿抖日记",
   "webDir": "www",
-  "backgroundColor": "#0F1115",
+  "backgroundColor": "#050605",
   "android": {
     "allowMixedContent": false
   },
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 600,
+      "launchShowDuration": 200,
       "launchAutoHide": true,
-      "backgroundColor": "#0F1115",
+      "backgroundColor": "#050605",
       "showSpinner": false
     },
     "StatusBar": {
       "style": "DARK",
-      "backgroundColor": "#0F1115"
+      "backgroundColor": "#050605"
     },
     "LocalNotifications": {
-      "iconColor": "#CCFF00"
+      "iconColor": "#D6FF38"
     }
   }
 }

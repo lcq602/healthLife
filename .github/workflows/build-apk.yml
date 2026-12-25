@@ -47,7 +47,7 @@ jobs:
 
       - name: Generate icons & splash screens
         if: hashFiles('resources/icon.png') != ''
-        run: npx --yes @capacitor/assets generate --android --iconBackgroundColor '#0F1115' --splashBackgroundColor '#0F1115' --assetPath resources
+        run: npx --yes @capacitor/assets generate --android --iconBackgroundColor '#050605' --splashBackgroundColor '#050605' --assetPath resources
 
       - name: Sync web assets
         run: npx cap sync android

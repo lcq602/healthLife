@@ -1,11 +1,12 @@
 {
   "name": "legshake-diary",
-  "version": "3.0.1",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "cap:add": "cap add android",
     "cap:sync": "cap sync android",
     "pose:assets": "node scripts/copy-pose-assets.mjs",
+    "build:apk": "node scripts/build-apk.mjs",
     "test": "node --test tests/rep-counter.test.mjs"
   },
   "dependencies": {

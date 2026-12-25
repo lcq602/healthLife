@@ -3,85 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0B0D11">
+<meta name="theme-color" content="#050605">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <title>腿抖日记 · Core & Iron Legs</title>
 <style>
-/* ===== 1. 设计系统 Token（Premium Fitness Dashboard） ===== */
+/* ===== 1. 设计系统 Token（Open-Inspired Quiet Luxury & Organic Aura） ===== */
 :root{
-  /* 核心色彩 */
-  --bg:#0B0D11;
-  --bg-2:#141820;
-  --bg-3:#1C212C;
-  --bg-4:#242B38;
-  --accent:#C6FF1A;
-  --accent-dim:rgba(198,255,26,.12);
-  --accent-2:#22D3EE;
-  --accent-2-dim:rgba(34,211,238,.12);
+  --bg:#050605;
+  --bg-2:#0B0D0B;
+  --bg-3:#121512;
+  --bg-4:#1A1E1A;
+  --bone:#F2F1EC;
+  --bone-ink:#060706;
+  --accent:#D6FF38;
+  --accent-dim:rgba(214,255,56,.12);
+  --accent-2:#C5F2DC;
+  --accent-2-dim:rgba(197,242,220,.12);
   --squat:var(--accent);
   --squat-dim:var(--accent-dim);
   --plank:var(--accent-2);
   --plank-dim:var(--accent-2-dim);
-  --hot:#FF7A2F;
-  --hot-dim:rgba(255,122,47,.14);
-  --danger:#FF4766;
-  --danger-dim:rgba(255,71,102,.14);
-  --text:#F2F5F9;
-  --text-2:#8E99AA;
-  --text-3:#5A6577;
-  --line:rgba(255,255,255,.07);
-  --line-strong:rgba(255,255,255,.13);
-  --surface-top:rgba(255,255,255,.05);
-  --glass:rgba(16,20,28,.8);
-  --grad-energy:linear-gradient(135deg,#C6FF1A 0%,#22D3EE 100%);
+  --hot:#E5C478;
+  --hot-dim:rgba(229,196,120,.13);
+  --danger:#F05A6E;
+  --danger-dim:rgba(240,90,110,.13);
+  --text:#F3F2ED;
+  --text-2:#8E928B;
+  --text-3:#565A54;
+  --line:rgba(255,255,255,.11);
+  --line-strong:rgba(255,255,255,.22);
+  --glass:rgba(10,12,10,.78);
+  --grad-energy:linear-gradient(135deg,#D6FF38 0%,#C5F2DC 100%);
 
-  /* 间距与尺寸 */
-  --space-page:16px;
-  --space-card:18px;
+  --space-page:20px;
+  --space-card:20px;
   --space-gap:14px;
-  --h-btn:50px;
+  --h-btn:54px;
   --h-btn-sm:36px;
   --h-row:56px;
 
-  /* 圆角 */
-  --r-card:22px;
-  --r-inner:14px;
-  --r-btn:16px;
+  --r-card:24px;
+  --r-inner:16px;
+  --r-btn:999px;
   --r-pill:999px;
 
-  /* 阴影与发光 */
-  --shadow-card:0 8px 28px rgba(0,0,0,.28),inset 0 1px 0 var(--surface-top);
-  --shadow-float:0 18px 44px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.09);
-  --glow-squat:0 12px 32px rgba(198,255,26,.22);
-  --glow-plank:0 10px 28px rgba(34,211,238,.18);
-
-  /* 动效曲线与时长 */
   --ease-out:cubic-bezier(.22,1,.36,1);
-  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-spring:cubic-bezier(.34,1.45,.64,1);
   --t-fast:140ms;
-  --t-med:260ms;
+  --t-med:280ms;
 }
 
 /* ===== 2. Reset & 移动端防误触 ===== */
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{
   margin:0;padding:0;height:100%;
-  background:#07090C;color:var(--text);
+  background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",sans-serif;
-  font-size:15px;line-height:1.45;
+  font-size:15px;line-height:1.48;
   overscroll-behavior:none;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
-}
-@media (min-width:520px){
-  body{
-    background:
-      radial-gradient(ellipse 60% 45% at 50% 0%,rgba(198,255,26,.04),transparent 65%),
-      radial-gradient(ellipse 50% 40% at 80% 100%,rgba(34,211,238,.035),transparent 60%),
-      #07090C;
-  }
 }
 body{
   -webkit-user-select:none;user-select:none;
@@ -92,17 +75,53 @@ input,textarea{
   -webkit-user-select:text;user-select:text;
   font-family:inherit;color:var(--text);
 }
-button{
+button,summary{
   font-family:inherit;color:inherit;background:none;border:none;
   padding:0;margin:0;cursor:pointer;outline:none;
-  touch-action:manipulation;
+  touch-action:manipulation;list-style:none;
 }
-button:focus-visible,input:focus-visible,textarea:focus-visible,.switch:focus-visible{
-  outline:2px solid rgba(198,255,26,.55);
+summary::-webkit-details-marker{display:none;}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:1.5px solid rgba(242,241,236,.55);
   outline-offset:2px;
 }
 svg{display:block;flex-shrink:0;}
 .tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";}
+
+/* ===== 2.5 电影感「光轨唤醒」启动层 ===== */
+.boot-splash{
+  position:fixed;inset:0;z-index:220;
+  background:#050605;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 480ms var(--ease-out),transform 520ms var(--ease-out);
+}
+.boot-splash.out{opacity:0;transform:scale(1.035);pointer-events:none;}
+.boot-splash.gone{display:none;}
+.boot-canvas{
+  width:280px;height:280px;
+  pointer-events:none;
+}
+.boot-copy{
+  position:relative;margin-top:-18px;text-align:center;
+  pointer-events:none;
+}
+.boot-wordmark{
+  font-size:24px;font-weight:300;color:var(--bone);
+  letter-spacing:.48em;padding-left:.48em;
+  opacity:0;filter:blur(10px);
+  animation:bootWordIn 1100ms var(--ease-out) 240ms forwards;
+}
+.boot-sub{
+  margin-top:10px;
+  font-size:10.5px;font-weight:500;color:var(--text-3);
+  letter-spacing:.26em;padding-left:.26em;
+  opacity:0;
+  animation:fadeIn 800ms ease 560ms forwards;
+}
+@keyframes bootWordIn{
+  0%{opacity:0;filter:blur(10px);letter-spacing:.52em;padding-left:.52em;transform:translateY(6px)}
+  100%{opacity:1;filter:blur(0);letter-spacing:.26em;padding-left:.26em;transform:translateY(0)}
+}
 
 /* ===== 3. 主布局与外壳 ===== */
 .app{
@@ -110,7 +129,9 @@ svg{display:block;flex-shrink:0;}
   max-width:440px;
   margin:0 auto;
   min-height:100dvh;
-  background:var(--bg);
+  background:
+    radial-gradient(ellipse 85% 42% at 50% 24%,rgba(168,218,38,.075),transparent 70%),
+    var(--bg);
   padding-top:env(safe-area-inset-top);
   padding-bottom:calc(104px + env(safe-area-inset-bottom));
 }
@@ -118,839 +139,727 @@ svg{display:block;flex-shrink:0;}
   .app{
     border-left:1px solid var(--line);
     border-right:1px solid var(--line);
-    box-shadow:0 0 90px rgba(0,0,0,.72);
   }
 }
 
-/* 顶部栏 */
+/* 顶部栏：Open 式极简 7 日迷你周历 + 细线小圆钮 */
 .topbar{
   position:sticky;top:0;z-index:30;
-  height:60px;padding:10px var(--space-page);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:rgba(11,13,17,.8);
-  backdrop-filter:blur(22px) saturate(140%);
-  -webkit-backdrop-filter:blur(22px) saturate(140%);
-  border-bottom:1px solid rgba(255,255,255,.04);
+  padding:12px var(--space-page) 8px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(5,6,5,.78);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
 }
-.brand-col{min-width:0;}
-.brand-title{
-  font-size:20px;font-weight:800;letter-spacing:-0.03em;line-height:1.15;
-  color:var(--text);
+.top-left{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.mini-week{display:flex;align-items:center;gap:6px;}
+.mw-day{
+  width:22px;height:22px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:600;color:var(--text-3);
+  border:1px solid transparent;
+  transition:all 200ms;
+}
+.mw-day.today{border-color:rgba(255,255,255,.32);color:var(--bone);}
+.mw-day.done{
+  background:var(--accent);color:#060706;border-color:var(--accent);
+  font-weight:800;
 }
 .brand-sub{
-  font-size:11.5px;color:var(--text-2);font-weight:500;letter-spacing:.01em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;
+  font-size:11px;color:var(--text-3);font-weight:500;letter-spacing:.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.top-actions{display:flex;align-items:center;gap:7px;flex-shrink:0;}
 .streak-pill{
-  display:inline-flex;align-items:center;gap:5px;
-  height:36px;padding:0 12px;border-radius:var(--r-pill);
-  background:rgba(255,255,255,.05);border:1px solid var(--line);
-  font-size:12.5px;font-weight:700;color:var(--text-2);
-  transition:transform var(--t-fast) var(--ease-out),background var(--t-med),border-color var(--t-med);
+  display:inline-flex;align-items:center;gap:4px;
+  height:34px;padding:0 11px;border-radius:var(--r-pill);
+  background:transparent;border:1px solid var(--line);
+  font-size:12px;font-weight:600;color:var(--text-2);
+  transition:transform var(--t-fast),border-color var(--t-fast),color var(--t-fast);
 }
-.streak-pill.active{
-  background:var(--hot-dim);border-color:rgba(255,122,47,.3);color:var(--hot);
-}
+.streak-pill.active{border-color:rgba(214,255,56,.38);color:var(--accent);}
 .streak-pill:active{transform:scale(.94);}
 .icon-btn{
-  width:36px;height:36px;border-radius:var(--r-pill);
+  width:34px;height:34px;border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text-2);
-  transition:transform var(--t-fast) var(--ease-out),border-color var(--t-fast),color var(--t-fast),background var(--t-fast);
+  background:transparent;border:1px solid var(--line);color:var(--text-2);
+  transition:transform var(--t-fast),border-color var(--t-fast),color var(--t-fast);
 }
-.icon-btn svg{width:18px;height:18px;}
-.icon-btn:active{transform:scale(.92);border-color:rgba(198,255,26,.45);color:var(--accent);background:var(--accent-dim);}
+.icon-btn svg{width:16px;height:16px;}
+.icon-btn:active{transform:scale(.92);border-color:var(--bone);color:var(--bone);}
 
 /* 页面容器与切换 */
 main{padding:0 var(--space-page);}
-.page{display:none;padding-top:12px;}
-#tab-today.page{padding-top:0;}
+.page{display:none;padding-top:10px;}
+#tab-today.page{padding-top:4px;}
 .page.active{display:block;animation:pageIn var(--t-med) var(--ease-out);}
 .page.active.from-left{animation-name:pageInLeft;}
 .page.active.from-right{animation-name:pageInRight;}
 @keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes pageInRight{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
-@keyframes pageInLeft{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@keyframes pageInRight{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+@keyframes pageInLeft{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 
-/* 底部悬浮毛玻璃导航栏 */
+/* 底部极简悬浮胶囊导航 */
 .tabbar-wrap{
   position:fixed;left:0;right:0;bottom:0;z-index:50;
   pointer-events:none;
-  padding:0 16px calc(14px + env(safe-area-inset-bottom));
+  padding:0 24px calc(14px + env(safe-area-inset-bottom));
 }
 .tabbar{
   position:relative;
-  max-width:408px;margin:0 auto;
-  height:62px;border-radius:var(--r-pill);padding:5px;
+  max-width:360px;margin:0 auto;
+  height:58px;border-radius:var(--r-pill);padding:4px;
   display:grid;grid-template-columns:repeat(3,1fr);
   background:var(--glass);
-  backdrop-filter:blur(26px) saturate(160%);
-  -webkit-backdrop-filter:blur(26px) saturate(160%);
-  border:1px solid rgba(255,255,255,.1);
-  box-shadow:var(--shadow-float);
+  backdrop-filter:blur(24px) saturate(140%);
+  -webkit-backdrop-filter:blur(24px) saturate(140%);
+  border:1px solid var(--line);
+  box-shadow:0 16px 40px rgba(0,0,0,.65);
   pointer-events:auto;
 }
 .tab-slider{
-  position:absolute;top:5px;left:5px;bottom:5px;
-  width:calc((100% - 10px) / 3);
+  position:absolute;top:4px;left:4px;bottom:4px;
+  width:calc((100% - 8px) / 3);
   border-radius:var(--r-pill);
-  background:rgba(198,255,26,.12);
-  border:1px solid rgba(198,255,26,.22);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  background:rgba(242,241,236,.08);
+  border:1px solid rgba(255,255,255,.1);
   transition:transform 280ms var(--ease-out);
   pointer-events:none;
 }
 .tab-item{
   position:relative;z-index:1;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  color:var(--text-3);font-size:10.5px;font-weight:600;
+  color:var(--text-3);font-size:10.5px;font-weight:500;
   border-radius:var(--r-pill);
   transition:color 200ms,transform var(--t-fast);
 }
 .tab-item:active{transform:scale(.94);}
-.tab-item.active{color:var(--accent);font-weight:700;}
-.tab-item svg{width:20px;height:20px;}
+.tab-item.active{color:var(--bone);font-weight:600;}
+.tab-item svg{width:18px;height:18px;}
 .tab-dot{
-  position:absolute;top:8px;right:calc(50% - 16px);
-  width:6px;height:6px;border-radius:50%;
-  background:var(--hot);box-shadow:0 0 8px var(--hot);
+  position:absolute;top:8px;right:calc(50% - 15px);
+  width:5px;height:5px;border-radius:50%;
+  background:var(--accent);
   display:none;
 }
 .tab-dot.show{display:block;}
 
-/* ===== 4. 通用组件规范 ===== */
+/* ===== 4. 通用组件：1px 纯净线框 + 象牙骨白胶囊 ===== */
 .card{
-  background:linear-gradient(180deg,rgba(255,255,255,.022) 0%,rgba(255,255,255,0) 40%),var(--bg-2);
+  background:var(--bg-2);
   border:1px solid var(--line);
   border-radius:var(--r-card);
   padding:var(--space-card);
   margin-bottom:var(--space-gap);
-  box-shadow:var(--shadow-card);
 }
 .card-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   margin-bottom:14px;
 }
 .card-title{
-  font-size:15px;font-weight:700;letter-spacing:-0.01em;
-  display:flex;align-items:center;gap:8px;color:var(--text);
+  font-size:15px;font-weight:600;letter-spacing:-0.01em;
+  display:flex;align-items:center;gap:8px;color:var(--bone);
 }
-.card-meta{font-size:12px;color:var(--text-3);font-weight:500;}
-.tag-dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0;}
-.tag-dot.squat{background:var(--accent);box-shadow:0 0 10px rgba(198,255,26,.65);}
-.tag-dot.plank{background:var(--accent-2);box-shadow:0 0 10px rgba(34,211,238,.65);}
+.card-meta{font-size:12px;color:var(--text-3);font-weight:400;}
+.tag-dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.tag-dot.squat{background:var(--accent);}
+.tag-dot.plank{background:var(--accent-2);}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:var(--h-btn);padding:0 18px;border-radius:var(--r-btn);
-  font-size:14.5px;font-weight:700;letter-spacing:-0.01em;
-  transition:transform var(--t-fast) var(--ease-out),opacity var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+  min-height:var(--h-btn);padding:0 22px;border-radius:var(--r-pill);
+  font-size:15px;font-weight:600;letter-spacing:-0.01em;
+  transition:transform var(--t-fast) var(--ease-out),opacity var(--t-fast),background var(--t-fast),border-color var(--t-fast);
 }
-.btn:active:not(:disabled){transform:scale(.96);}
-.btn:disabled{opacity:.35;cursor:not-allowed;}
+.btn:active:not(:disabled){transform:scale(.97);}
+.btn:disabled{opacity:.32;cursor:not-allowed;}
 .btn-full{width:100%;}
 .btn-sm{
-  min-height:var(--h-btn-sm);padding:0 13px;border-radius:12px;
-  font-size:12.5px;font-weight:700;
+  min-height:34px;padding:0 14px;border-radius:var(--r-pill);
+  font-size:12.5px;font-weight:600;
 }
-.btn-primary{
-  background:var(--grad-energy);color:#0B0D11;
-  box-shadow:0 8px 22px rgba(198,255,26,.18),inset 0 1px 0 rgba(255,255,255,.45);
+/* Open 标志性象牙骨白实心大胶囊 CTA */
+.btn-primary,.btn-plank{
+  background:var(--bone);color:var(--bone-ink);
 }
-.btn-plank{
-  width:100%;min-height:52px;border-radius:16px;
-  background:linear-gradient(135deg,rgba(34,211,238,.2) 0%,rgba(34,211,238,.08) 100%);
-  border:1px solid rgba(34,211,238,.38);
-  color:#8CF0FF;
-  box-shadow:var(--glow-plank),inset 0 1px 0 rgba(255,255,255,.12);
-}
-.btn-plank:active:not(:disabled){
-  background:linear-gradient(135deg,rgba(34,211,238,.28) 0%,rgba(34,211,238,.12) 100%);
-}
+.btn-plank{width:100%;min-height:54px;}
 .btn-ghost{
-  background:rgba(255,255,255,.05);
+  background:transparent;
   border:1px solid var(--line-strong);
-  color:var(--text);
+  color:var(--bone);
 }
-.btn-ghost:active:not(:disabled){background:var(--bg-4);}
+.btn-ghost:active:not(:disabled){background:rgba(255,255,255,.06);}
 .btn-danger{
-  background:var(--danger-dim);
-  border:1px solid rgba(255,71,102,.32);
+  background:transparent;
+  border:1px solid rgba(240,90,110,.45);
   color:var(--danger);
 }
 
 /* 开关 Switch */
 .switch{
   position:relative;display:inline-flex;align-items:center;gap:8px;
-  font-size:12px;font-weight:600;color:var(--text-2);cursor:pointer;
-  min-height:34px;padding:2px 0;
+  font-size:12px;font-weight:500;color:var(--text-2);cursor:pointer;
+  min-height:32px;
 }
 .switch-track{
-  width:44px;height:26px;border-radius:var(--r-pill);
-  background:rgba(255,255,255,.08);border:1px solid var(--line-strong);
+  width:42px;height:24px;border-radius:var(--r-pill);
+  background:transparent;border:1px solid var(--line-strong);
   position:relative;transition:background 200ms,border-color 200ms;
 }
 .switch-thumb{
-  position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
-  background:#B8C2D1;
-  box-shadow:0 2px 6px rgba(0,0,0,.35);
+  position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;
+  background:var(--text-2);
   transition:transform 220ms var(--ease-spring),background 200ms;
 }
-.switch.on .switch-track{background:rgba(198,255,26,.22);border-color:rgba(198,255,26,.65);}
-.switch.on .switch-thumb{transform:translateX(18px);background:var(--accent);}
+.switch.on .switch-track{background:var(--bone);border-color:var(--bone);}
+.switch.on .switch-thumb{transform:translateX(18px);background:var(--bone-ink);}
 
 /* 步进器 */
 .stepper{
   display:inline-flex;align-items:center;gap:4px;
-  background:rgba(0,0,0,.26);
   border:1px solid var(--line);
-  border-radius:13px;padding:3px;
+  border-radius:var(--r-pill);padding:2px;
 }
 .step-btn{
-  width:32px;height:32px;border-radius:10px;
-  background:var(--bg-3);border:1px solid rgba(255,255,255,.05);
+  width:30px;height:30px;border-radius:50%;
+  background:transparent;
   display:inline-flex;align-items:center;justify-content:center;
-  font-size:16px;font-weight:700;color:var(--text);
-  transition:transform 100ms,border-color var(--t-fast),background var(--t-fast),color var(--t-fast);
+  font-size:16px;font-weight:500;color:var(--bone);
+  transition:transform 100ms,background var(--t-fast);
 }
-.step-btn:active{transform:scale(.9);background:var(--accent-dim);border-color:rgba(198,255,26,.4);color:var(--accent);}
-.step-val{min-width:56px;text-align:center;font-size:13.5px;font-weight:700;color:var(--text);}
+.step-btn:active{transform:scale(.9);background:rgba(255,255,255,.1);}
+.step-val{min-width:54px;text-align:center;font-size:13px;font-weight:600;color:var(--bone);}
 
-/* 分段选择器 */
+/* 分段选择器：Open 细线胶囊反转态 */
 .seg{
-  display:inline-flex;background:rgba(0,0,0,.28);padding:3px;
-  border-radius:11px;border:1px solid var(--line);gap:2px;flex-shrink:0;
+  display:inline-flex;background:transparent;padding:2px;
+  border-radius:var(--r-pill);border:1px solid var(--line);gap:2px;flex-shrink:0;
 }
 .seg-btn{
-  min-height:28px;padding:0 10px;border-radius:8px;
-  font-size:12px;font-weight:600;color:var(--text-2);
-  transition:background 180ms,color 180ms,box-shadow 180ms;
+  min-height:28px;padding:0 12px;border-radius:var(--r-pill);
+  font-size:12px;font-weight:500;color:var(--text-2);
+  transition:background 180ms,color 180ms;
   white-space:nowrap;
 }
 .seg-btn.active{
-  background:var(--bg-4);color:#fff;font-weight:700;
-  box-shadow:0 2px 6px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1);
+  background:var(--bone);color:var(--bone-ink);font-weight:600;
 }
 
-/* ===== 5. Tab1: 今日打卡（开放式能量舞台 + 深蹲主控台 + 紧凑平板坞） ===== */
-.energy-hero{
-  position:relative;
-  margin:0 calc(var(--space-page) * -1) 12px;
-  padding:10px var(--space-page) 12px;
-  background:
-    radial-gradient(ellipse 72% 65% at 50% 18%,rgba(198,255,26,.085),transparent 68%),
-    radial-gradient(ellipse 56% 52% at 86% 62%,rgba(34,211,238,.065),transparent 66%),
-    linear-gradient(180deg,rgba(20,24,32,.48) 0%,rgba(11,13,17,0) 100%);
-  border-bottom:1px solid var(--line);
-}
-.energy-hero-top{
-  display:flex;align-items:center;justify-content:space-between;
+/* ===== 5. Tab1: Open 式无框沉浸呼吸舞台 ===== */
+.roast-pill-bar{
+  display:flex;align-items:center;gap:10px;
+  min-height:44px;padding:6px 8px 6px 16px;
+  border-radius:var(--r-pill);
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.015);
   margin-bottom:6px;
 }
-.hero-kicker{
-  font-size:12px;font-weight:600;color:var(--text-2);
-  display:inline-flex;align-items:center;gap:6px;
+.roast-icon{display:none;}
+.roast-text-wrap{flex:1;min-width:0;display:flex;align-items:center;overflow:hidden;}
+.roast-text{
+  font-size:13px;font-weight:400;line-height:1.4;color:var(--text-2);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  transition:opacity 200ms ease,transform 200ms ease;
 }
-.hero-kicker-dot{
-  width:6px;height:6px;border-radius:50%;
-  background:var(--accent);box-shadow:0 0 8px var(--accent);
+.roast-text.out{opacity:0;transform:translateY(-6px);}
+.roast-text.in{opacity:0;transform:translateY(6px);transition:none;}
+.roast-refresh{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-3);
+  transition:transform 220ms,color var(--t-fast);
 }
-.poster-fab{
-  width:34px;height:34px;border-radius:var(--r-pill);
-  display:inline-flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.05);border:1px solid var(--line);
-  color:var(--text-2);
-  transition:transform var(--t-fast),color var(--t-fast),border-color var(--t-fast),background var(--t-fast);
-}
-.poster-fab svg{width:16px;height:16px;}
-.poster-fab:active{transform:scale(.9);color:var(--accent);border-color:rgba(198,255,26,.4);background:var(--accent-dim);}
+.roast-refresh svg{width:14px;height:14px;}
+.roast-refresh:active{transform:rotate(140deg) scale(.9);color:var(--bone);}
 
-.energy-grid{
-  display:grid;grid-template-columns:1fr auto 1fr;
-  align-items:center;gap:8px;
-  padding:2px 0 10px;
+/* 中央交织柔光李萨如能量场 */
+.aura-stage{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:4px 0 8px;
 }
-.ring-col{display:flex;flex-direction:column;align-items:center;gap:8px;}
-.ring-box{position:relative;width:86px;height:86px;display:flex;align-items:center;justify-content:center;}
-.ring-svg{width:86px;height:86px;transform:rotate(-90deg);}
-.ring-bg{fill:none;stroke:rgba(255,255,255,.06);stroke-width:6.5;}
-.ring-fg{fill:none;stroke-width:6.5;stroke-linecap:round;transition:stroke-dashoffset 600ms var(--ease-out);}
-.ring-fg.squat{stroke:var(--accent);filter:drop-shadow(0 0 5px rgba(198,255,26,.35));}
-.ring-fg.plank{stroke:var(--accent-2);filter:drop-shadow(0 0 5px rgba(34,211,238,.35));}
-.ring-over{
-  fill:none;stroke-width:1.6;stroke-dasharray:4 5;opacity:0;
-  transform-origin:center;
-}
-.ring-over.show{opacity:.85;animation:spinSlow 9s linear infinite;}
-.ring-over.squat{stroke:var(--accent);}
-.ring-over.plank{stroke:var(--accent-2);}
-.ring-center{
-  position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;
-}
-.ring-num{font-size:16px;font-weight:800;line-height:1.1;color:var(--text);letter-spacing:-0.02em;}
-.ring-goal{font-size:10px;color:var(--text-3);font-weight:600;margin-top:2px;}
-.ring-label{font-size:11.5px;font-weight:600;color:var(--text-2);}
-.ring-label.squat{color:rgba(198,255,26,.9);}
-.ring-label.plank{color:rgba(34,211,238,.9);}
-
-/* 中央精密蓄电池 */
 .battery-wrap{
-  position:relative;width:106px;height:162px;
+  position:relative;width:276px;height:236px;
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;
-  transition:transform 160ms var(--ease-out);
+  transition:transform 180ms var(--ease-out);
 }
-.battery-wrap:active{transform:scale(.95);}
-.battery-svg{width:106px;height:162px;overflow:visible;}
-.bat-shell{
-  fill:rgba(9,11,14,.86);stroke:rgba(255,255,255,.2);stroke-width:2.5;
-  transition:stroke 400ms,filter 400ms;
+.battery-wrap:active{transform:scale(.97);}
+.aura-canvas{
+  width:276px;height:236px;
+  pointer-events:none;
 }
-.battery-wrap.empty .bat-shell{animation:emptyBlink 2.6s ease-in-out infinite;}
-.battery-wrap.full .bat-shell{
-  stroke:url(#energyGrad);
-  filter:drop-shadow(0 0 12px rgba(198,255,26,.45)) drop-shadow(0 0 22px rgba(34,211,238,.35));
-  animation:fullGlow 2.4s ease-in-out infinite;
-}
-.bat-liquid-g{transition:transform 800ms var(--ease-out);}
-.bat-wave-1{animation:waveSlide 3.2s linear infinite;}
-.bat-wave-2{animation:waveSlide 4.8s linear infinite reverse;opacity:.45;}
-.bat-overlay{
-  position:absolute;inset:14px 4px 4px;
+.aura-center{
+  position:absolute;inset:0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   pointer-events:none;text-align:center;
 }
 .bat-pct{
-  font-size:27px;font-weight:800;letter-spacing:-0.03em;line-height:1;
-  color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.78);
+  font-size:44px;font-weight:300;letter-spacing:-0.04em;line-height:1;
+  color:var(--bone);
 }
 .bat-sub{
-  font-size:10.5px;font-weight:700;margin-top:5px;
-  color:rgba(255,255,255,.88);text-shadow:0 1px 6px rgba(0,0,0,.85);
-  display:flex;align-items:center;gap:3px;
+  font-size:11px;font-weight:500;letter-spacing:.08em;margin-top:6px;
+  color:var(--text-2);
+  display:inline-flex;align-items:center;gap:4px;
 }
-.battery-wrap.empty .bat-pct{font-size:14px;font-weight:700;color:var(--text-2);text-shadow:none;}
-.battery-wrap.empty .bat-sub{color:var(--text-3);text-shadow:none;}
+.battery-wrap.full .bat-pct{color:var(--accent);font-weight:400;}
+.battery-wrap.full .bat-sub{color:var(--accent);}
 
-/* 整合式教练播报条（无独立厚边框） */
-.roast-strip{
-  position:relative;
-  display:flex;align-items:center;gap:10px;
-  padding:10px 8px 10px 14px;
-  border-radius:16px;
-  background:rgba(255,255,255,.035);
-  border:1px solid rgba(255,255,255,.05);
+.aura-metrics{
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  font-size:12.5px;color:var(--text-2);
+  margin-top:2px;
 }
-.roast-strip::before{
-  content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;
-  border-radius:0 3px 3px 0;background:var(--grad-energy);opacity:.8;
-}
-.roast-icon{
-  width:28px;height:28px;border-radius:9px;
-  background:rgba(255,255,255,.05);color:var(--text-2);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.roast-icon svg{width:15px;height:15px;}
-.roast-text-wrap{flex:1;min-width:0;min-height:36px;display:flex;align-items:center;overflow:hidden;}
-.roast-text{
-  font-size:13.5px;font-weight:600;line-height:1.42;color:var(--text);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  transition:opacity 200ms ease,transform 200ms ease;
-}
-.roast-text.out{opacity:0;transform:translateY(-8px);}
-.roast-text.in{opacity:0;transform:translateY(8px);transition:none;}
-.roast-refresh{
-  width:34px;height:34px;border-radius:var(--r-pill);flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  color:var(--text-3);background:transparent;
-  transition:transform 220ms,color var(--t-fast),background var(--t-fast);
-}
-.roast-refresh svg{width:16px;height:16px;}
-.roast-refresh:active{transform:rotate(140deg) scale(.9);color:var(--accent);background:rgba(255,255,255,.06);}
+.aura-metric-item{display:inline-flex;align-items:baseline;gap:5px;}
+.aura-metric-item strong{color:var(--bone);font-weight:600;font-size:14px;}
+.aura-metric-goal{color:var(--text-3);font-size:11.5px;}
+.aura-sep{width:3px;height:3px;border-radius:50%;background:var(--text-3);opacity:.5;}
 
-/* 主训练控制台：深蹲面板 */
-.squat-card{
-  padding:16px 16px 16px;
-  border-color:rgba(255,255,255,.085);
+/* 同台模式轻切换 */
+.stage-tabs{
+  display:flex;align-items:center;justify-content:center;gap:32px;
+  margin:14px 0 16px;
+  border-bottom:1px solid rgba(255,255,255,.06);
 }
-.squat-head{margin-bottom:12px;}
-.squat-toolbar{
-  display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;
-  margin-bottom:12px;
-  padding:4px;border-radius:14px;
-  background:rgba(0,0,0,.3);
-  border:1px solid var(--line);
+.stage-tab{
+  position:relative;padding:8px 4px 11px;
+  font-size:14px;font-weight:500;color:var(--text-3);
+  letter-spacing:.02em;
+  transition:color 200ms;
 }
-.squat-tool-item{
-  height:36px;padding:0 6px;border-radius:10px;
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  font-size:12px;font-weight:600;color:var(--text-2);
-  background:transparent;border:1px solid transparent;
-  transition:all 180ms var(--ease-out);
-  white-space:nowrap;
+.stage-tab.active{color:var(--bone);font-weight:600;}
+.stage-tab.active::after{
+  content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);
+  width:20px;height:1.5px;border-radius:2px;background:var(--bone);
 }
-.squat-tool-item:active{transform:scale(.95);}
-.squat-tool-item.cam-pill{
-  color:#7AEFFF;background:rgba(34,211,238,.09);border-color:rgba(34,211,238,.2);
-}
-.squat-tool-item.sensor-pill.on{
-  background:rgba(34,211,238,.18);border-color:rgba(34,211,238,.45);color:#A8F6FF;
-  box-shadow:0 0 14px rgba(34,211,238,.18);
-}
-.squat-tool-item.switch{
-  min-height:36px;padding:0 6px;gap:6px;
-}
-.squat-tool-item.switch .switch-track{
-  width:32px;height:18px;border-color:rgba(255,255,255,.16);
-}
-.squat-tool-item.switch .switch-thumb{
-  width:12px;height:12px;top:2px;left:2px;
-}
-.squat-tool-item.switch.on{
-  background:var(--accent-dim);border-color:rgba(198,255,26,.28);color:var(--accent);
-}
-.squat-tool-item.switch.on .switch-thumb{transform:translateX(14px);}
+.workout-pane{display:none;}
+.workout-pane.active{display:block;animation:fadeIn 220ms ease;}
 
+/* 深蹲无框纯净触控区 */
 .squat-stage{
   position:relative;
   display:flex;flex-direction:column;align-items:center;
-  padding:4px 0 12px;
+  padding:2px 0 14px;
 }
 .squat-orb-area{
-  position:relative;width:224px;height:224px;
+  position:relative;width:196px;height:196px;
   display:flex;align-items:center;justify-content:center;
 }
 .squat-deco{
   position:absolute;inset:8px;border-radius:50%;
-  border:1px solid rgba(198,255,26,.16);
+  border:1px solid rgba(255,255,255,.06);
   pointer-events:none;
 }
 .squat-deco-2{
   position:absolute;inset:0;border-radius:50%;
-  border:1px dashed rgba(255,255,255,.06);
+  border:1px solid rgba(214,255,56,.08);
   pointer-events:none;
 }
 .squat-spin{
-  position:absolute;inset:6px;border-radius:50%;
-  border:2.5px solid transparent;border-top-color:var(--accent);border-right-color:rgba(198,255,26,.35);
+  position:absolute;inset:4px;border-radius:50%;
+  border:1.5px solid transparent;border-top-color:var(--accent);
   opacity:0;pointer-events:none;transition:opacity 180ms;
 }
-.squat-orb-area.holding .squat-spin{opacity:1;animation:spinFast .6s linear infinite;}
+.squat-orb-area.holding .squat-spin{opacity:1;animation:spinFast .65s linear infinite;}
 
-/* 节奏呼吸灯圈 */
 .rhythm-ring{
-  position:absolute;inset:2px;border-radius:50%;
-  border:3.5px solid var(--accent);
-  box-shadow:0 0 28px rgba(198,255,26,.32),inset 0 0 20px rgba(198,255,26,.12);
+  position:absolute;inset:0;border-radius:50%;
+  border:2px solid var(--accent);
+  box-shadow:0 0 28px rgba(214,255,56,.22);
   opacity:0;pointer-events:none;
-  transform:scale(1);
-  will-change:transform,opacity;
+  transform:scale(1);will-change:transform,opacity;
 }
 .rhythm-ring.active{opacity:1;}
 .rhythm-ring.hold-flash{animation:holdFlash .45s ease-in-out infinite alternate;}
 
-/* 超大深蹲圆钮（唯一高饱和视觉锚点） */
+/* 磨砂曜石黑内核 + 极细柔光边大按钮 */
 .squat-btn{
   position:relative;z-index:2;
-  width:184px;height:184px;border-radius:50%;
-  background:radial-gradient(circle at 35% 22%,#ECFF8A 0%,#C6FF1A 52%,#92C900 100%);
-  color:#0B0D11;
-  box-shadow:
-    var(--glow-squat),
-    0 0 0 7px rgba(198,255,26,.07),
-    inset 0 2px 4px rgba(255,255,255,.65),
-    inset 0 -8px 18px rgba(0,0,0,.18);
+  width:162px;height:162px;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,rgba(214,255,56,.1) 0%,rgba(14,17,14,.95) 68%);
+  border:1.5px solid rgba(214,255,56,.48);
+  color:var(--bone);
+  box-shadow:0 0 36px rgba(214,255,56,.09),inset 0 1px 0 rgba(255,255,255,.12);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  transition:transform 120ms var(--ease-out),box-shadow 150ms;
+  transition:transform 120ms var(--ease-out),border-color 180ms,background 180ms,box-shadow 180ms;
   user-select:none;
 }
 @media (max-width:360px){
-  .squat-btn{width:164px;height:164px;}
-  .squat-orb-area{width:204px;height:204px;}
+  .squat-btn{width:148px;height:148px;}
+  .squat-orb-area{width:180px;height:180px;}
 }
 .squat-btn:active,.squat-btn.pressed{
   transform:scale(.94);
-  box-shadow:
-    0 6px 22px rgba(198,255,26,.36),
-    0 0 0 11px rgba(198,255,26,.1),
-    inset 0 3px 10px rgba(0,0,0,.22);
+  border-color:var(--accent);
+  background:radial-gradient(circle at 50% 40%,rgba(214,255,56,.22) 0%,rgba(14,17,14,.98) 72%);
+  box-shadow:0 0 44px rgba(214,255,56,.22);
 }
 .squat-count{
-  font-size:68px;font-weight:900;line-height:1;letter-spacing:-0.04em;
+  font-size:56px;font-weight:300;line-height:1;letter-spacing:-0.04em;color:var(--bone);
   will-change:transform;
 }
-.squat-count.pop{animation:numPop 260ms var(--ease-spring);}
+.squat-count.pop{animation:numPop 240ms var(--ease-spring);}
 .squat-hint{
-  font-size:11px;font-weight:700;opacity:.75;margin-top:8px;
-  padding:3px 10px;border-radius:var(--r-pill);
-  background:rgba(11,13,17,.1);
+  font-size:11px;font-weight:400;color:var(--text-2);margin-top:8px;
 }
 
 .ripple{
-  position:absolute;width:184px;height:184px;border-radius:50%;
-  border:2px solid var(--accent);
+  position:absolute;width:162px;height:162px;border-radius:50%;
+  border:1px solid rgba(214,255,56,.65);
   pointer-events:none;z-index:1;
-  animation:rippleOut 520ms ease-out forwards;
+  animation:rippleOut 560ms ease-out forwards;
 }
 .float-num{
   position:absolute;z-index:5;pointer-events:none;
-  font-size:22px;font-weight:800;color:var(--accent);
-  text-shadow:0 2px 12px rgba(0,0,0,.85);
-  animation:floatUp 700ms ease-out forwards;
+  font-size:18px;font-weight:600;color:var(--accent);
+  animation:floatUp 720ms ease-out forwards;
 }
 
-/* 节奏引导状态条 */
-.rhythm-bar{
-  width:100%;margin-top:12px;padding:11px 14px;border-radius:var(--r-inner);
-  background:rgba(255,255,255,.035);border:1px solid rgba(198,255,26,.22);
-  display:none;flex-direction:column;gap:8px;
+/* 揣兜感应 / 面对镜头 主入口双胶囊 + 底部辅助栏 */
+.squat-orb-area.sensing .squat-deco-2{
+  border-color:rgba(214,255,56,.45);
+  box-shadow:0 0 28px rgba(214,255,56,.14);
 }
-.rhythm-bar.show{display:flex;}
-.rhythm-info{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;}
-.rhythm-phase{color:var(--accent);}
-.rhythm-prog-track{height:5px;border-radius:var(--r-pill);background:rgba(255,255,255,.08);overflow:hidden;}
-.rhythm-prog-fill{height:100%;width:0%;background:var(--grad-energy);border-radius:var(--r-pill);}
+.squat-mode-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  width:100%;margin-top:4px;
+}
+.squat-mode-btn{
+  min-height:48px;padding:0 16px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.03);border:1px solid var(--line-strong);
+  color:var(--bone);font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform 120ms var(--ease-out),background 180ms,border-color 180ms,color 180ms;
+}
+.squat-mode-btn:active:not(.disabled){transform:scale(.96);}
+.squat-mode-btn.primary-cam{
+  background:var(--bone);border-color:var(--bone);color:var(--bone-ink);
+}
+.squat-mode-btn.on{
+  background:var(--accent);border-color:var(--accent);color:var(--bone-ink);
+  box-shadow:0 0 24px rgba(214,255,56,.22);
+}
+.squat-mode-btn.disabled{opacity:.38;}
 
-/* 快捷预设行 */
-.preset-row{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
-  width:100%;margin-top:2px;
+/* 底部辅助模式轻胶囊列 */
+.squat-toolbar{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  margin-top:10px;
 }
-.preset-btn{
-  height:44px;border-radius:13px;
-  background:rgba(255,255,255,.045);border:1px solid var(--line);
-  color:var(--text);font-size:14px;font-weight:800;
-  display:inline-flex;align-items:center;justify-content:center;gap:4px;
-  transition:transform 120ms var(--ease-out),background var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+.squat-tool-item{
+  height:34px;padding:0 14px;border-radius:var(--r-pill);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12px;font-weight:500;color:var(--text-2);
+  background:transparent;border:1px solid var(--line);
+  transition:all 180ms var(--ease-out);
+  white-space:nowrap;
 }
-.preset-btn:not(.undo){color:var(--accent);}
-.preset-btn:active:not(:disabled){
-  transform:scale(.94);
-  background:var(--accent-dim);
-  border-color:rgba(198,255,26,.38);
+.squat-tool-item:active:not(:disabled){transform:scale(.95);}
+.squat-tool-item:disabled{opacity:.28;cursor:not-allowed;}
+.squat-tool-item.switch.on{
+  background:var(--bone);border-color:var(--bone);color:var(--bone-ink);font-weight:600;
 }
-.preset-btn.undo{
-  background:transparent;border-color:var(--line);
-  color:var(--text-2);font-size:12.5px;font-weight:600;
-}
-.preset-btn.undo:disabled{opacity:.3;}
+.squat-tool-item.switch{min-height:34px;}
+.squat-tool-item.switch .switch-track{display:none;}
 
-/* 次级训练坞：平板支撑入口卡（更紧凑） */
-.plank-card{
-  padding:15px 16px 16px;
-  background:
-    radial-gradient(ellipse 65% 80% at 95% 0%,rgba(34,211,238,.06),transparent 60%),
-    var(--bg-2);
+/* 节奏引导状态条 & 传感器条 */
+.rhythm-bar,.sensor-bar,.set-prog-bar{
+  width:100%;margin-top:12px;padding:10px 14px;border-radius:var(--r-inner);
+  background:var(--bg-2);border:1px solid var(--line);
+  display:none;flex-direction:column;gap:7px;
 }
-.plank-head-top{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-bottom:12px;
+.set-prog-bar{margin-top:0;margin-bottom:10px;}
+.rhythm-bar.show,.sensor-bar.show,.set-prog-bar.show{display:flex;}
+.rhythm-info,.set-prog-top,.sensor-info{
+  display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:500;color:var(--text-2);
 }
-.plank-head-left{display:flex;flex-direction:column;gap:2px;min-width:0;}
-.plank-ratio{font-size:12px;font-weight:700;color:var(--accent-2);padding-left:15px;}
+.rhythm-phase,.set-prog-top strong{color:var(--accent);font-weight:600;}
+.rhythm-prog-track,.set-prog-track,.sensor-wave-track{
+  height:3px;border-radius:var(--r-pill);background:rgba(255,255,255,.08);overflow:hidden;
+}
+.rhythm-prog-fill,.set-prog-fill,.sensor-wave-fill{
+  height:100%;width:0%;background:var(--accent);border-radius:var(--r-pill);transition:width 100ms linear;
+}
+.sensor-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:6px;animation:pulseDot 1.1s ease-in-out infinite;}
+
+/* 平板同台面板 */
+.plank-stage-box{
+  border:1px solid var(--line);border-radius:var(--r-card);
+  padding:22px 20px 20px;background:var(--bg-2);
+  display:flex;flex-direction:column;gap:18px;
+}
+.plank-stage-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.plank-stage-num{
+  font-size:32px;font-weight:300;letter-spacing:-0.03em;color:var(--bone);line-height:1.1;
+}
+.plank-stage-label{font-size:12px;color:var(--text-2);margin-top:4px;}
 .plank-stats-strip{
   display:grid;grid-template-columns:1fr 1fr;
-  background:rgba(0,0,0,.24);border:1px solid var(--line);
-  border-radius:var(--r-inner);
-  margin-bottom:12px;overflow:hidden;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
 }
 .plank-meta-box{
-  padding:9px 12px;
-  display:flex;align-items:baseline;justify-content:space-between;
-  font-size:12px;color:var(--text-2);
+  padding:12px 4px;
+  display:flex;flex-direction:column;gap:3px;
+  font-size:11.5px;color:var(--text-2);
 }
-.plank-meta-box + .plank-meta-box{border-left:1px solid var(--line);}
-.plank-meta-box strong{color:var(--accent-2);font-size:15px;font-weight:800;}
+.plank-meta-box + .plank-meta-box{border-left:1px solid var(--line);padding-left:16px;}
+.plank-meta-box strong{color:var(--bone);font-size:18px;font-weight:500;}
 
-/* ===== 6. Tab2: 数据日历（非对称 Bento + 发丝线矩阵） ===== */
-.stat-bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:var(--space-gap);}
+/* ===== 6. Tab2: 数据日历（纯净 1px 线框矩阵） ===== */
+.stat-bento{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:var(--space-gap);}
 .stat-hero-card{
   grid-column:1 / -1;
-  background:
-    radial-gradient(ellipse 55% 90% at 10% 10%,rgba(255,122,47,.14),transparent 65%),
-    var(--bg-2);
-  border:1px solid rgba(255,122,47,.2);
+  background:var(--bg-2);
+  border:1px solid var(--line);
   border-radius:var(--r-card);
-  padding:16px 18px;
+  padding:20px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  box-shadow:var(--shadow-card);
 }
 .stat-hero-left{display:flex;flex-direction:column;gap:4px;}
-.stat-hero-v{font-size:34px;font-weight:900;letter-spacing:-0.03em;line-height:1.05;color:var(--hot);}
+.stat-hero-v{font-size:36px;font-weight:300;letter-spacing:-0.03em;line-height:1.05;color:var(--bone);}
 .stat-hero-right{
-  text-align:right;padding-left:16px;
-  border-left:1px solid rgba(255,255,255,.08);
+  text-align:right;padding-left:18px;
+  border-left:1px solid var(--line);
 }
-.stat-hero-sub-k{font-size:11.5px;color:var(--text-2);font-weight:600;}
-.stat-hero-sub-v{font-size:20px;font-weight:800;color:var(--text);margin-top:3px;}
+.stat-hero-sub-k{font-size:11.5px;color:var(--text-2);}
+.stat-hero-sub-v{font-size:20px;font-weight:500;color:var(--bone);margin-top:3px;}
 
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:var(--space-gap);}
 .stat-card{
-  background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 60%),var(--bg-2);
-  border:1px solid var(--line);border-radius:20px;
-  padding:15px 16px;display:flex;flex-direction:column;gap:5px;
-  box-shadow:var(--shadow-card);
+  background:var(--bg-2);
+  border:1px solid var(--line);border-radius:var(--r-card);
+  padding:18px;display:flex;flex-direction:column;gap:6px;
 }
-.stat-k{font-size:11.5px;color:var(--text-2);font-weight:600;display:flex;align-items:center;gap:5px;}
-.stat-v{font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;color:var(--text);}
+.stat-k{font-size:12px;color:var(--text-2);font-weight:400;display:flex;align-items:center;gap:6px;}
+.stat-v{font-size:28px;font-weight:300;letter-spacing:-0.03em;line-height:1.1;color:var(--bone);}
 .stat-v.squat{color:var(--accent);}
 .stat-v.plank{color:var(--accent-2);}
-.stat-v.hot{color:var(--hot);}
+.stat-v.hot{color:var(--bone);}
 
-/* 热力图 */
+/* 热力图：单色阶曜石黑→苔绿→荧光黄绿 */
 .hm-weekdays{
   display:grid;grid-template-columns:repeat(7,1fr);gap:7px;
-  margin-bottom:8px;text-align:center;font-size:11px;color:var(--text-3);font-weight:600;
+  margin-bottom:8px;text-align:center;font-size:11px;color:var(--text-3);
 }
 .hm-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;}
 .hm-cell{
-  position:relative;aspect-ratio:1;border-radius:9px;
-  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.04);
+  position:relative;aspect-ratio:1;border-radius:50%;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);
   display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:700;color:var(--text-3);
+  font-size:11px;font-weight:500;color:var(--text-3);
   cursor:pointer;
-  opacity:0;transform:scale(.6);
-  animation:cellIn 300ms var(--ease-spring) forwards;
+  opacity:0;transform:scale(.75);
+  animation:cellIn 260ms var(--ease-out) forwards;
 }
 .hm-cell.spacer{visibility:hidden;pointer-events:none;animation:none;opacity:0;}
-.hm-cell.l1{background:rgba(198,255,26,.18);color:rgba(255,255,255,.9);}
-.hm-cell.l2{background:rgba(198,255,26,.46);color:#0B0D11;}
-.hm-cell.l3{background:#B4F000;color:#0B0D11;}
+.hm-cell.l1{background:rgba(214,255,56,.14);border-color:rgba(214,255,56,.22);color:var(--bone);}
+.hm-cell.l2{background:rgba(214,255,56,.34);border-color:rgba(214,255,56,.4);color:#060706;font-weight:600;}
+.hm-cell.l3{background:rgba(214,255,56,.68);border-color:var(--accent);color:#060706;font-weight:700;}
 .hm-cell.l4{
-  background:var(--grad-energy);color:#0B0D11;
-  box-shadow:0 4px 14px rgba(34,211,238,.24);
+  background:var(--accent);border-color:var(--accent);color:#060706;font-weight:700;
+  box-shadow:0 0 14px rgba(214,255,56,.28);
 }
-.hm-cell.l4::after{
-  content:"";position:absolute;top:4px;right:4px;
-  width:5px;height:5px;border-radius:50%;background:#fff;
-  box-shadow:0 0 6px #fff;
-}
-.hm-cell.today{border:1.5px solid #fff;box-shadow:0 0 0 2px rgba(255,255,255,.15);}
+.hm-cell.today{border:1.5px solid var(--bone);}
 .hm-cell:active{transform:scale(.9);}
 .hm-legend{
   display:flex;align-items:center;justify-content:space-between;
   margin-top:14px;font-size:11px;color:var(--text-2);
 }
 .hm-scale{display:flex;align-items:center;gap:5px;}
-.hm-swatch{width:12px;height:12px;border-radius:4px;}
+.hm-swatch{width:11px;height:11px;border-radius:50%;}
 .hm-swatch.l0{background:rgba(255,255,255,.06);}
-.hm-swatch.l1{background:rgba(198,255,26,.18);}
-.hm-swatch.l2{background:rgba(198,255,26,.46);}
-.hm-swatch.l3{background:#B4F000;}
-.hm-swatch.l4{background:var(--grad-energy);}
+.hm-swatch.l1{background:rgba(214,255,56,.16);}
+.hm-swatch.l2{background:rgba(214,255,56,.38);}
+.hm-swatch.l3{background:rgba(214,255,56,.7);}
+.hm-swatch.l4{background:var(--accent);}
 
-/* 近 7 天双柱图 */
-.chart-svg{width:100%;height:164px;overflow:visible;}
-.bar-rect{transform-box:fill-box;transform-origin:bottom;animation:barGrow 520ms var(--ease-out) forwards;}
-.chart-legend{display:flex;gap:14px;font-size:12px;color:var(--text-2);font-weight:600;}
+.chart-svg{width:100%;height:160px;overflow:visible;}
+.bar-rect{transform-box:fill-box;transform-origin:bottom;animation:barGrow 500ms var(--ease-out) forwards;}
+.chart-legend{display:flex;gap:14px;font-size:11.5px;color:var(--text-2);}
 .chart-legend span{display:inline-flex;align-items:center;gap:5px;}
 
-/* 趣味能量换算（单卡十字发丝线矩阵，消除嵌套卡片） */
-.fun-matrix-card{padding:18px 18px 6px;}
+.fun-matrix-card{padding:20px 20px 6px;}
 .fun-matrix{
   display:grid;grid-template-columns:1fr 1fr;
-  margin:0 -18px;
-  border-top:1px solid var(--line);
+  margin:0 -20px;border-top:1px solid var(--line);
 }
-.fun-cell{
-  padding:14px 18px;
-  display:flex;flex-direction:column;gap:4px;
-}
+.fun-cell{padding:15px 20px;display:flex;flex-direction:column;gap:4px;}
 .fun-cell:nth-child(odd){border-right:1px solid var(--line);}
 .fun-cell:nth-child(1),.fun-cell:nth-child(2){border-bottom:1px solid var(--line);}
-.fun-k{font-size:11.5px;color:var(--text-2);font-weight:600;}
-.fun-v{font-size:21px;font-weight:800;letter-spacing:-0.02em;color:var(--text);line-height:1.18;}
+.fun-k{font-size:11.5px;color:var(--text-2);}
+.fun-v{font-size:22px;font-weight:300;letter-spacing:-0.02em;color:var(--bone);line-height:1.2;}
 .fun-v.squat{color:var(--accent);}
 .fun-v.plank{color:var(--accent-2);}
-.fun-v.hot{color:var(--hot);}
-.fun-sub{font-size:10.5px;color:var(--text-3);font-weight:500;}
+.fun-sub{font-size:10.5px;color:var(--text-3);}
 
-/* ===== 7. Tab3: 称号与设置 ===== */
-.level-card{
-  background:
-    radial-gradient(circle at 12% 12%,rgba(198,255,26,.12),transparent 52%),
-    radial-gradient(circle at 88% 88%,rgba(34,211,238,.09),transparent 52%),
-    var(--bg-2);
-  border-color:rgba(255,255,255,.1);
-}
+/* ===== 7. Tab3: 称号展陈与折叠抽屉设置 ===== */
+.level-card{background:var(--bg-2);border-color:var(--line);}
 .level-top{display:flex;align-items:center;gap:15px;margin-bottom:16px;}
 .hex-badge{
-  position:relative;width:68px;height:68px;flex-shrink:0;
+  position:relative;width:60px;height:60px;flex-shrink:0;
+  border-radius:50%;border:1px solid rgba(214,255,56,.4);
+  background:radial-gradient(circle,rgba(214,255,56,.12),transparent 70%);
   display:flex;align-items:center;justify-content:center;
-  filter:drop-shadow(0 6px 16px rgba(198,255,26,.16));
 }
-.hex-badge svg.hex-frame{position:absolute;inset:0;width:68px;height:68px;}
+.hex-badge svg.hex-frame{display:none;}
 .hex-badge .hex-icon{position:relative;z-index:1;color:var(--accent);}
-.level-name{font-size:20px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;}
-.level-slogan{font-size:13px;color:var(--text-2);margin-top:4px;}
+.level-name{font-size:19px;font-weight:600;letter-spacing:-0.02em;color:var(--bone);}
+.level-slogan{font-size:12.5px;color:var(--text-2);margin-top:3px;}
 .xp-bar{
-  position:relative;height:8px;border-radius:var(--r-pill);
-  background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:8px;
+  position:relative;height:4px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:8px;
 }
 .xp-fill{
-  position:relative;height:100%;border-radius:var(--r-pill);
-  background:var(--grad-energy);transition:width 600ms var(--ease-out);
-  overflow:hidden;
+  height:100%;border-radius:var(--r-pill);
+  background:var(--accent);transition:width 600ms var(--ease-out);
 }
-.xp-fill::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.52),transparent);
-  transform:translateX(-100%);
-  animation:shimmer 3.2s ease-in-out infinite;
-}
-.xp-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--text-2);font-weight:600;}
-.xp-next{font-size:12px;color:var(--text-3);margin-top:6px;}
+.xp-meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-2);}
+.xp-next{font-size:11.5px;color:var(--text-3);margin-top:6px;}
 
-/* 称号墙 */
-.title-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.title-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .title-item{
   padding:12px;border-radius:16px;
-  background:rgba(255,255,255,.025);border:1px solid var(--line);
+  background:transparent;border:1px solid var(--line);
   display:flex;align-items:center;gap:10px;
 }
-.title-item.unlocked{
-  border-color:rgba(198,255,26,.24);
-  background:linear-gradient(135deg,rgba(198,255,26,.065),rgba(255,255,255,.02));
-}
-.title-item.locked{opacity:.48;}
+.title-item.unlocked{border-color:rgba(214,255,56,.3);}
+.title-item.locked{opacity:.4;}
 .title-ico{
-  width:38px;height:38px;border-radius:12px;flex-shrink:0;
-  background:rgba(255,255,255,.05);
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  border:1px solid var(--line);
   display:flex;align-items:center;justify-content:center;color:var(--accent);
 }
+.title-ico svg{width:18px;height:18px;}
 .title-item.locked .title-ico{color:var(--text-3);}
 .title-info{min-width:0;}
-.title-lv{font-size:10.5px;font-weight:700;color:var(--accent-2);}
-.title-n{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.title-d{font-size:11px;color:var(--text-3);margin-top:2px;}
+.title-lv{font-size:10px;font-weight:600;color:var(--text-2);}
+.title-n{font-size:13px;font-weight:600;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.title-d{font-size:10.5px;color:var(--text-3);margin-top:1px;}
 
-/* 成就徽章 */
 .ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
 .ach-item{
-  padding:12px 4px;border-radius:15px;
-  background:rgba(255,255,255,.025);border:1px solid var(--line);
-  display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
-  transition:transform 120ms,border-color 150ms,background 150ms;
+  padding:11px 4px;border-radius:16px;
+  background:transparent;border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;
+  transition:transform 120ms,border-color 150ms;
 }
 .ach-item:active{transform:scale(.94);}
-.ach-item.unlocked{
-  border-color:rgba(34,211,238,.28);
-  background:linear-gradient(180deg,rgba(34,211,238,.09),rgba(34,211,238,.03));
-}
-.ach-item.locked{opacity:.38;filter:grayscale(.95);}
-.ach-emoji{font-size:22px;line-height:1;}
-.ach-name{font-size:10.5px;font-weight:600;line-height:1.2;color:var(--text-2);}
-.ach-item.unlocked .ach-name{color:var(--text);}
+.ach-item.unlocked{border-color:rgba(242,241,236,.32);background:rgba(255,255,255,.02);}
+.ach-item.locked{opacity:.32;filter:grayscale(1);}
+.ach-emoji{font-size:20px;line-height:1;}
+.ach-name{font-size:10.5px;font-weight:500;line-height:1.2;color:var(--text-2);}
+.ach-item.unlocked .ach-name{color:var(--bone);}
 
-/* 荣誉与设置的分界线 */
+/* 折叠抽屉设置组 */
 .section-divider{
-  display:flex;align-items:center;gap:10px;
-  margin:22px 2px 4px;
-  font-size:12px;font-weight:700;color:var(--text-2);
+  font-size:12px;font-weight:500;color:var(--text-3);
+  margin:22px 4px 10px;letter-spacing:.04em;
 }
-.section-divider::after{
-  content:"";flex:1;height:1px;background:var(--line);
-}
-
-/* 设置列表 */
-.set-group-title{
-  font-size:11.5px;font-weight:700;color:var(--text-3);
-  padding:16px 6px 8px;
-}
-.set-list{
+.set-drawer{
   background:var(--bg-2);border:1px solid var(--line);
-  border-radius:20px;overflow:hidden;margin-bottom:4px;
-  box-shadow:var(--shadow-card);
+  border-radius:20px;margin-bottom:10px;overflow:hidden;
 }
+.set-drawer-head{
+  height:56px;padding:0 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  user-select:none;
+}
+.set-drawer-title{font-size:14.5px;font-weight:600;color:var(--bone);}
+.set-drawer-right{display:flex;align-items:center;gap:8px;min-width:0;}
+.set-drawer-sum{
+  font-size:12px;color:var(--text-2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;
+}
+.set-drawer-arrow{
+  font-size:12px;color:var(--text-3);
+  transition:transform 220ms var(--ease-out);
+}
+.set-drawer[open] .set-drawer-arrow{transform:rotate(180deg);color:var(--bone);}
+.set-drawer[open] .set-drawer-head{border-bottom:1px solid var(--line);}
+.set-list{background:transparent;border:none;border-radius:0;}
+.sheet .set-list{border:1px solid var(--line);border-radius:18px;overflow:hidden;}
 .set-row{
-  min-height:var(--h-row);padding:11px 16px;
+  min-height:54px;padding:10px 18px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   border-bottom:1px solid rgba(255,255,255,.05);
 }
 .set-row:last-child{border-bottom:none;}
 .set-row-col{flex-direction:column;align-items:stretch;gap:10px;}
-.set-label{font-size:14px;font-weight:600;color:var(--text);}
+.set-label{font-size:13.5px;font-weight:500;color:var(--bone);}
 .set-label.danger{color:var(--danger);}
-.set-desc{font-size:11.5px;color:var(--text-3);margin-top:2px;}
+.set-desc{font-size:11px;color:var(--text-3);margin-top:2px;}
 .set-btn-group{display:flex;gap:6px;flex-shrink:0;}
 .text-input{
-  background:rgba(0,0,0,.3);border:1px solid var(--line-strong);
-  border-radius:12px;padding:8px 12px;font-size:13.5px;width:128px;text-align:right;
+  background:transparent;border:1px solid var(--line-strong);
+  border-radius:var(--r-pill);padding:7px 13px;font-size:13px;width:128px;text-align:right;
   outline:none;transition:border-color var(--t-fast);
 }
-.text-input:focus{border-color:rgba(198,255,26,.6);}
+.text-input:focus{border-color:var(--bone);}
 .range-input{
-  -webkit-appearance:none;appearance:none;width:128px;height:5px;
-  border-radius:var(--r-pill);background:rgba(255,255,255,.12);outline:none;
+  -webkit-appearance:none;appearance:none;width:124px;height:3px;
+  border-radius:var(--r-pill);background:rgba(255,255,255,.16);outline:none;
 }
 .range-input::-webkit-slider-thumb{
-  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
-  background:#fff;border:3px solid var(--accent);
-  box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:pointer;
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--bone);cursor:pointer;
 }
 .rhythm-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;}
 .rhythm-step-box{
-  background:rgba(0,0,0,.22);border:1px solid var(--line);
-  border-radius:var(--r-inner);padding:10px 6px;
+  border:1px solid var(--line);
+  border-radius:14px;padding:9px 6px;
   display:flex;flex-direction:column;align-items:center;gap:6px;
 }
-.rhythm-step-box span{font-size:11px;color:var(--text-2);font-weight:600;}
+.rhythm-step-box span{font-size:11px;color:var(--text-2);}
 .mini-step{display:flex;align-items:center;gap:6px;}
 .mini-step button{
-  width:26px;height:26px;border-radius:8px;background:var(--bg-3);
-  border:1px solid var(--line-strong);font-size:15px;font-weight:700;
-  transition:background var(--t-fast),color var(--t-fast);
+  width:24px;height:24px;border-radius:50%;
+  border:1px solid var(--line-strong);font-size:14px;color:var(--bone);
 }
-.mini-step button:active{background:var(--accent-dim);color:var(--accent);}
-.mini-step strong{font-size:13px;min-width:28px;text-align:center;}
+.mini-step strong{font-size:12.5px;min-width:28px;text-align:center;}
 
-.about-card{margin-top:16px;margin-bottom:12px;}
-.about-ver{font-size:12px;color:var(--text-3);font-weight:600;}
+.about-card{
+  border:1px solid var(--line);border-radius:20px;background:var(--bg-2);
+  margin-top:12px;margin-bottom:12px;
+}
+.about-ver{font-size:12px;color:var(--text-3);}
 
-/* ===== 8. 平板专注模式（全屏层） ===== */
+/* ===== 8. 平板专注模式（Open 冥想呼吸场） ===== */
 .focus-layer{
   position:fixed;inset:0;z-index:100;
   display:none;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:calc(16px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
-  background:linear-gradient(160deg,#0B0D11,#082530,#0B0D11,#141126);
-  background-size:400% 400%;
-  animation:focusBg 20s ease-in-out infinite alternate;
-  opacity:0;transition:opacity 300ms ease;
+  padding:calc(16px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(circle at 50% 45%,rgba(190,235,50,.11),transparent 62%),
+    #050605;
+  opacity:0;transition:opacity 320ms ease;
 }
 .focus-layer.show{display:flex;}
 .focus-layer.visible{opacity:1;}
-.focus-layer.paused{animation-play-state:paused;}
 .focus-top{
   width:100%;max-width:440px;
   display:flex;align-items:center;justify-content:space-between;
 }
 .focus-badge{
-  font-size:12px;font-weight:700;color:var(--accent-2);
-  padding:6px 13px;border-radius:var(--r-pill);
-  background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.26);
+  font-size:12px;font-weight:500;color:var(--bone);
+  padding:6px 14px;border-radius:var(--r-pill);
+  background:transparent;border:1px solid var(--line-strong);
 }
 .focus-close{
-  width:40px;height:40px;border-radius:var(--r-pill);
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
-  color:var(--text);
+  width:38px;height:38px;border-radius:50%;
+  background:transparent;border:1px solid var(--line-strong);
+  color:var(--bone);
   display:flex;align-items:center;justify-content:center;
-  transition:transform var(--t-fast),background var(--t-fast);
 }
-.focus-close:active{transform:scale(.92);background:rgba(255,255,255,.14);}
 .focus-center{
-  position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;
 }
-.focus-cheer{
-  min-height:44px;display:flex;align-items:center;justify-content:center;
-}
+.focus-cheer{min-height:40px;display:flex;align-items:center;justify-content:center;}
 .cheer-bubble{
-  padding:9px 18px;border-radius:var(--r-pill);
-  background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.36);
-  color:#fff;font-size:14.5px;font-weight:700;text-align:center;
-  box-shadow:0 10px 28px rgba(34,211,238,.16);
-  opacity:0;transform:scale(.85) translateY(6px);
+  padding:8px 18px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.05);border:1px solid var(--line-strong);
+  color:var(--bone);font-size:13.5px;font-weight:500;text-align:center;
+  opacity:0;transform:scale(.9) translateY(6px);
   transition:opacity 240ms,transform 260ms var(--ease-spring);
 }
 .cheer-bubble.show{opacity:1;transform:scale(1) translateY(0);}
@@ -968,32 +877,28 @@ main{padding:0 var(--space-page);}
   text-align:center;pointer-events:none;
 }
 .plank-timer{
-  font-size:56px;font-weight:800;letter-spacing:-0.03em;line-height:1;
-  color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6);
+  font-size:54px;font-weight:300;letter-spacing:-0.04em;line-height:1;color:var(--bone);
 }
-.plank-sub{
-  font-size:13px;font-weight:600;color:rgba(255,255,255,.78);margin-top:8px;
-}
+.plank-timer.over{color:var(--accent);}
+.plank-sub{font-size:12px;color:var(--text-2);margin-top:10px;}
 .plank-breath{
-  font-size:14px;font-weight:700;color:var(--accent-2);letter-spacing:.14em;
+  font-size:13px;font-weight:400;color:var(--text-2);letter-spacing:.22em;
   min-height:20px;
 }
 .plank-burst{
   position:absolute;inset:0;border-radius:50%;
-  border:3px solid var(--accent);opacity:0;pointer-events:none;
+  border:1.5px solid var(--accent);opacity:0;pointer-events:none;
 }
-.plank-burst.fire{animation:rippleOut 700ms ease-out forwards;}
+.plank-burst.fire{animation:rippleOut 760ms ease-out forwards;}
 
-/* 倒计时大字遮罩 */
 .countdown-overlay{
   position:fixed;inset:0;z-index:105;
-  background:rgba(11,13,17,.82);backdrop-filter:blur(10px);
+  background:rgba(5,6,5,.86);backdrop-filter:blur(12px);
   display:none;align-items:center;justify-content:center;
 }
 .countdown-overlay.show{display:flex;}
 .countdown-num{
-  font-size:112px;font-weight:900;color:var(--accent);
-  text-shadow:0 0 40px rgba(198,255,26,.45);
+  font-size:104px;font-weight:200;color:var(--bone);
   animation:countPop 850ms var(--ease-spring);
 }
 
@@ -1001,229 +906,173 @@ main{padding:0 var(--space-page);}
   width:100%;max-width:400px;
   display:grid;grid-template-columns:1fr 1fr;gap:12px;
 }
-.focus-actions .btn{min-height:54px;font-size:15.5px;border-radius:18px;}
+.focus-actions .btn{min-height:54px;font-size:15px;border-radius:var(--r-pill);}
 
-/* ===== 9. 底部弹层 / 升级弹窗 / Toast / 撒花 ===== */
+/* ===== 9. 底部弹层 / 升级弹窗 / Toast / 休息条 ===== */
 .sheet-mask{
   position:fixed;inset:0;z-index:106;
-  background:rgba(0,0,0,.64);backdrop-filter:blur(6px);
+  background:rgba(0,0,0,.72);backdrop-filter:blur(6px);
   opacity:0;pointer-events:none;transition:opacity 240ms;
 }
 .sheet-mask.show{opacity:1;pointer-events:auto;}
 .sheet{
   position:fixed;left:0;right:0;bottom:0;z-index:107;
   max-width:440px;margin:0 auto;
-  background:var(--bg-2);border-top:1px solid rgba(255,255,255,.12);
+  background:#0A0C0A;border-top:1px solid var(--line-strong);
   border-radius:28px 28px 0 0;
-  padding:10px 20px calc(24px + env(safe-area-inset-bottom));
+  padding:10px 22px calc(26px + env(safe-area-inset-bottom));
   max-height:86dvh;overflow-y:auto;
-  box-shadow:0 -16px 48px rgba(0,0,0,.65);
   transform:translateY(105%);
   transition:transform 320ms cubic-bezier(.32,.72,0,1);
 }
 .sheet.show{transform:translateY(0);}
 .sheet-handle{
-  width:38px;height:4px;border-radius:var(--r-pill);
-  background:rgba(255,255,255,.18);margin:2px auto 16px;
+  width:36px;height:3px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.2);margin:2px auto 18px;
 }
 .sheet-title{
-  font-size:18px;font-weight:800;letter-spacing:-0.02em;margin-bottom:14px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:18px;font-weight:600;letter-spacing:-0.02em;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--bone);
 }
 .sheet-title.danger{color:var(--danger);}
 .sheet-desc{font-size:13.5px;color:var(--text-2);margin:0 0 16px;line-height:1.55;}
 .sheet-hint{font-size:12px;color:var(--text-3);margin:8px 0 16px;line-height:1.5;}
-.sheet-section-label{font-size:12px;color:var(--text-2);font-weight:600;margin-bottom:6px;}
+.sheet-section-label{font-size:12px;color:var(--text-2);margin-bottom:8px;}
 .sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .sheet-metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
 .sheet-metric{
-  background:var(--bg-3);border:1px solid var(--line);border-radius:16px;
-  padding:13px 14px;display:flex;flex-direction:column;gap:4px;
+  background:transparent;border:1px solid var(--line);border-radius:18px;
+  padding:14px;display:flex;flex-direction:column;gap:4px;
 }
 .sheet-metric .stat-v{font-size:22px;}
-.sheet-metric-unit{font-size:12.5px;color:var(--text-2);font-weight:600;}
+.sheet-metric-unit{font-size:12px;color:var(--text-2);}
 .sheet-sub-meta{font-size:12px;color:var(--text-2);margin-bottom:12px;}
-.sheet-sub-meta strong{color:var(--accent-2);}
+.sheet-sub-meta strong{color:var(--bone);}
 .sheet-quote{
-  font-size:12.5px;color:var(--text-2);margin:4px 0 14px;
-  padding:10px 12px;border-radius:12px;
-  background:rgba(255,255,255,.035);border:1px solid var(--line);
+  font-size:12.5px;color:var(--text-2);margin:6px 0 16px;
+  padding:12px 14px;border-radius:16px;
+  border:1px solid var(--line);
 }
-.sheet-hero-result{text-align:center;padding:12px 0 20px;}
-.sheet-big-val{font-size:48px;font-weight:800;color:var(--accent-2);line-height:1;letter-spacing:-0.03em;}
-.sheet-big-sub{font-size:13px;color:var(--text-2);margin-top:8px;}
-.sheet-note-input{width:100%;text-align:left;padding:11px 13px;}
+.sheet-hero-result{text-align:center;padding:14px 0 22px;}
+.sheet-big-val{font-size:48px;font-weight:300;color:var(--bone);line-height:1;letter-spacing:-0.03em;}
+.sheet-big-sub{font-size:12.5px;color:var(--text-2);margin-top:8px;}
+.sheet-note-input{width:100%;text-align:left;padding:11px 15px;}
 .sheet-textarea{
-  width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line-strong);
-  border-radius:14px;padding:11px 12px;font-size:12.5px;color:var(--text);
+  width:100%;background:transparent;border:1px solid var(--line-strong);
+  border-radius:16px;padding:12px;font-size:12.5px;color:var(--text);
   resize:none;outline:none;margin-bottom:14px;line-height:1.5;
 }
-.sheet-textarea:focus{border-color:rgba(198,255,26,.6);}
+.sheet-textarea:focus{border-color:var(--bone);}
 .sheet-file-input{width:100%;margin-bottom:10px;font-size:13px;color:var(--text-2);}
 .sheet-check{
   display:flex;align-items:center;gap:8px;
-  font-size:13px;color:var(--text-2);margin-bottom:14px;cursor:pointer;
+  font-size:13px;color:var(--text-2);margin-bottom:16px;cursor:pointer;
 }
-.sheet-check input{width:16px;height:16px;accent-color:var(--accent);}
+.sheet-check input{width:16px;height:16px;accent-color:var(--bone);}
 .guide-preview-box{
-  background:var(--bg-3);border:1px solid var(--line);border-radius:16px;
+  border:1px solid var(--line);border-radius:18px;
   padding:16px 14px;margin-bottom:12px;text-align:center;
 }
-.guide-preview-tip{font-size:13px;color:var(--text);font-weight:700;margin-top:8px;}
+.guide-preview-tip{font-size:13px;color:var(--bone);font-weight:500;margin-top:8px;}
 
-.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px;}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px;}
 .chip{
-  padding:8px 13px;border-radius:var(--r-pill);
-  background:rgba(255,255,255,.04);border:1px solid var(--line);
-  font-size:12.5px;font-weight:600;color:var(--text-2);
+  padding:8px 15px;border-radius:var(--r-pill);
+  background:transparent;border:1px solid var(--line-strong);
+  font-size:12.5px;font-weight:500;color:var(--bone);
   transition:transform 100ms,border-color var(--t-fast),background var(--t-fast),color var(--t-fast);
 }
-.chip:active{transform:scale(.94);}
-.chip.active{background:var(--accent-dim);border-color:rgba(198,255,26,.45);color:var(--accent);}
-.chip-sm{padding:4px 10px;font-size:11.5px;}
+.chip:active{transform:scale(.95);}
+.chip.active{background:var(--bone);border-color:var(--bone);color:var(--bone-ink);font-weight:600;}
+.chip-sm{padding:4px 11px;font-size:11.5px;}
 
-/* 升级弹窗 */
 .levelup-modal{
   position:fixed;inset:0;z-index:110;
-  background:rgba(11,13,17,.88);backdrop-filter:blur(12px);
+  background:rgba(5,6,5,.9);backdrop-filter:blur(14px);
   display:none;align-items:center;justify-content:center;padding:24px;
 }
 .levelup-modal.show{display:flex;animation:fadeIn 260ms ease;}
 .levelup-card{
-  position:relative;overflow:hidden;width:100%;max-width:340px;
-  background:var(--bg-2);border:1px solid rgba(198,255,26,.3);
-  border-radius:28px;padding:30px 22px 24px;text-align:center;
-  box-shadow:0 24px 64px rgba(0,0,0,.72),0 0 40px rgba(198,255,26,.16);
+  position:relative;overflow:hidden;width:100%;max-width:330px;
+  background:#0A0C0A;border:1px solid var(--line-strong);
+  border-radius:28px;padding:32px 24px 24px;text-align:center;
 }
 .levelup-rays{
-  position:absolute;top:-60px;left:50%;width:320px;height:320px;margin-left:-160px;
-  background:conic-gradient(from 0deg,transparent 0 20deg,rgba(198,255,26,.12) 20deg 40deg,transparent 40deg 60deg,rgba(34,211,238,.12) 60deg 80deg,transparent 80deg 360deg);
-  animation:spinSlow 12s linear infinite;pointer-events:none;
+  position:absolute;top:-60px;left:50%;width:300px;height:300px;margin-left:-150px;
+  background:radial-gradient(circle,rgba(214,255,56,.16),transparent 65%);
+  pointer-events:none;
 }
 .levelup-badge{
-  position:relative;z-index:1;width:92px;height:92px;margin:0 auto 14px;
+  position:relative;z-index:1;width:84px;height:84px;margin:0 auto 14px;
   display:flex;align-items:center;justify-content:center;
   animation:badgePop 520ms var(--ease-spring);
 }
 .levelup-tag{
   position:relative;z-index:1;display:inline-block;
-  font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#0B0D11;
-  background:var(--grad-energy);padding:4px 13px;border-radius:var(--r-pill);
+  font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--accent);
+  border:1px solid rgba(214,255,56,.4);padding:4px 13px;border-radius:var(--r-pill);
 }
-.levelup-title{position:relative;z-index:1;font-size:24px;font-weight:800;margin:12px 0 6px;}
-.levelup-sub{position:relative;z-index:1;font-size:14px;color:var(--text-2);margin-bottom:22px;}
+.levelup-title{position:relative;z-index:1;font-size:24px;font-weight:600;margin:14px 0 6px;color:var(--bone);}
+.levelup-sub{position:relative;z-index:1;font-size:13.5px;color:var(--text-2);margin-bottom:24px;}
 .levelup-btn{position:relative;z-index:1;width:100%;}
 
-/* 撒花 Canvas */
 #confetti{position:fixed;inset:0;z-index:120;pointer-events:none;display:none;}
 
-/* Toast */
 .toast{
   position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));z-index:130;
   transform:translate(-50%,-140%);
-  max-width:min(calc(100vw - 32px),390px);
-  padding:10px 18px;border-radius:20px;
-  background:rgba(24,29,39,.94);border:1px solid rgba(255,255,255,.14);
-  color:#fff;font-size:13px;font-weight:600;text-align:center;line-height:1.4;
-  white-space:normal;word-break:keep-all;overflow-wrap:break-word;
-  box-shadow:0 12px 32px rgba(0,0,0,.55);
+  max-width:min(calc(100vw - 32px),380px);
+  padding:10px 20px;border-radius:var(--r-pill);
+  background:rgba(16,18,16,.94);border:1px solid var(--line-strong);
+  color:var(--bone);font-size:13px;font-weight:500;text-align:center;line-height:1.4;
   backdrop-filter:blur(16px);
   transition:transform 260ms var(--ease-spring),opacity 220ms;
   opacity:0;pointer-events:none;
 }
 .toast.show{transform:translate(-50%,0);opacity:1;}
 
-/* ===== 10. Keyframes & 减弱动效 ===== */
-@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes emptyBlink{0%,100%{stroke:rgba(255,255,255,.14)}50%{stroke:rgba(255,122,47,.52)}}
-@keyframes fullGlow{0%,100%{filter:drop-shadow(0 0 10px rgba(198,255,26,.45))}50%{filter:drop-shadow(0 0 20px rgba(34,211,238,.7))}}
-@keyframes numPop{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
-@keyframes rippleOut{from{transform:scale(1);opacity:.6}to{transform:scale(1.56);opacity:0}}
-@keyframes floatUp{from{transform:translate(-50%,0) scale(.9);opacity:1}to{transform:translate(-50%,-44px) scale(1.12);opacity:0}}
-@keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes spinFast{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes holdFlash{from{opacity:.55}to{opacity:1}}
-@keyframes cellIn{to{opacity:1;transform:scale(1)}}
-@keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes shimmer{0%{transform:translateX(-100%)}60%,100%{transform:translateX(200%)}}
-@keyframes focusBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes breatheRing{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-@keyframes countPop{0%{transform:scale(.4);opacity:0}45%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes badgePop{0%{transform:scale(0) rotate(-35deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.45}}
-
-/* ===== v2.0 组进度 / 传感器 / 休息条 / 海报 ===== */
-.set-prog-bar{
-  width:100%;margin-bottom:10px;padding:9px 13px;border-radius:var(--r-inner);
-  background:rgba(255,255,255,.03);border:1px solid rgba(198,255,26,.16);
-  display:none;flex-direction:column;gap:6px;
-}
-.set-prog-bar.show{display:flex;}
-.set-prog-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;}
-.set-prog-top strong{color:var(--accent);}
-.set-prog-track{height:5px;border-radius:var(--r-pill);background:rgba(255,255,255,.08);overflow:hidden;}
-.set-prog-fill{height:100%;width:0%;border-radius:var(--r-pill);background:var(--accent);transition:width 220ms ease-out;}
-
-.sensor-bar{
-  width:100%;margin-top:12px;padding:11px 14px;border-radius:var(--r-inner);
-  background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.24);
-  display:none;flex-direction:column;gap:8px;
-}
-.sensor-bar.show{display:flex;}
-.sensor-info{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:var(--accent-2);}
-.sensor-dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);display:inline-block;margin-right:6px;animation:pulseDot 1.1s ease-in-out infinite;}
-.sensor-wave-track{height:5px;border-radius:var(--r-pill);background:rgba(255,255,255,.08);overflow:hidden;}
-.sensor-wave-fill{height:100%;width:50%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:var(--r-pill);transition:width 90ms linear;}
-
-.plank-timer.over{color:var(--accent);text-shadow:0 0 22px rgba(198,255,26,.5);}
-
-/* 组间休息悬浮条 */
 .rest-banner{
-  position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));z-index:60;
-  width:calc(100% - 32px);max-width:408px;
+  position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;
+  width:calc(100% - 40px);max-width:390px;
   transform:translate(-50%,130%);opacity:0;pointer-events:none;
-  padding:13px 15px;border-radius:20px;
-  background:rgba(20,24,32,.95);
-  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  border:1px solid rgba(255,122,47,.38);
-  box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 20px rgba(255,122,47,.14);
+  padding:13px 16px;border-radius:20px;
+  background:rgba(12,14,12,.95);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--line-strong);
   transition:transform 280ms cubic-bezier(.32,.72,0,1),opacity 220ms;
 }
 .rest-banner.show{transform:translate(-50%,0);opacity:1;pointer-events:auto;}
 .rest-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;}
 .rest-left{display:flex;align-items:baseline;gap:8px;min-width:0;}
-.rest-label{font-size:12.5px;font-weight:700;color:var(--hot);}
-.rest-sec{font-size:22px;font-weight:800;color:#fff;line-height:1;}
+.rest-label{font-size:12px;color:var(--text-2);}
+.rest-sec{font-size:22px;font-weight:400;color:var(--bone);line-height:1;}
 .rest-actions{display:flex;gap:6px;flex-shrink:0;}
 .rest-btn{
-  min-height:32px;padding:0 12px;border-radius:var(--r-pill);
-  font-size:12px;font-weight:700;
-  background:rgba(255,255,255,.06);border:1px solid var(--line-strong);color:var(--text);
+  min-height:30px;padding:0 12px;border-radius:var(--r-pill);
+  font-size:12px;font-weight:500;
+  background:transparent;border:1px solid var(--line-strong);color:var(--bone);
 }
-.rest-btn.skip{background:var(--hot-dim);border-color:rgba(255,122,47,.42);color:var(--hot);}
-.rest-track{height:4px;border-radius:var(--r-pill);background:rgba(255,255,255,.08);overflow:hidden;}
-.rest-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--hot),var(--accent));border-radius:var(--r-pill);transition:width 100ms linear;}
+.rest-btn.skip{background:var(--bone);border-color:var(--bone);color:var(--bone-ink);font-weight:600;}
+.rest-track{height:2px;border-radius:var(--r-pill);background:rgba(255,255,255,.1);overflow:hidden;}
+.rest-fill{height:100%;width:100%;background:var(--accent);border-radius:var(--r-pill);transition:width 100ms linear;}
 
-/* 战报预览 */
 .poster-preview{
-  width:100%;max-width:290px;margin:0 auto 14px;display:block;
-  border-radius:18px;border:1px solid var(--line-strong);
-  box-shadow:0 16px 36px rgba(0,0,0,.55);
+  width:100%;max-width:280px;margin:0 auto 14px;display:block;
+  border-radius:20px;border:1px solid var(--line-strong);
 }
 .time-input{
-  background:rgba(0,0,0,.3);border:1px solid var(--line-strong);
-  border-radius:12px;padding:7px 11px;font-size:14px;font-weight:700;
-  color:var(--text);color-scheme:dark;outline:none;
+  background:transparent;border:1px solid var(--line-strong);
+  border-radius:var(--r-pill);padding:6px 12px;font-size:13.5px;font-weight:500;
+  color:var(--bone);color-scheme:dark;outline:none;
 }
-.time-input:focus{border-color:rgba(198,255,26,.6);}
+.time-input:focus{border-color:var(--bone);}
 
 /* ===== v3.0 AI 镜子全屏层 ===== */
-.cam-pill.disabled{opacity:.42;filter:grayscale(1);}
+.cam-pill.disabled{opacity:.38;}
 .cam-layer{
   position:fixed;inset:0;z-index:102;
   display:none;flex-direction:column;justify-content:space-between;
-  padding:calc(12px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+  padding:calc(12px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
   background:var(--bg);
   opacity:0;transition:opacity 260ms ease;
 }
@@ -1238,51 +1087,51 @@ main{padding:0 var(--space-page);}
   position:relative;width:100%;max-width:440px;margin:10px auto;
   flex:1;min-height:280px;max-height:58dvh;
   border-radius:24px;overflow:hidden;
-  background:#11151C;border:1px solid var(--line-strong);
-  box-shadow:0 18px 44px rgba(0,0,0,.6);
+  background:#090B09;border:1px solid var(--line);
 }
-.cam-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#090B0E;}
+.cam-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050605;}
 .cam-video.mirror{transform:scaleX(-1);}
 .cam-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 .cam-guide-box{
   position:absolute;inset:10% 18%;
-  border:2px dashed rgba(34,211,238,.55);border-radius:24px;
+  border:1.5px dashed rgba(242,241,236,.42);border-radius:24px;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
   padding-bottom:14px;pointer-events:none;
   transition:border-color 220ms,opacity 320ms;
 }
-.cam-guide-box.ready{border-color:var(--accent);box-shadow:inset 0 0 24px rgba(198,255,26,.18);}
+.cam-guide-box.ready{border-color:var(--accent);}
 .cam-guide-box.hidden{opacity:0;}
 .cam-guide-tip{
-  font-size:12px;font-weight:700;color:#fff;
-  background:rgba(11,13,17,.78);padding:6px 13px;border-radius:var(--r-pill);
+  font-size:12px;font-weight:500;color:var(--bone);
+  background:rgba(5,6,5,.82);padding:6px 14px;border-radius:var(--r-pill);
+  border:1px solid var(--line);
 }
 .cam-depth-wrap{
-  position:absolute;right:12px;top:14%;bottom:14%;width:10px;
-  border-radius:var(--r-pill);background:rgba(11,13,17,.68);
+  position:absolute;right:12px;top:14%;bottom:14%;width:8px;
+  border-radius:var(--r-pill);background:rgba(5,6,5,.7);
   border:1px solid rgba(255,255,255,.16);overflow:hidden;pointer-events:none;
 }
 .cam-depth-fill{
   position:absolute;left:0;right:0;bottom:0;height:0%;
-  background:var(--grad-energy);border-radius:var(--r-pill);
+  background:var(--accent);border-radius:var(--r-pill);
   transition:height 70ms linear;
 }
 .cam-depth-line{
   position:absolute;left:-2px;right:-2px;height:2px;
-  background:var(--accent);box-shadow:0 0 8px var(--accent);
+  background:var(--bone);
 }
 .cam-loading{
   position:absolute;inset:0;z-index:4;
-  background:rgba(11,13,17,.88);backdrop-filter:blur(8px);
+  background:rgba(5,6,5,.9);backdrop-filter:blur(8px);
   display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;
   text-align:center;padding:20px;
 }
 .cam-loading.show{display:flex;}
-.cam-loading-title{font-size:15px;font-weight:700;}
+.cam-loading-title{font-size:14.5px;font-weight:500;color:var(--bone);}
 .cam-loading-sub{font-size:12px;color:var(--text-2);}
 .cam-spinner{
-  width:38px;height:38px;border-radius:50%;
-  border:3px solid rgba(255,255,255,.12);border-top-color:var(--accent-2);
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.12);border-top-color:var(--accent);
   animation:spinFast .8s linear infinite;
 }
 .cam-status-row{
@@ -1290,169 +1139,122 @@ main{padding:0 var(--space-page);}
   display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
 }
 .cam-chip{
-  font-size:11px;font-weight:700;padding:4px 11px;border-radius:var(--r-pill);
-  background:var(--bg-2);border:1px solid var(--line);color:var(--text-2);
+  font-size:11px;font-weight:500;padding:4px 11px;border-radius:var(--r-pill);
+  background:transparent;border:1px solid var(--line);color:var(--text-2);
 }
-.cam-chip.ok{background:var(--accent-dim);border-color:rgba(198,255,26,.38);color:var(--accent);}
-.cam-chip.warn{background:var(--hot-dim);border-color:rgba(255,122,47,.42);color:var(--hot);}
+.cam-chip.ok{border-color:rgba(214,255,56,.45);color:var(--accent);}
+.cam-chip.warn{border-color:rgba(229,196,120,.5);color:var(--hot);}
 .cam-hud{
   width:100%;max-width:440px;margin:0 auto 10px;
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
 }
-.cam-big-num{font-size:48px;font-weight:900;color:var(--accent);line-height:1;text-align:center;letter-spacing:-0.03em;}
+.cam-big-num{font-size:48px;font-weight:300;color:var(--bone);line-height:1;text-align:center;letter-spacing:-0.03em;}
 .cam-hud-box{text-align:center;}
-.cam-hud-k{font-size:11px;color:var(--text-2);font-weight:600;}
-.cam-hud-v{font-size:20px;font-weight:800;color:var(--accent-2);margin-top:2px;}
+.cam-hud-k{font-size:11px;color:var(--text-2);}
+.cam-hud-v{font-size:19px;font-weight:500;color:var(--bone);margin-top:2px;}
 .cam-feedback{
   min-height:36px;display:flex;align-items:center;justify-content:center;
   margin:0 auto 10px;max-width:440px;width:100%;
 }
 .cam-fb-pill{
-  padding:6px 14px;border-radius:var(--r-pill);
-  background:rgba(198,255,26,.12);border:1px solid rgba(198,255,26,.32);
-  color:#fff;font-size:13px;font-weight:700;text-align:center;
+  padding:6px 15px;border-radius:var(--r-pill);
+  background:transparent;border:1px solid var(--line-strong);
+  color:var(--bone);font-size:12.5px;font-weight:500;text-align:center;
 }
-.cam-fb-pill.warn{background:var(--hot-dim);border-color:rgba(255,122,47,.45);color:#ffd2b8;}
+.cam-fb-pill.warn{border-color:rgba(229,196,120,.55);color:var(--hot);}
 .cam-actions{margin:0 auto;}
 
+/* ===== 10. Keyframes & 减弱动效 ===== */
+@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes numPop{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes rippleOut{from{transform:scale(1);opacity:.55}to{transform:scale(1.45);opacity:0}}
+@keyframes floatUp{from{transform:translate(-50%,0) scale(.92);opacity:1}to{transform:translate(-50%,-40px) scale(1.06);opacity:0}}
+@keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes spinFast{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes holdFlash{from{opacity:.5}to{opacity:1}}
+@keyframes cellIn{to{opacity:1;transform:scale(1)}}
+@keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes breatheRing{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes countPop{0%{transform:scale(.5);opacity:0}45%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes badgePop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.45}}
+
 @media (prefers-reduced-motion:reduce){
-  .bat-wave-1,.bat-wave-2,.focus-layer,.plank-ring-wrap,.levelup-rays,.xp-fill::after,.ring-over.show,.sensor-dot{animation:none !important;}
+  .bat-wave-1,.bat-wave-2,.plank-ring-wrap,.sensor-dot,.boot-wordmark{animation:none !important;opacity:1 !important;filter:none !important;}
   .page.active{animation:fadeIn 150ms ease;}
 }
 </style>
 </head>
 <body>
+<!-- 电影感「光轨唤醒」启动层 -->
+<div class="boot-splash" id="bootSplash" aria-hidden="true">
+  <canvas class="boot-canvas" id="bootCanvas"></canvas>
+  <div class="boot-copy">
+    <div class="boot-wordmark">腿抖日记</div>
+    <div class="boot-sub">CORE &amp; IRON LEGS</div>
+  </div>
+</div>
+
 <div class="app">
-  <!-- 顶部栏 -->
+  <!-- 顶部栏：7日迷你打卡圆点 + 极简操作 -->
   <header class="topbar" id="topbar">
-    <div class="brand-col">
-      <div class="brand-title">腿抖日记</div>
+    <div class="top-left">
+      <div class="mini-week" id="miniWeek" aria-label="本周打卡概览"></div>
       <div class="brand-sub" id="topSub">加载中…</div>
     </div>
     <div class="top-actions">
       <button class="streak-pill tnum" id="streakPill" aria-label="当前连胜">
         <span id="streakFlame"></span><span id="streakText">0 天</span>
       </button>
+      <button class="icon-btn" id="posterBtn" aria-label="生成今日战报海报"></button>
       <button class="icon-btn" id="goalBtn" aria-label="编辑每日目标"></button>
     </div>
   </header>
 
   <main>
-    <!-- ===== Tab1: 今日打卡 ===== -->
+    <!-- ===== Tab1: 今日打卡（Open 式无框沉浸舞台） ===== -->
     <section id="tab-today" class="page active">
-      <!-- 开放式能量舞台 Hero -->
-      <div class="energy-hero">
-        <div class="energy-hero-top">
-          <div class="hero-kicker"><span class="hero-kicker-dot"></span>今日能量仪表</div>
-          <button class="poster-fab" id="posterBtn" aria-label="生成今日战报海报"></button>
+      <!-- 1px 细线胶囊语录栏 -->
+      <div class="roast-pill-bar">
+        <div class="roast-icon" id="roastIcon"></div>
+        <div class="roast-text-wrap">
+          <div class="roast-text" id="roastText">今天的能量环还安静着，从第一下深蹲开始。</div>
         </div>
-        <div class="energy-grid">
-          <!-- 左环：动能 -->
-          <div class="ring-col">
-            <div class="ring-box">
-              <svg class="ring-svg" viewBox="0 0 82 82">
-                <circle class="ring-over squat" id="squatOverRing" cx="41" cy="41" r="39"></circle>
-                <circle class="ring-bg" cx="41" cy="41" r="33"></circle>
-                <circle class="ring-fg squat" id="squatRing" cx="41" cy="41" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
-              </svg>
-              <div class="ring-center">
-                <div class="ring-num tnum" id="squatRingNum">0</div>
-                <div class="ring-goal tnum" id="squatRingGoal">/60</div>
-              </div>
-            </div>
-            <div class="ring-label squat">动能 · 深蹲</div>
-          </div>
+        <button class="roast-refresh" id="roastRefresh" aria-label="换一句文案"></button>
+      </div>
 
-          <!-- 中间：精密蓄电池 -->
-          <div class="battery-wrap empty" id="batteryWrap" role="button" aria-label="能量电池">
-            <svg class="battery-svg" viewBox="0 0 104 160">
-              <defs>
-                <linearGradient id="energyGrad" x1="0" y1="1" x2="0" y2="0">
-                  <stop offset="0%" stop-color="#C6FF1A"/>
-                  <stop offset="100%" stop-color="#22D3EE"/>
-                </linearGradient>
-                <linearGradient id="capMetal" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="rgba(255,255,255,.12)"/>
-                  <stop offset="45%" stop-color="rgba(255,255,255,.32)"/>
-                  <stop offset="100%" stop-color="rgba(255,255,255,.1)"/>
-                </linearGradient>
-                <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="rgba(255,255,255,.14)"/>
-                  <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-                </linearGradient>
-                <clipPath id="batClip">
-                  <rect x="8" y="18" width="88" height="136" rx="15"/>
-                </clipPath>
-              </defs>
-              <!-- 金属电极帽 -->
-              <rect x="33" y="4" width="38" height="10" rx="4" fill="url(#capMetal)"/>
-              <!-- 机身 -->
-              <rect class="bat-shell" x="6" y="16" width="92" height="140" rx="18"/>
-              <!-- 液面与刻度 -->
-              <g clip-path="url(#batClip)">
-                <g class="bat-liquid-g" id="batLiquid" style="transform:translateY(144px)">
-                  <path class="bat-wave-2" fill="url(#energyGrad)" d="M0,10 Q24,2 48,10 T96,10 T144,10 T192,10 L192,160 L0,160 Z"/>
-                  <path class="bat-wave-1" fill="url(#energyGrad)" d="M0,10 Q24,18 48,10 T96,10 T144,10 T192,10 L192,160 L0,160 Z"/>
-                </g>
-                <!-- 25% / 50% / 75% 精密刻度线 -->
-                <line x1="12" y1="52" x2="26" y2="52" stroke="rgba(255,255,255,.14)" stroke-width="1.2" stroke-linecap="round"/>
-                <line x1="12" y1="86" x2="32" y2="86" stroke="rgba(255,255,255,.18)" stroke-width="1.2" stroke-linecap="round"/>
-                <line x1="12" y1="120" x2="26" y2="120" stroke="rgba(255,255,255,.14)" stroke-width="1.2" stroke-linecap="round"/>
-                <!-- 左侧玻璃高光条 -->
-                <rect x="13" y="24" width="8" height="124" rx="4" fill="url(#glassSheen)"/>
-              </g>
-            </svg>
-            <div class="bat-overlay">
-              <div class="bat-pct tnum" id="batPct">没电了</div>
-              <div class="bat-sub" id="batSub">点我充电</div>
-            </div>
+      <!-- 中央交织柔光能量场 -->
+      <div class="aura-stage">
+        <div class="battery-wrap empty" id="batteryWrap" role="button" aria-label="今日能量光环">
+          <canvas class="aura-canvas" id="auraCanvas"></canvas>
+          <div class="aura-center">
+            <div class="bat-pct tnum" id="batPct">0%</div>
+            <div class="bat-sub" id="batSub">轻触充能</div>
           </div>
-
-          <!-- 右环：定力 -->
-          <div class="ring-col">
-            <div class="ring-box">
-              <svg class="ring-svg" viewBox="0 0 82 82">
-                <circle class="ring-over plank" id="plankOverRing" cx="41" cy="41" r="39"></circle>
-                <circle class="ring-bg" cx="41" cy="41" r="33"></circle>
-                <circle class="ring-fg plank" id="plankRing" cx="41" cy="41" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
-              </svg>
-              <div class="ring-center">
-                <div class="ring-num tnum" id="plankRingNum">0s</div>
-                <div class="ring-goal tnum" id="plankRingGoal">/120s</div>
-              </div>
-            </div>
-            <div class="ring-label plank">定力 · 平板</div>
-          </div>
+          <!-- 兼容环形/液面隐藏映射节点 -->
+          <svg style="display:none" aria-hidden="true">
+            <circle id="squatOverRing"></circle><circle id="squatRing"></circle>
+            <circle id="plankOverRing"></circle><circle id="plankRing"></circle>
+            <g id="batLiquid"></g>
+          </svg>
         </div>
 
-        <!-- 整合式嘴毒教练播报条 -->
-        <div class="roast-strip">
-          <div class="roast-icon" id="roastIcon"></div>
-          <div class="roast-text-wrap">
-            <div class="roast-text" id="roastText">今天的电池还空着，第一下最难，点它！</div>
-          </div>
-          <button class="roast-refresh" id="roastRefresh" aria-label="换一句文案"></button>
+        <div class="aura-metrics tnum">
+          <span class="aura-metric-item">深蹲 <strong id="squatRingNum">0</strong><span class="aura-metric-goal" id="squatRingGoal">/60</span></span>
+          <span class="aura-sep"></span>
+          <span class="aura-metric-item">平板 <strong id="plankRingNum">0s</strong><span class="aura-metric-goal" id="plankRingGoal">/120s</span></span>
         </div>
       </div>
 
-      <!-- 深蹲计数面板 -->
-      <div class="card squat-card">
-        <div class="card-head squat-head">
-          <div class="card-title"><span class="tag-dot squat"></span>深蹲 · 动能</div>
-        </div>
-        <div class="squat-toolbar">
-          <button class="squat-tool-item cam-pill" id="cameraBtn" aria-label="打开 AI 镜子摄像头深蹲计数">
-            <span id="cameraIco"></span><span>AI 镜子</span>
-          </button>
-          <button class="squat-tool-item sensor-pill" id="sensorBtn" aria-pressed="false">
-            <span id="sensorIco"></span><span>揣兜感应</span>
-          </button>
-          <div class="squat-tool-item switch" id="rhythmSwitch" role="switch" aria-checked="false">
-            <span>节奏</span>
-            <span class="switch-track"><span class="switch-thumb"></span></span>
-          </div>
-        </div>
+      <!-- 同台轻切换：深蹲 / 平板支撑 -->
+      <div class="stage-tabs" role="tablist" aria-label="选择训练动作">
+        <button class="stage-tab active" data-stage="squat" role="tab" aria-selected="true">深蹲 · 动能</button>
+        <button class="stage-tab" data-stage="plank" role="tab" aria-selected="false">平板 · 定力</button>
+      </div>
 
+      <!-- 舞台 1：深蹲 -->
+      <div class="workout-pane active" id="stage-squat">
         <div class="set-prog-bar" id="setProgBar">
           <div class="set-prog-top">
             <span id="setProgLabel">第 1 组</span>
@@ -1467,69 +1269,80 @@ main{padding:0 var(--space-page);}
             <div class="squat-deco"></div>
             <div class="squat-spin"></div>
             <div class="rhythm-ring" id="rhythmRing"></div>
-            <button class="squat-btn" id="squatBtn" aria-label="深蹲加一">
+            <button class="squat-btn" id="squatBtn" aria-label="开启或停止揣兜感应深蹲">
               <span class="squat-count tnum" id="squatCount">0</span>
-              <span class="squat-hint" id="squatHint">点我 +1 · 长按连加</span>
+              <span class="squat-hint" id="squatHint">仅实练计数 · 点此开启揣兜</span>
             </button>
           </div>
 
           <div class="rhythm-bar" id="rhythmBar">
             <div class="rhythm-info">
               <span class="rhythm-phase" id="rhythmPhase">准备中…</span>
-              <span class="tnum" id="rhythmSessionText">本轮 0 次</span>
+              <span class="tnum" id="rhythmSessionText">节拍领练（不自动加数）</span>
             </div>
             <div class="rhythm-prog-track"><div class="rhythm-prog-fill" id="rhythmProgFill"></div></div>
           </div>
 
           <div class="sensor-bar" id="sensorBar">
             <div class="sensor-info">
-              <span><i class="sensor-dot"></i>把手机揣裤兜，蹲一次自动 +1</span>
-              <span class="tnum" id="sensorValText">监测中</span>
+              <span><i class="sensor-dot"></i>放进裤兜完成蹲起，每次成功震动反馈</span>
+              <span class="tnum" id="sensorValText">准备中</span>
             </div>
             <div class="sensor-wave-track"><div class="sensor-wave-fill" id="sensorWaveFill"></div></div>
           </div>
         </div>
 
-        <div class="preset-row">
-          <button class="preset-btn tnum" data-add="5">+5</button>
-          <button class="preset-btn tnum" data-add="10">+10</button>
-          <button class="preset-btn tnum" data-add="15">+15</button>
-          <button class="preset-btn undo" id="undoBtn" disabled>↶ 撤销</button>
+        <div class="squat-mode-grid">
+          <button class="squat-mode-btn" id="sensorBtn" aria-pressed="false">
+            <span id="sensorIco"></span><span id="sensorBtnLabel">揣兜感应</span>
+          </button>
+          <button class="squat-mode-btn primary-cam" id="cameraBtn" aria-label="打开面对镜头深蹲动作识别">
+            <span id="cameraIco"></span><span>面对镜头</span>
+          </button>
+        </div>
+
+        <div class="squat-toolbar">
+          <div class="squat-tool-item switch" id="rhythmSwitch" role="switch" aria-checked="false">
+            <span>节奏节拍</span>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </div>
+          <button class="squat-tool-item" id="undoBtn" disabled>↶ 撤销误计</button>
         </div>
       </div>
 
-      <!-- 平板支撑入口卡（紧凑训练坞） -->
-      <div class="card plank-card">
-        <div class="plank-head-top">
-          <div class="plank-head-left">
-            <div class="card-title"><span class="tag-dot plank"></span>平板支撑 · 定力</div>
-            <span class="plank-ratio tnum" id="plankTodayRatio">0s / 120s</span>
+      <!-- 舞台 2：平板支撑 -->
+      <div class="workout-pane" id="stage-plank">
+        <div class="plank-stage-box">
+          <div class="plank-stage-top">
+            <div>
+              <div class="plank-stage-num tnum" id="plankTodayRatio">0s / 120s</div>
+              <div class="plank-stage-label">今日核心支撑进度</div>
+            </div>
+            <div class="seg" id="segPlankMode">
+              <button class="seg-btn active" data-val="up">正计时</button>
+              <button class="seg-btn" data-val="down">倒计时</button>
+            </div>
           </div>
-          <div class="seg" id="segPlankMode">
-            <button class="seg-btn active" data-val="up">正计时</button>
-            <button class="seg-btn" data-val="down">倒计时</button>
+          <div class="plank-stats-strip">
+            <div class="plank-meta-box">
+              <span>单次最佳</span>
+              <strong class="tnum" id="plankBestText">0s</strong>
+            </div>
+            <div class="plank-meta-box">
+              <span>今日组数</span>
+              <strong class="tnum" id="plankSessionsText">0</strong>
+            </div>
           </div>
+          <button class="btn btn-plank" id="startPlankBtn">
+            <span id="plankPlayIcon" style="display:none"></span>
+            <span>开始平板支撑</span>
+          </button>
         </div>
-        <div class="plank-stats-strip">
-          <div class="plank-meta-box">
-            <span>单次最佳</span>
-            <strong class="tnum" id="plankBestText">0s</strong>
-          </div>
-          <div class="plank-meta-box">
-            <span>今日组数</span>
-            <strong class="tnum" id="plankSessionsText">0</strong>
-          </div>
-        </div>
-        <button class="btn btn-plank" id="startPlankBtn">
-          <span id="plankPlayIcon"></span>
-          <span>开始支撑 · 进入专注模式</span>
-        </button>
       </div>
     </section>
 
     <!-- ===== Tab2: 数据日历 ===== -->
     <section id="tab-stats" class="page">
-      <!-- 非对称 Bento 统计区 -->
       <div class="stat-bento">
         <div class="stat-hero-card">
           <div class="stat-hero-left">
@@ -1551,11 +1364,10 @@ main{padding:0 var(--space-page);}
         </div>
       </div>
 
-      <!-- 近 30 天热力图 -->
       <div class="card">
         <div class="card-head">
-          <div class="card-title">近 30 天打卡热力图</div>
-          <span class="card-meta">点击查看 / 补录</span>
+          <div class="card-title">近 30 天记录</div>
+          <span class="card-meta">轻触日期查看或补录</span>
         </div>
         <div class="hm-weekdays">
           <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
@@ -1569,13 +1381,12 @@ main{padding:0 var(--space-page);}
             <span class="hm-swatch l2"></span>
             <span class="hm-swatch l3"></span>
             <span class="hm-swatch l4"></span>
-            <span>多</span>
+            <span>满电</span>
           </div>
-          <span>满电日 ⚡</span>
+          <span>圆圈描边为今日</span>
         </div>
       </div>
 
-      <!-- 近 7 天柱状图 -->
       <div class="card">
         <div class="card-head">
           <div class="card-title">近 7 天完成度</div>
@@ -1587,22 +1398,21 @@ main{padding:0 var(--space-page);}
         <svg class="chart-svg" id="weekChart" viewBox="0 0 320 155"></svg>
       </div>
 
-      <!-- 累计能量趣味换算（十字发丝线矩阵） -->
       <div class="card fun-matrix-card">
         <div class="card-head">
-          <div class="card-title">累计能量换算</div>
-          <span class="card-meta">估算娱乐值</span>
+          <div class="card-title">能量等价折算</div>
+          <span class="card-meta">累计估算</span>
         </div>
         <div class="fun-matrix">
           <div class="fun-cell">
             <div class="fun-k">消耗热量</div>
-            <div class="fun-v hot tnum" id="funKcal">0 kcal</div>
-            <div class="fun-sub">脂肪正在默默哭泣</div>
+            <div class="fun-v tnum" id="funKcal">0 kcal</div>
+            <div class="fun-sub">持续代谢积累</div>
           </div>
           <div class="fun-cell">
             <div class="fun-k">少喝全糖奶茶</div>
             <div class="fun-v squat tnum" id="funTea">0.0 杯</div>
-            <div class="fun-sub">按 350 kcal / 杯折算</div>
+            <div class="fun-sub">350 kcal / 杯</div>
           </div>
           <div class="fun-cell">
             <div class="fun-k">等价爬楼</div>
@@ -1610,29 +1420,19 @@ main{padding:0 var(--space-page);}
             <div class="fun-sub tnum" id="funTower">≈ 0.00 座东方明珠</div>
           </div>
           <div class="fun-cell">
-            <div class="fun-k">石像定力</div>
+            <div class="fun-k">核心定力</div>
             <div class="fun-v plank tnum" id="funNoodle">0.0 碗</div>
-            <div class="fun-sub">够泡几碗泡面（3分钟/碗）</div>
+            <div class="fun-sub">3 分钟泡面折算</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Tab3: 称号 / 设置 ===== -->
+    <!-- ===== Tab3: 称号与折叠抽屉设置 ===== -->
     <section id="tab-me" class="page">
-      <!-- 等级卡 -->
       <div class="card level-card">
         <div class="level-top">
           <div class="hex-badge">
-            <svg class="hex-frame" viewBox="0 0 68 68">
-              <defs>
-                <linearGradient id="hexGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#C6FF1A"/>
-                  <stop offset="100%" stop-color="#22D3EE"/>
-                </linearGradient>
-              </defs>
-              <polygon points="34,3 62,18.5 62,49.5 34,65 6,49.5 6,18.5" fill="rgba(11,13,17,.78)" stroke="url(#hexGrad)" stroke-width="2.5"/>
-            </svg>
             <div class="hex-icon" id="meLevelIcon"></div>
           </div>
           <div>
@@ -1648,226 +1448,263 @@ main{padding:0 var(--space-page);}
         <div class="xp-next" id="meXpDiff"></div>
       </div>
 
-      <!-- 称号墙 -->
       <div class="card">
         <div class="card-head">
-          <div class="card-title">称号墙</div>
+          <div class="card-title">称号陈列</div>
           <span class="card-meta tnum" id="titleUnlockCount">1 / 8</span>
         </div>
         <div class="title-grid" id="titleWall"></div>
       </div>
 
-      <!-- 成就徽章 -->
       <div class="card">
         <div class="card-head">
-          <div class="card-title">成就徽章</div>
-          <span class="card-meta tnum" id="achUnlockCount">0 / 10</span>
+          <div class="card-title">成就印记</div>
+          <span class="card-meta tnum" id="achUnlockCount">0 / 13</span>
         </div>
         <div class="ach-grid" id="achWall"></div>
       </div>
 
-      <div class="section-divider">训练与系统设置</div>
+      <div class="section-divider">偏好与系统设置</div>
 
-      <!-- 设置 -->
-      <div class="set-group-title">每日目标</div>
-      <div class="set-list">
-        <div class="set-row">
-          <div><div class="set-label">每日深蹲目标</div><div class="set-desc">范围 10–500 个</div></div>
-          <div class="stepper">
-            <button class="step-btn" data-set-goal="squat" data-delta="-5">−</button>
-            <span class="step-val tnum" id="setSquatGoal">60 个</span>
-            <button class="step-btn" data-set-goal="squat" data-delta="5">+</button>
-          </div>
-        </div>
-        <div class="set-row">
-          <div><div class="set-label">每日平板目标</div><div class="set-desc">范围 20–900 秒</div></div>
-          <div class="stepper">
-            <button class="step-btn" data-set-goal="plank" data-delta="-10">−</button>
-            <span class="step-val tnum" id="setPlankGoal">120s</span>
-            <button class="step-btn" data-set-goal="plank" data-delta="10">+</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="set-group-title">感官反馈</div>
-      <div class="set-list">
-        <div class="set-row">
-          <div class="set-label">合成音效</div>
-          <div class="switch on" id="setSound"><span class="switch-track"><span class="switch-thumb"></span></span></div>
-        </div>
-        <div class="set-row">
-          <div class="set-label">触觉震动</div>
-          <div class="switch on" id="setVibrate"><span class="switch-track"><span class="switch-thumb"></span></span></div>
-        </div>
-        <div class="set-row">
-          <div><div class="set-label">主音量</div><div class="set-desc tnum" id="setVolText">70%</div></div>
-          <input class="range-input" type="range" id="setVolume" min="0" max="100" value="70">
-        </div>
-        <div class="set-row">
-          <div><div class="set-label">音效主题</div><div class="set-desc">点击可试听反馈音</div></div>
-          <div class="seg" id="segSoundPack">
-            <button class="seg-btn active" data-val="tech">科技</button>
-            <button class="seg-btn" data-val="muyu">木鱼</button>
-            <button class="seg-btn" data-val="arcade">街机</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="set-group-title">深蹲与平板偏好</div>
-      <div class="set-list">
-        <div class="set-row">
-          <div><div class="set-label">深蹲整组模式</div><div class="set-desc">完成一组后自动触发休息倒计时</div></div>
-          <div class="switch" id="setSquatSetOn"><span class="switch-track"><span class="switch-thumb"></span></span></div>
-        </div>
-        <div class="set-row" id="setSquatSetRepsRow">
-          <div><div class="set-label">每组深蹲个数</div><div class="set-desc">范围 10–50 个</div></div>
-          <div class="stepper">
-            <button class="step-btn" data-set-reps="-5">−</button>
-            <span class="step-val tnum" id="setRepsVal">20 个</span>
-            <button class="step-btn" data-set-reps="5">+</button>
-          </div>
-        </div>
-        <div class="set-row" id="setSquatSetRestRow">
-          <div><div class="set-label">组间休息时长</div><div class="set-desc">范围 15–120 秒</div></div>
-          <div class="stepper">
-            <button class="step-btn" data-set-rest="-15">−</button>
-            <span class="step-val tnum" id="setRestVal">45s</span>
-            <button class="step-btn" data-set-rest="15">+</button>
-          </div>
-        </div>
-        <div class="set-row">
-          <div><div class="set-label">揣兜感应灵敏度</div><div class="set-desc">误触调低，漏计调高</div></div>
-          <div class="seg" id="segSensorSens">
-            <button class="seg-btn" data-val="1">低</button>
-            <button class="seg-btn active" data-val="2">中</button>
-            <button class="seg-btn" data-val="3">高</button>
-          </div>
-        </div>
-        <div class="set-row set-row-col">
-          <div class="set-label">节奏引导秒数（下蹲 / 停顿 / 起身）</div>
-          <div class="rhythm-steps">
-            <div class="rhythm-step-box">
-              <span>下蹲</span>
-              <div class="mini-step">
-                <button data-rhythm="down" data-delta="-0.5">−</button>
-                <strong class="tnum" id="rhyDownVal">2s</strong>
-                <button data-rhythm="down" data-delta="0.5">+</button>
-              </div>
+      <details class="set-drawer">
+        <summary class="set-drawer-head">
+          <span class="set-drawer-title">每日目标</span>
+          <span class="set-drawer-right">
+            <span class="set-drawer-sum tnum" id="sumGoals">60 个 · 120s</span>
+            <span class="set-drawer-arrow">⌄</span>
+          </span>
+        </summary>
+        <div class="set-list">
+          <div class="set-row">
+            <div><div class="set-label">每日深蹲目标</div><div class="set-desc">范围 10–500 个</div></div>
+            <div class="stepper">
+              <button class="step-btn" data-set-goal="squat" data-delta="-5">−</button>
+              <span class="step-val tnum" id="setSquatGoal">60 个</span>
+              <button class="step-btn" data-set-goal="squat" data-delta="5">+</button>
             </div>
-            <div class="rhythm-step-box">
-              <span>底部停</span>
-              <div class="mini-step">
-                <button data-rhythm="hold" data-delta="-0.5">−</button>
-                <strong class="tnum" id="rhyHoldVal">1s</strong>
-                <button data-rhythm="hold" data-delta="0.5">+</button>
-              </div>
-            </div>
-            <div class="rhythm-step-box">
-              <span>起身</span>
-              <div class="mini-step">
-                <button data-rhythm="up" data-delta="-0.5">−</button>
-                <strong class="tnum" id="rhyUpVal">2s</strong>
-                <button data-rhythm="up" data-delta="0.5">+</button>
-              </div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">每日平板目标</div><div class="set-desc">范围 20–900 秒</div></div>
+            <div class="stepper">
+              <button class="step-btn" data-set-goal="plank" data-delta="-10">−</button>
+              <span class="step-val tnum" id="setPlankGoal">120s</span>
+              <button class="step-btn" data-set-goal="plank" data-delta="10">+</button>
             </div>
           </div>
         </div>
-        <div class="set-row">
-          <div><div class="set-label">引导时自动计数</div><div class="set-desc">每完成一轮自动 +1</div></div>
-          <div class="switch on" id="setAutoCount"><span class="switch-track"><span class="switch-thumb"></span></span></div>
-        </div>
-        <div class="set-row">
-          <div class="set-label">平板提醒间隔</div>
-          <div class="seg" id="segPlankInt">
-            <button class="seg-btn" data-val="10">10s</button>
-            <button class="seg-btn active" data-val="15">15s</button>
-            <button class="seg-btn" data-val="20">20s</button>
-            <button class="seg-btn" data-val="30">30s</button>
+      </details>
+
+      <details class="set-drawer">
+        <summary class="set-drawer-head">
+          <span class="set-drawer-title">感官反馈</span>
+          <span class="set-drawer-right">
+            <span class="set-drawer-sum tnum" id="sumFeedback">科技 · 70%</span>
+            <span class="set-drawer-arrow">⌄</span>
+          </span>
+        </summary>
+        <div class="set-list">
+          <div class="set-row">
+            <div class="set-label">合成音效</div>
+            <div class="switch on" id="setSound"><span class="switch-track"><span class="switch-thumb"></span></span></div>
+          </div>
+          <div class="set-row">
+            <div class="set-label">触觉震动</div>
+            <div class="switch on" id="setVibrate"><span class="switch-track"><span class="switch-thumb"></span></span></div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">主音量</div><div class="set-desc tnum" id="setVolText">70%</div></div>
+            <input class="range-input" type="range" id="setVolume" min="0" max="100" value="70">
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">音效主题</div><div class="set-desc">点击可试听反馈音</div></div>
+            <div class="seg" id="segSoundPack">
+              <button class="seg-btn active" data-val="tech">科技</button>
+              <button class="seg-btn" data-val="muyu">木鱼</button>
+              <button class="seg-btn" data-val="arcade">街机</button>
+            </div>
           </div>
         </div>
-      </div>
+      </details>
 
-      <div class="set-group-title">AI 镜子（摄像头深蹲）</div>
-      <div class="set-list">
-        <div class="set-row">
-          <div><div class="set-label">深蹲判定标准</div><div class="set-desc">默认标准（膝角 ≈ 110°）</div></div>
-          <div class="seg" id="segCamStrict">
-            <button class="seg-btn" data-val="loose">宽松</button>
-            <button class="seg-btn active" data-val="normal">标准</button>
-            <button class="seg-btn" data-val="strict">严格</button>
+      <details class="set-drawer">
+        <summary class="set-drawer-head">
+          <span class="set-drawer-title">深蹲与平板偏好</span>
+          <span class="set-drawer-right">
+            <span class="set-drawer-sum tnum" id="sumWorkout">节奏 2-1-2</span>
+            <span class="set-drawer-arrow">⌄</span>
+          </span>
+        </summary>
+        <div class="set-list">
+          <div class="set-row">
+            <div><div class="set-label">深蹲整组模式</div><div class="set-desc">完成一组后自动触发休息倒计时</div></div>
+            <div class="switch" id="setSquatSetOn"><span class="switch-track"><span class="switch-thumb"></span></span></div>
+          </div>
+          <div class="set-row" id="setSquatSetRepsRow">
+            <div><div class="set-label">每组深蹲个数</div><div class="set-desc">范围 10–50 个</div></div>
+            <div class="stepper">
+              <button class="step-btn" data-set-reps="-5">−</button>
+              <span class="step-val tnum" id="setRepsVal">20 个</span>
+              <button class="step-btn" data-set-reps="5">+</button>
+            </div>
+          </div>
+          <div class="set-row" id="setSquatSetRestRow">
+            <div><div class="set-label">组间休息时长</div><div class="set-desc">范围 15–120 秒</div></div>
+            <div class="stepper">
+              <button class="step-btn" data-set-rest="-15">−</button>
+              <span class="step-val tnum" id="setRestVal">45s</span>
+              <button class="step-btn" data-set-rest="15">+</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">揣兜感应灵敏度</div><div class="set-desc">误触调低，漏计调高</div></div>
+            <div class="seg" id="segSensorSens">
+              <button class="seg-btn" data-val="1">低</button>
+              <button class="seg-btn active" data-val="2">中</button>
+              <button class="seg-btn" data-val="3">高</button>
+            </div>
+          </div>
+          <div class="set-row set-row-col">
+            <div class="set-label">节奏引导秒数（下蹲 / 停顿 / 起身）</div>
+            <div class="rhythm-steps">
+              <div class="rhythm-step-box">
+                <span>下蹲</span>
+                <div class="mini-step">
+                  <button data-rhythm="down" data-delta="-0.5">−</button>
+                  <strong class="tnum" id="rhyDownVal">2s</strong>
+                  <button data-rhythm="down" data-delta="0.5">+</button>
+                </div>
+              </div>
+              <div class="rhythm-step-box">
+                <span>底部停</span>
+                <div class="mini-step">
+                  <button data-rhythm="hold" data-delta="-0.5">−</button>
+                  <strong class="tnum" id="rhyHoldVal">1s</strong>
+                  <button data-rhythm="hold" data-delta="0.5">+</button>
+                </div>
+              </div>
+              <div class="rhythm-step-box">
+                <span>起身</span>
+                <div class="mini-step">
+                  <button data-rhythm="up" data-delta="-0.5">−</button>
+                  <strong class="tnum" id="rhyUpVal">2s</strong>
+                  <button data-rhythm="up" data-delta="0.5">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-label">平板提醒间隔</div>
+            <div class="seg" id="segPlankInt">
+              <button class="seg-btn" data-val="10">10s</button>
+              <button class="seg-btn active" data-val="15">15s</button>
+              <button class="seg-btn" data-val="20">20s</button>
+              <button class="seg-btn" data-val="30">30s</button>
+            </div>
           </div>
         </div>
-        <div class="set-row">
-          <div><div class="set-label">显示霓虹骨架</div><div class="set-desc">关闭可略微降低发热</div></div>
-          <div class="switch on" id="setCamSkeleton"><span class="switch-track"><span class="switch-thumb"></span></span></div>
-        </div>
-        <div class="set-row">
-          <div class="set-label">默认摄像头</div>
-          <div class="seg" id="segCamFacing">
-            <button class="seg-btn active" data-val="user">前置</button>
-            <button class="seg-btn" data-val="environment">后置</button>
+      </details>
+
+      <details class="set-drawer">
+        <summary class="set-drawer-head">
+          <span class="set-drawer-title">AI 镜子（摄像头深蹲）</span>
+          <span class="set-drawer-right">
+            <span class="set-drawer-sum" id="sumCamera">标准 · 前置</span>
+            <span class="set-drawer-arrow">⌄</span>
+          </span>
+        </summary>
+        <div class="set-list">
+          <div class="set-row">
+            <div><div class="set-label">深蹲判定标准</div><div class="set-desc">默认标准（膝角 ≈ 110°）</div></div>
+            <div class="seg" id="segCamStrict">
+              <button class="seg-btn" data-val="loose">宽松</button>
+              <button class="seg-btn active" data-val="normal">标准</button>
+              <button class="seg-btn" data-val="strict">严格</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">显示骨架叠加</div><div class="set-desc">关闭可略微降低发热</div></div>
+            <div class="switch on" id="setCamSkeleton"><span class="switch-track"><span class="switch-thumb"></span></span></div>
+          </div>
+          <div class="set-row">
+            <div class="set-label">默认摄像头</div>
+            <div class="seg" id="segCamFacing">
+              <button class="seg-btn active" data-val="user">前置</button>
+              <button class="seg-btn" data-val="environment">后置</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">站位引导说明</div><div class="set-desc">查看最佳拍摄角度与隐私说明</div></div>
+            <button class="btn btn-ghost btn-sm" id="camGuideAgainBtn">查看</button>
           </div>
         </div>
-        <div class="set-row">
-          <div><div class="set-label">站位引导说明</div><div class="set-desc">查看最佳拍摄角度与隐私说明</div></div>
-          <button class="btn btn-ghost btn-sm" id="camGuideAgainBtn">查看</button>
-        </div>
-      </div>
+      </details>
 
-      <div class="set-group-title">提醒设置</div>
-      <div class="set-list">
-        <div class="set-row">
-          <div><div class="set-label">每晚催打卡提醒</div><div class="set-desc">满电日自动跳过（仅 APK 生效）</div></div>
-          <div class="switch" id="setReminderOn"><span class="switch-track"><span class="switch-thumb"></span></span></div>
-        </div>
-        <div class="set-row">
-          <div class="set-label">提醒时间</div>
-          <input class="time-input tnum" type="time" id="setReminderTime" value="21:00">
-        </div>
-      </div>
-
-      <div class="set-group-title">个性文案</div>
-      <div class="set-list">
-        <div class="set-row">
-          <div class="set-label">毒舌强度</div>
-          <div class="seg" id="segRoast">
-            <button class="seg-btn" data-val="1">温柔</button>
-            <button class="seg-btn active" data-val="2">正常</button>
-            <button class="seg-btn" data-val="3">毒舌</button>
+      <details class="set-drawer">
+        <summary class="set-drawer-head">
+          <span class="set-drawer-title">提醒与个性文案</span>
+          <span class="set-drawer-right">
+            <span class="set-drawer-sum" id="sumPersona">正常毒舌</span>
+            <span class="set-drawer-arrow">⌄</span>
+          </span>
+        </summary>
+        <div class="set-list">
+          <div class="set-row">
+            <div><div class="set-label">每晚催打卡提醒</div><div class="set-desc">满电日自动跳过（仅 APK 生效）</div></div>
+            <div class="switch" id="setReminderOn"><span class="switch-track"><span class="switch-thumb"></span></span></div>
+          </div>
+          <div class="set-row">
+            <div class="set-label">提醒时间</div>
+            <input class="time-input tnum" type="time" id="setReminderTime" value="21:00">
+          </div>
+          <div class="set-row">
+            <div class="set-label">毒舌强度</div>
+            <div class="seg" id="segRoast">
+              <button class="seg-btn" data-val="1">温柔</button>
+              <button class="seg-btn active" data-val="2">正常</button>
+              <button class="seg-btn" data-val="3">毒舌</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">昵称</div><div class="set-desc">最多 8 字，用于文案称呼</div></div>
+            <input class="text-input" id="setNickname" maxlength="8" placeholder="未设置">
           </div>
         </div>
-        <div class="set-row">
-          <div><div class="set-label">昵称</div><div class="set-desc">最多 8 字，用于文案称呼</div></div>
-          <input class="text-input" id="setNickname" maxlength="8" placeholder="未设置">
-        </div>
-      </div>
+      </details>
 
-      <div class="set-group-title">数据管理</div>
-      <div class="set-list">
-        <div class="set-row">
-          <div><div class="set-label">导出数据备份</div><div class="set-desc">卸载前请先导出 JSON 或复制保存</div></div>
-          <div class="set-btn-group">
-            <button class="btn btn-ghost btn-sm" id="exportBtn">下载</button>
-            <button class="btn btn-ghost btn-sm" id="copyExportBtn">复制</button>
+      <details class="set-drawer">
+        <summary class="set-drawer-head">
+          <span class="set-drawer-title">数据备份与重置</span>
+          <span class="set-drawer-right">
+            <span class="set-drawer-sum">本地持久化</span>
+            <span class="set-drawer-arrow">⌄</span>
+          </span>
+        </summary>
+        <div class="set-list">
+          <div class="set-row">
+            <div><div class="set-label">导出数据备份</div><div class="set-desc">卸载前请先导出 JSON 或复制保存</div></div>
+            <div class="set-btn-group">
+              <button class="btn btn-ghost btn-sm" id="exportBtn">下载</button>
+              <button class="btn btn-ghost btn-sm" id="copyExportBtn">复制</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label">导入数据备份</div><div class="set-desc">选择文件或粘贴 JSON 覆盖</div></div>
+            <button class="btn btn-ghost btn-sm" id="importBtn">导入</button>
+          </div>
+          <div class="set-row">
+            <div><div class="set-label danger">重置所有数据</div><div class="set-desc">清空全部打卡与成就，不可恢复</div></div>
+            <button class="btn btn-danger btn-sm" id="resetBtn">重置</button>
           </div>
         </div>
-        <div class="set-row">
-          <div><div class="set-label">导入数据备份</div><div class="set-desc">选择文件或粘贴 JSON 覆盖</div></div>
-          <button class="btn btn-ghost btn-sm" id="importBtn">导入</button>
-        </div>
-        <div class="set-row">
-          <div><div class="set-label danger">重置所有数据</div><div class="set-desc">清空全部打卡与成就，不可恢复</div></div>
-          <button class="btn btn-danger btn-sm" id="resetBtn">重置</button>
-        </div>
-      </div>
+      </details>
 
-      <div class="set-list about-card">
+      <div class="about-card">
         <div class="set-row">
           <div>
-            <div class="set-label">关于《腿抖日记》</div>
-            <div class="set-desc">Core & Iron Legs · 腿在抖，脂肪在哭</div>
+            <div class="set-label">腿抖日记 · Core &amp; Iron Legs</div>
+            <div class="set-desc">静谧蓄能 · 腿在抖，脂肪在哭</div>
           </div>
-          <span class="about-ver tnum">v3.0.1</span>
+          <span class="about-ver tnum">v4.0.0</span>
         </div>
       </div>
     </section>
@@ -1888,22 +1725,22 @@ main{padding:0 var(--space-page);}
     <div class="rest-track"><div class="rest-fill" id="restFill"></div></div>
   </div>
 
-  <!-- 底部毛玻璃导航 -->
+  <!-- 底部极简胶囊导航 -->
   <div class="tabbar-wrap">
     <nav class="tabbar" id="tabbar" aria-label="主导航">
       <div class="tab-slider" id="tabSlider"></div>
       <button class="tab-item active" data-tab="today">
         <span class="tab-dot" id="todayDot"></span>
         <span class="tab-ico" data-ico="bolt"></span>
-        <span>今日打卡</span>
+        <span>训练</span>
       </button>
       <button class="tab-item" data-tab="stats">
         <span class="tab-ico" data-ico="calendar"></span>
-        <span>数据日历</span>
+        <span>记录</span>
       </button>
       <button class="tab-item" data-tab="me">
         <span class="tab-ico" data-ico="medal"></span>
-        <span>称号</span>
+        <span>荣誉</span>
       </button>
     </nav>
   </div>
@@ -1912,7 +1749,7 @@ main{padding:0 var(--space-page);}
 <!-- 平板专注模式全屏层 -->
 <div class="focus-layer" id="focusLayer" aria-hidden="true">
   <div class="focus-top">
-    <span class="focus-badge">平板专注模式</span>
+    <span class="focus-badge">平板专注</span>
     <button class="focus-close" id="focusCloseBtn" aria-label="结束平板支撑"></button>
   </div>
   <div class="focus-center">
@@ -1924,30 +1761,27 @@ main{padding:0 var(--space-page);}
       <svg class="plank-ring-svg" viewBox="0 0 264 264">
         <defs>
           <linearGradient id="plankFocusGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#C6FF1A"/>
-            <stop offset="100%" stop-color="#22D3EE"/>
+            <stop offset="0%" stop-color="#D6FF38"/>
+            <stop offset="100%" stop-color="#C5F2DC"/>
           </linearGradient>
           <clipPath id="plankCircleClip">
-            <circle cx="132" cy="132" r="108"/>
+            <circle cx="132" cy="132" r="110"/>
           </clipPath>
         </defs>
-        <!-- 内部波浪 -->
-        <circle cx="132" cy="132" r="108" fill="rgba(10,20,28,.62)"/>
+        <circle cx="132" cy="132" r="110" fill="rgba(12,15,12,.72)"/>
         <g clip-path="url(#plankCircleClip)">
           <g id="plankWaveGroup" style="transform:translateY(240px);transition:transform 500ms linear">
-            <path class="bat-wave-2" fill="rgba(34,211,238,.2)" d="M0,12 Q54,0 108,12 T216,12 T324,12 T432,12 L432,260 L0,260 Z"/>
-            <path class="bat-wave-1" fill="rgba(34,211,238,.3)" d="M0,12 Q54,24 108,12 T216,12 T324,12 T432,12 L432,260 L0,260 Z"/>
+            <path class="bat-wave-2" fill="rgba(214,255,56,.1)" d="M0,12 Q54,0 108,12 T216,12 T324,12 T432,12 L432,260 L0,260 Z"/>
+            <path class="bat-wave-1" fill="rgba(197,242,220,.16)" d="M0,12 Q54,24 108,12 T216,12 T324,12 T432,12 L432,260 L0,260 Z"/>
           </g>
         </g>
-        <!-- 外圈进度 -->
-        <circle cx="132" cy="132" r="120" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="8"/>
-        <circle id="plankFocusRing" cx="132" cy="132" r="120" fill="none" stroke="#22D3EE" stroke-width="8"
+        <circle cx="132" cy="132" r="120" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/>
+        <circle id="plankFocusRing" cx="132" cy="132" r="120" fill="none" stroke="#F2F1EC" stroke-width="3.5"
                 stroke-linecap="round" transform="rotate(-90 132 132)"
                 stroke-dasharray="753.98" stroke-dashoffset="753.98"/>
-        <!-- 超额第二圈 -->
-        <circle id="plankOverFocusRing" cx="132" cy="132" r="129" fill="none" stroke="#C6FF1A" stroke-width="2.5"
+        <circle id="plankOverFocusRing" cx="132" cy="132" r="128" fill="none" stroke="#D6FF38" stroke-width="2"
                 stroke-linecap="round" transform="rotate(-90 132 132)"
-                stroke-dasharray="810.53" stroke-dashoffset="810.53" opacity="0"/>
+                stroke-dasharray="804.25" stroke-dashoffset="804.25" opacity="0"/>
       </svg>
       <div class="plank-time-box">
         <div class="plank-timer tnum" id="plankTimer">00:00.0</div>
@@ -1957,8 +1791,8 @@ main{padding:0 var(--space-page);}
     <div class="plank-breath" id="plankBreath">吸气…</div>
   </div>
   <div class="focus-actions">
-    <button class="btn btn-ghost" id="plankPauseBtn">❚❚ 暂停</button>
-    <button class="btn btn-primary" id="plankStopBtn">■ 结束</button>
+    <button class="btn btn-ghost" id="plankPauseBtn">暂停</button>
+    <button class="btn btn-primary" id="plankStopBtn">完成记录</button>
   </div>
 </div>
 
@@ -1976,7 +1810,7 @@ main{padding:0 var(--space-page);}
     <video class="cam-video mirror" id="camVideo" playsinline muted autoplay></video>
     <canvas class="cam-canvas" id="camCanvas"></canvas>
     <div class="cam-guide-box" id="camGuideBox">
-      <div class="cam-guide-tip" id="camGuideTip">请退后 2–3 米，让全身入镜并保持站立 1.5 秒</div>
+      <div class="cam-guide-tip" id="camGuideTip">请面对镜头站立 1.5 秒校准基准</div>
     </div>
     <div class="cam-depth-wrap" aria-hidden="true">
       <div class="cam-depth-fill" id="camDepthFill"></div>
@@ -2008,12 +1842,12 @@ main{padding:0 var(--space-page);}
   </div>
 
   <div class="cam-feedback">
-    <div class="cam-fb-pill" id="camFeedback">站在镜头侧前方 45°，准备开始！</div>
+    <div class="cam-fb-pill" id="camFeedback">面对镜头完成蹲下与起身动作，自动计数</div>
   </div>
 
   <div class="focus-actions cam-actions">
-    <button class="btn btn-ghost" id="camPauseBtn">❚❚ 暂停</button>
-    <button class="btn btn-primary" id="camStopBtn">■ 结束结算</button>
+    <button class="btn btn-ghost" id="camPauseBtn">暂停</button>
+    <button class="btn btn-primary" id="camStopBtn">完成结算</button>
   </div>
 </div>
 
@@ -2024,7 +1858,7 @@ main{padding:0 var(--space-page);}
 
 <!-- 通用底部弹层 -->
 <div class="sheet-mask" id="sheetMask"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true" inert>
   <div class="sheet-handle"></div>
   <div id="sheetBody"></div>
 </div>
@@ -2522,21 +2356,42 @@ const AudioEngine = {
 /* ===== 5. Haptics（震动封装） ===== */
 const Haptics = {
   PRESETS: {
-    light: 10, tap: 12, medium: 30,
-    success: [30, 40, 30], plankTick: 60,
-    milestone: [40, 60, 40], levelup: [50, 50, 50, 50, 120]
+    light: 12,
+    tap: 18,
+    medium: 45,
+    calibReady: [85],
+    repSuccess: [105, 65, 145],
+    success: [80, 55, 120],
+    plankTick: 65,
+    milestone: [90, 55, 90, 55, 160],
+    levelup: [70, 50, 70, 50, 150]
   },
+  _timers: [],
   fire(keyOrPattern){
     if(!state.settings.vibrate) return;
-    const pat = typeof keyOrPattern === 'string' ? (this.PRESETS[keyOrPattern] ?? 12) : keyOrPattern;
+    const pat = typeof keyOrPattern === 'string' ? (this.PRESETS[keyOrPattern] ?? 18) : keyOrPattern;
     try{
+      this._timers.forEach(t => clearTimeout(t));
+      this._timers = [];
       const capH = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
       if(isNative() && capH){
         if(typeof pat === 'number'){
           if(pat <= 15 && capH.impact) capH.impact({ style: 'LIGHT' }).catch(() => {});
           else if(capH.vibrate) capH.vibrate({ duration: pat }).catch(() => {});
         }else if(Array.isArray(pat) && capH.vibrate){
-          capH.vibrate({ duration: pat[0] || 40 }).catch(() => {});
+          let delay = 0;
+          for(let i = 0; i < pat.length; i++){
+            const ms = Number(pat[i]) || 0;
+            if(i % 2 === 0 && ms > 0){
+              const dur = ms;
+              if(delay === 0){
+                capH.vibrate({ duration: dur }).catch(() => {});
+              }else{
+                this._timers.push(setTimeout(() => { capH.vibrate({ duration: dur }).catch(() => {}); }, delay));
+              }
+            }
+            delay += ms;
+          }
         }
         return;
       }
@@ -2553,7 +2408,7 @@ const NativeBridge = {
       const sb = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar;
       if(isNative() && sb){
         sb.setStyle({ style: 'DARK' }).catch(() => {});
-        sb.setBackgroundColor({ color: '#0F1115' }).catch(() => {});
+        sb.setBackgroundColor({ color: '#050605' }).catch(() => {});
       }
     }catch(_){}
     try{
@@ -2623,7 +2478,7 @@ const NativeBridge = {
           body,
           schedule: { at: target, every: 'day', allowWhileIdle: true },
           smallIcon: 'ic_launcher',
-          iconColor: '#CCFF00'
+          iconColor: '#D6FF38'
         }]
       });
       if(fromUserToggle){
@@ -2693,7 +2548,7 @@ const COPY_POOL = {
     { t:'大清早就开工，脂肪还在睡懒觉就被你偷家了。', lv:2 }
   ],
   idle: [
-    { t:'今天的电池还空着，第一下最难，点它！', lv:1 },
+    { t:'今天的能量还静着，揣进裤兜或面对镜头蹲起来！', lv:1 },
     { t:'准备好让大腿开始抖了吗？', lv:2 },
     { t:'平板支撑 60 秒 = 人生暂停 60 秒，很划算。', lv:2 },
     { t:'别盯着屏幕看了，屏幕不会帮你长腹肌。', lv:3 }
@@ -2850,7 +2705,7 @@ const FX = {
       const rect = originEl.getBoundingClientRect();
       if(rect.width > 0){ ox = rect.left + rect.width / 2; oy = rect.top + rect.height * 0.4; }
     }
-    const colors = ['#C6FF1A', '#22D3EE', '#FF7A2F', '#FFFFFF'];
+    const colors = ['#D6FF38', '#F2F1EC', '#C5F2DC', '#E5C478'];
     const parts = [];
     for(let i = 0; i < count; i++){
       const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
@@ -2901,6 +2756,309 @@ const FX = {
   }
 };
 
+/* ===== 7.5 光轨唤醒启动引擎 & 李萨如柔光能量场（BootAnim & AuraRenderer） ===== */
+function drawLissajousLoop(ctx, opts){
+  const {
+    cx, cy, rx, ry,
+    tilt = 0, phase = 0, lobe = 0.14,
+    progress = 1,
+    color = '#D6FF38', coreColor = '#F7FFE8',
+    glowBlur = 22, lineWidth = 2.4, alpha = 0.9
+  } = opts;
+  if(progress <= 0.002 || alpha <= 0.005) return;
+  const steps = 180;
+  const closed = progress >= 0.999;
+  const maxStep = closed ? steps : Math.max(2, Math.floor(steps * progress));
+  const cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+
+  const tracePath = () => {
+    ctx.beginPath();
+    for(let i = 0; i <= maxStep; i++){
+      const a = (i / steps) * Math.PI * 2;
+      const mod = 1 + lobe * Math.cos(3 * a + phase);
+      const lx = rx * mod * Math.cos(a);
+      const ly = ry * mod * Math.sin(a);
+      const x = cx + lx * cosT - ly * sinT;
+      const y = cy + lx * sinT + ly * cosT;
+      if(i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    if(closed) ctx.closePath();
+  };
+
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // 第 1 层：宽幅柔焦外层氛围光晕
+  tracePath();
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = alpha * 0.22;
+  ctx.lineWidth = lineWidth * 4.4;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = glowBlur * 1.35;
+  ctx.stroke();
+
+  // 第 2 层：主色流光丝带
+  tracePath();
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = alpha * 0.68;
+  ctx.lineWidth = lineWidth * 1.55;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = glowBlur * 0.75;
+  ctx.stroke();
+
+  // 第 3 层：高亮灯丝内核（交织处叠加形成自然焦散高光）
+  tracePath();
+  ctx.strokeStyle = coreColor;
+  ctx.globalAlpha = alpha * 0.82;
+  ctx.lineWidth = Math.max(1, lineWidth * 0.62);
+  ctx.shadowBlur = glowBlur * 0.3;
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+const BootAnim = {
+  raf: null,
+  done: false,
+  start(){
+    const el = $('#bootSplash');
+    if(!el) return;
+    let seen = false;
+    try{ seen = sessionStorage.getItem('legshake_booted') === '1'; }catch(_){}
+    if(seen || prefersReducedMotion()){
+      this.done = true;
+      el.classList.add('gone');
+      return;
+    }
+    const canvas = $('#bootCanvas');
+    if(!canvas){ el.classList.add('gone'); return; }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = 280, H = 280;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const finish = () => {
+      if(this.done) return;
+      this.done = true;
+      if(this.raf){ cancelAnimationFrame(this.raf); this.raf = null; }
+      try{ sessionStorage.setItem('legshake_booted', '1'); }catch(_){}
+      el.classList.add('out');
+      setTimeout(() => el.classList.add('gone'), 500);
+    };
+    el.addEventListener('pointerdown', finish, { once: true });
+
+    const t0 = performance.now();
+    const DUR = 1720;
+    const frame = (now) => {
+      if(this.done) return;
+      const p = clamp((now - t0) / DUR, 0, 1);
+      const drawP = 1 - Math.pow(1 - clamp(p / 0.76, 0, 1), 3);
+      const drawP2 = 1 - Math.pow(1 - clamp((p - 0.1) / 0.74, 0, 1), 3);
+      ctx.clearRect(0, 0, W, H);
+
+      // 中心苔绿深邃径向底光
+      const grad = ctx.createRadialGradient(W / 2, H / 2, 4, W / 2, H / 2, 122);
+      grad.addColorStop(0, `rgba(182, 232, 42, ${(0.18 * drawP).toFixed(3)})`);
+      grad.addColorStop(0.55, `rgba(130, 185, 95, ${(0.06 * drawP).toFixed(3)})`);
+      grad.addColorStop(1, 'rgba(5, 6, 5, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      const spin = p * 0.42;
+      drawLissajousLoop(ctx, {
+        cx: W / 2, cy: H / 2, rx: 82, ry: 60,
+        tilt: -0.44 + spin * 0.55,
+        phase: spin * 2.1,
+        lobe: 0.15,
+        progress: drawP,
+        color: '#D6FF38',
+        coreColor: '#F7FFE6',
+        glowBlur: 24,
+        lineWidth: 2.5,
+        alpha: 0.92
+      });
+      drawLissajousLoop(ctx, {
+        cx: W / 2, cy: H / 2, rx: 76, ry: 54,
+        tilt: 0.48 - spin * 0.45,
+        phase: 1.4 - spin * 1.8,
+        lobe: 0.14,
+        progress: drawP2,
+        color: '#C5F2DC',
+        coreColor: '#F2FFF8',
+        glowBlur: 20,
+        lineWidth: 2.1,
+        alpha: 0.78
+      });
+
+      if(p < 1){
+        this.raf = requestAnimationFrame(frame);
+      }else{
+        finish();
+      }
+    };
+    this.raf = requestAnimationFrame(frame);
+  }
+};
+
+const AuraRenderer = {
+  canvas: null,
+  ctx: null,
+  w: 276,
+  h: 236,
+  raf: null,
+  charge: 0,
+  sqRatio: 0,
+  plRatio: 0,
+  pulseBoost: 0,
+  lastTs: 0,
+  t: 0,
+  init(){
+    const c = $('#auraCanvas');
+    if(!c) return;
+    this.canvas = c;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = this.w * dpr;
+    c.height = this.h * dpr;
+    this.ctx = c.getContext('2d');
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.resume();
+  },
+  shouldAnimate(){
+    if(!this.ctx || prefersReducedMotion()) return false;
+    if(document.hidden || Router.current !== 'today') return false;
+    if((typeof PlankCtrl !== 'undefined' && PlankCtrl.active) || (typeof CameraCoach !== 'undefined' && CameraCoach.active)) return false;
+    return true;
+  },
+  setProgress(charge, sqRatio, plRatio){
+    this.charge = clamp(charge || 0, 0, 1.5);
+    this.sqRatio = Math.max(0, sqRatio || 0);
+    this.plRatio = Math.max(0, plRatio || 0);
+    if(!this.ctx) return;
+    if(this.shouldAnimate()){
+      this.resume();
+    }else{
+      this.drawFrame(0);
+    }
+  },
+  pulse(){
+    this.pulseBoost = 1;
+    if(!this.ctx) return;
+    if(this.shouldAnimate()) this.resume();
+    else this.drawFrame(0);
+  },
+  resume(){
+    if(!this.ctx) return;
+    if(!this.shouldAnimate()){
+      this.pause();
+      this.drawFrame(0);
+      return;
+    }
+    if(!this.raf){
+      this.lastTs = performance.now();
+      this.raf = requestAnimationFrame(ts => this.loop(ts));
+    }
+  },
+  pause(){
+    if(this.raf){
+      cancelAnimationFrame(this.raf);
+      this.raf = null;
+    }
+  },
+  loop(ts){
+    this.raf = null;
+    if(!this.shouldAnimate()) return;
+    const dt = Math.min(0.06, Math.max(0.001, (ts - this.lastTs) / 1000));
+    this.lastTs = ts;
+    this.t += dt;
+    if(this.pulseBoost > 0.004){
+      this.pulseBoost *= Math.pow(0.06, dt);
+    }else{
+      this.pulseBoost = 0;
+    }
+    this.drawFrame(this.t);
+    this.raf = requestAnimationFrame(next => this.loop(next));
+  },
+  drawFrame(t){
+    const ctx = this.ctx;
+    if(!ctx) return;
+    const W = this.w, H = this.h;
+    const cx = W / 2, cy = H / 2;
+    ctx.clearRect(0, 0, W, H);
+
+    const sqNorm = Math.min(this.sqRatio, 1);
+    const plNorm = Math.min(this.plRatio, 1);
+    const chNorm = Math.min(this.charge, 1);
+    const boost = this.pulseBoost;
+    const breathe = 1 + 0.025 * Math.sin(t * 1.35) + boost * 0.055;
+
+    // 底部有机苔绿柔光场
+    const ambAlpha = 0.08 + chNorm * 0.16 + boost * 0.08;
+    const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 114);
+    grad.addColorStop(0, `rgba(196, 242, 52, ${ambAlpha.toFixed(3)})`);
+    grad.addColorStop(0.55, `rgba(140, 204, 128, ${(ambAlpha * 0.36).toFixed(3)})`);
+    grad.addColorStop(1, 'rgba(5, 6, 5, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 外环：深蹲动能（荧光黄绿 #D6FF38）
+    const sqAlpha = 0.28 + 0.68 * sqNorm + boost * 0.22;
+    drawLissajousLoop(ctx, {
+      cx, cy,
+      rx: 80 * breathe,
+      ry: 57 * breathe,
+      tilt: -0.38 + Math.sin(t * 0.42) * 0.14,
+      phase: t * 0.85,
+      lobe: 0.145 + boost * 0.025,
+      progress: 1,
+      color: '#D6FF38',
+      coreColor: '#F7FFE8',
+      glowBlur: 18 + sqNorm * 14 + boost * 12,
+      lineWidth: 1.9 + sqNorm * 1.15 + boost * 0.7,
+      alpha: Math.min(1, sqAlpha)
+    });
+
+    // 内环：平板定力（薄荷冰青 #C5F2DC）
+    const plAlpha = 0.24 + 0.72 * plNorm;
+    drawLissajousLoop(ctx, {
+      cx, cy,
+      rx: 74 * (2 - breathe * 0.98),
+      ry: 52 * (2 - breathe * 0.98),
+      tilt: 0.42 - Math.cos(t * 0.36) * 0.13,
+      phase: -t * 0.68 + 1.2,
+      lobe: 0.135,
+      progress: 1,
+      color: '#C5F2DC',
+      coreColor: '#F4FFF9',
+      glowBlur: 16 + plNorm * 13,
+      lineWidth: 1.7 + plNorm * 1.05,
+      alpha: Math.min(1, plAlpha)
+    });
+
+    // 满电第三谐波金绿光环
+    if(chNorm >= 1){
+      drawLissajousLoop(ctx, {
+        cx, cy,
+        rx: 85 * breathe,
+        ry: 63 * breathe,
+        tilt: 0.04 + Math.sin(t * 0.6) * 0.2,
+        phase: t * 1.25 + 2.4,
+        lobe: 0.11,
+        progress: 1,
+        color: '#E5FF78',
+        coreColor: '#FFFFFF',
+        glowBlur: 24,
+        lineWidth: 1.5,
+        alpha: 0.52
+      });
+    }
+  }
+};
+
 /* ===== 8. UI 渲染 ===== */
 function renderHeader(){
   const lv = Calc.level();
@@ -2911,6 +3069,24 @@ function renderHeader(){
   $('#streakText').textContent = `${streak} 天`;
   const d = Store.getDay(currentTodayKey);
   $('#todayDot').classList.toggle('show', !Calc.isValidDay(d));
+
+  // Open 式顶部 7 日迷你打卡圆点（周一至周日）
+  const mw = $('#miniWeek');
+  if(mw){
+    const today = parseDayKey(currentTodayKey);
+    const monOffset = (today.getDay() + 6) % 7;
+    const mon = addDays(today, -monOffset);
+    const labels = ['一','二','三','四','五','六','日'];
+    let html = '';
+    for(let i = 0; i < 7; i++){
+      const dt = addDays(mon, i);
+      const k = dayKey(dt);
+      const done = Calc.isValidDay(state.days[k]);
+      const isT = k === currentTodayKey;
+      html += `<span class="mw-day${done ? ' done' : ''}${isT ? ' today' : ''}" title="${fmtDateCN(k)}">${done ? '✓' : labels[i]}</span>`;
+    }
+    mw.innerHTML = html;
+  }
 }
 
 function renderBattery(){
@@ -2921,35 +3097,32 @@ function renderBattery(){
   const charge = Calc.charge(d);
   const pct = Math.round(charge * 100);
 
-  // 左环
+  // 兼容环形/液面映射
   $('#squatRing').style.strokeDashoffset = RING_C * (1 - Math.min(sqRatio, 1));
   $('#squatRingNum').textContent = d.squats;
   $('#squatRingGoal').textContent = `/${g.squat}`;
   $('#squatOverRing').classList.toggle('show', sqRatio > 1);
 
-  // 右环
   $('#plankRing').style.strokeDashoffset = RING_C * (1 - Math.min(plRatio, 1));
   $('#plankRingNum').textContent = fmtSecShort(d.plankSec);
   $('#plankRingGoal').textContent = `/${g.plank}s`;
   $('#plankOverRing').classList.toggle('show', plRatio > 1);
 
-  // 电池液面：0% -> translateY(156px), 100% -> translateY(12px)
   const y = 156 - charge * 144;
   $('#batLiquid').style.transform = `translateY(${y.toFixed(1)}px)`;
 
   const wrap = $('#batteryWrap');
   wrap.classList.toggle('empty', pct === 0);
   wrap.classList.toggle('full', pct >= 100);
+  $('#batPct').textContent = `${pct}%`;
   if(pct === 0){
-    $('#batPct').textContent = '没电了';
-    $('#batSub').textContent = '点我充电';
+    $('#batSub').textContent = '静候唤醒';
   }else if(pct >= 100){
-    $('#batPct').textContent = '100%';
-    $('#batSub').innerHTML = `${ICONS.boltSolid} 满电`;
+    $('#batSub').innerHTML = `${ICONS.boltSolid} 今日满电`;
   }else{
-    $('#batPct').textContent = `${pct}%`;
-    $('#batSub').textContent = '充能中';
+    $('#batSub').textContent = '能量蓄积中';
   }
+  AuraRenderer.setProgress(charge, sqRatio, plRatio);
 }
 
 function renderSquatPanel(){
@@ -2965,15 +3138,23 @@ function renderSquatPanel(){
     $('#setProgRatio').textContent = `${inSet} / ${reps} 个`;
     $('#setProgFill').style.width = `${(inSet / reps * 100).toFixed(1)}%`;
   }
-  if(!Rhythm.running){
-    $('#squatCount').textContent = d.squats;
-    if(PocketSensor.active){
-      $('#squatHint').textContent = '兜里感应中 · 蹲下自动 +1';
-    }else if(state.settings.soundPack === 'muyu'){
-      $('#squatHint').textContent = '点我敲一下 · 积攒铁腿功德';
+  $('#squatCount').textContent = d.squats;
+  $('#squatOrbArea').classList.toggle('sensing', PocketSensor.active);
+  if($('#sensorBtnLabel')) $('#sensorBtnLabel').textContent = PocketSensor.active ? '停止揣兜' : '揣兜感应';
+  if(PocketSensor.active){
+    if(PocketSensor.prepRemain > 0){
+      $('#squatHint').textContent = `请放入裤兜站稳 · ${PocketSensor.prepRemain}s`;
+    }else if(PocketSensor.det && PocketSensor.det.phase === 'CALIB'){
+      $('#squatHint').textContent = '裤兜姿态校准中…';
+    }else if(PocketSensor.det && PocketSensor.det.phase === 'DOWN'){
+      $('#squatHint').textContent = '检测到下蹲 · 起身震动计数';
     }else{
-      $('#squatHint').textContent = '点我 +1 · 长按连加';
+      $('#squatHint').textContent = '揣兜感应中 · 点此停止';
     }
+  }else if(Rhythm.running){
+    $('#squatHint').textContent = '节拍领练中 · 点此同开揣兜计数';
+  }else{
+    $('#squatHint').textContent = '仅实练计数 · 点此开启揣兜';
   }
   $('#undoBtn').disabled = SquatCtrl.undoStack.length === 0;
 }
@@ -3035,8 +3216,8 @@ function renderWeekChart(){
   const svg = $('#weekChart');
   const today = parseDayKey(currentTodayKey);
   const maxH = 110, baseY = 128;
-  let html = `<line x1="8" y1="${baseY - maxH * (100/150)}" x2="312" y2="${baseY - maxH * (100/150)}" stroke="rgba(255,255,255,.12)" stroke-dasharray="4 4"/>`;
-  html += `<text x="312" y="${baseY - maxH * (100/150) - 4}" text-anchor="end" fill="#5C6570" font-size="9">100%</text>`;
+  let html = `<line x1="8" y1="${baseY - maxH * (100/150)}" x2="312" y2="${baseY - maxH * (100/150)}" stroke="rgba(255,255,255,.1)" stroke-dasharray="3 4"/>`;
+  html += `<text x="312" y="${baseY - maxH * (100/150) - 4}" text-anchor="end" fill="#565A54" font-size="9">100%</text>`;
   for(let i = 0; i < 7; i++){
     const dt = addDays(today, i - 6);
     const k = dayKey(dt);
@@ -3048,9 +3229,9 @@ function renderWeekChart(){
     const plH = Math.max(plR > 0 ? 4 : 2, (plR / 1.5) * maxH);
     const cx = 24 + i * 45;
     const isT = k === currentTodayKey;
-    html += `<rect class="bar-rect" x="${cx - 11}" y="${baseY - sqH}" width="9" height="${sqH}" rx="4" fill="${sqR > 0 ? '#C6FF1A' : 'rgba(255,255,255,.07)'}" style="animation-delay:${i * 40}ms"/>`;
-    html += `<rect class="bar-rect" x="${cx + 2}" y="${baseY - plH}" width="9" height="${plH}" rx="4" fill="${plR > 0 ? '#22D3EE' : 'rgba(255,255,255,.07)'}" style="animation-delay:${i * 40 + 40}ms"/>`;
-    html += `<text x="${cx}" y="148" text-anchor="middle" fill="${isT ? '#C6FF1A' : '#8E99AA'}" font-size="11" font-weight="${isT ? '800' : '600'}">${WEEK_CN[dt.getDay()].slice(1)}</text>`;
+    html += `<rect class="bar-rect" x="${cx - 11}" y="${baseY - sqH}" width="9" height="${sqH}" rx="4.5" fill="${sqR > 0 ? '#D6FF38' : 'rgba(255,255,255,.07)'}" style="animation-delay:${i * 40}ms"/>`;
+    html += `<rect class="bar-rect" x="${cx + 2}" y="${baseY - plH}" width="9" height="${plH}" rx="4.5" fill="${plR > 0 ? '#C5F2DC' : 'rgba(255,255,255,.07)'}" style="animation-delay:${i * 40 + 40}ms"/>`;
+    html += `<text x="${cx}" y="148" text-anchor="middle" fill="${isT ? '#F2F1EC' : '#8E928B'}" font-size="11" font-weight="${isT ? '700' : '500'}">${WEEK_CN[dt.getDay()].slice(1)}</text>`;
   }
   svg.innerHTML = html;
 }
@@ -3142,10 +3323,21 @@ function renderMeTab(){
   $('#rhyDownVal').textContent = `${s.rhythm.down}s`;
   $('#rhyHoldVal').textContent = `${s.rhythm.hold}s`;
   $('#rhyUpVal').textContent = `${s.rhythm.up}s`;
-  $('#setAutoCount').classList.toggle('on', s.rhythm.autoCount);
   $$('#segPlankInt .seg-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.val) === s.plankInterval));
   $$('#segRoast .seg-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.val) === s.roastLevel));
   if(document.activeElement !== $('#setNickname')) $('#setNickname').value = s.nickname || '';
+
+  // 折叠抽屉摘要同步
+  const packMap = { tech: '科技', muyu: '木鱼', arcade: '街机' };
+  const strictMap = { loose: '宽松', normal: '标准', strict: '严格' };
+  const roastMap = { 1: '温柔', 2: '正常', 3: '毒舌' };
+  if($('#sumGoals')) $('#sumGoals').textContent = `${s.goals.squat} 个 · ${s.goals.plank}s`;
+  if($('#sumFeedback')) $('#sumFeedback').textContent = s.sound ? `${packMap[s.soundPack || 'tech']} · ${s.volume}%` : '静音';
+  if($('#sumWorkout')) $('#sumWorkout').textContent = setCfg.enabled
+    ? `整组 ${setCfg.repsPerSet}×${setCfg.restSec}s`
+    : `节奏 ${s.rhythm.down}-${s.rhythm.hold}-${s.rhythm.up}`;
+  if($('#sumCamera')) $('#sumCamera').textContent = `${strictMap[camCfg.strictness || 'normal']} · ${camCfg.facing === 'environment' ? '后置' : '前置'}`;
+  if($('#sumPersona')) $('#sumPersona').textContent = `${rem.enabled ? `${String(rem.hour).padStart(2,'0')}:${String(rem.minute).padStart(2,'0')} · ` : ''}${roastMap[s.roastLevel || 2]}`;
 }
 
 function renderAll(){
@@ -3324,13 +3516,16 @@ const PocketSensor = {
   active: false,
   gotEvent: false,
   detectTimer: null,
+  prepTimer: null,
+  prepRemain: 0,
+  readyAt: 0,
+  calibNotified: false,
   det: null,
   handler: null,
   async toggle(){
     if(this.active){ this.stop(); return; }
-    if(Rhythm.running) Rhythm.stop();
     if(typeof DeviceMotionEvent === 'undefined'){
-      FX.toast('当前设备不支持加速度传感器，请使用按钮计数');
+      FX.toast('当前设备不支持加速度传感器，请使用手机安装 APK 或改用面对镜头模式');
       return;
     }
     if(typeof DeviceMotionEvent.requestPermission === 'function'){
@@ -3348,31 +3543,65 @@ const PocketSensor = {
     AudioEngine.unlock();
     this.active = true;
     this.gotEvent = false;
+    this.calibNotified = false;
+    this.prepRemain = 3;
+    this.readyAt = performance.now() + 2500;
     this.det = PocketDetector.create();
     $('#sensorBtn').classList.add('on');
     $('#sensorBtn').setAttribute('aria-pressed', 'true');
     $('#sensorBar').classList.add('show');
-    $('#sensorValText').textContent = '站立校准中…';
-    $('#sensorWaveFill').style.width = '6%';
+    $('#sensorValText').textContent = '请放入裤兜 3s…';
+    $('#sensorWaveFill').style.width = '10%';
     renderSquatPanel();
     NativeBridge.keepAwake();
+
+    clearInterval(this.prepTimer);
+    this.prepTimer = setInterval(() => {
+      if(!this.active){ clearInterval(this.prepTimer); return; }
+      this.prepRemain = Math.max(0, this.prepRemain - 1);
+      if(this.prepRemain > 0){
+        $('#sensorValText').textContent = `请放入裤兜 ${this.prepRemain}s…`;
+        AudioEngine.beep(false);
+        renderSquatPanel();
+      }else{
+        clearInterval(this.prepTimer);
+        this.prepTimer = null;
+        $('#sensorValText').textContent = '站稳校准中…';
+        renderSquatPanel();
+      }
+    }, 820);
 
     this.handler = (e) => {
       const a = e.accelerationIncludingGravity;
       if(!a || (a.x === null && a.y === null && a.z === null)) return;
       this.gotEvent = true;
+      const now = performance.now();
+      if(now < this.readyAt) return;
+
+      const wasCalib = this.det.phase === 'CALIB';
+      const prevPhase = this.det.phase;
       const opts = PocketDetector.presetOpts(state.settings.sensorSensitivity || 2);
-      const res = PocketDetector.step(this.det, { x: a.x || 0, y: a.y || 0, z: a.z || 0, t: performance.now() }, opts);
+      const res = PocketDetector.step(this.det, { x: a.x || 0, y: a.y || 0, z: a.z || 0, t: now }, opts);
       const st = res.st;
       const pct = clamp(Math.round(st.progress * 100), 6, 100);
       $('#sensorWaveFill').style.width = `${pct}%`;
+
+      if(wasCalib && st.phase === 'IDLE' && !this.calibNotified){
+        this.calibNotified = true;
+        AudioEngine.start();
+        Haptics.fire('calibReady');
+        FX.toast('✓ 裤兜校准完成，开始深蹲吧！');
+      }
+
       if(st.phase === 'CALIB'){
         $('#sensorValText').textContent = '站立校准中…';
       }else if(st.phase === 'DOWN'){
         $('#sensorValText').textContent = `下蹲中 · ${Math.round(st.tiltDeg)}°`;
       }else{
-        $('#sensorValText').textContent = `就绪 · ${Math.round(st.tiltDeg)}°`;
+        $('#sensorValText').textContent = `感应就绪 · ${Math.round(st.tiltDeg)}°`;
       }
+      if(prevPhase !== st.phase) renderSquatPanel();
+
       if(res.rep){
         SquatCtrl.add(1, 'sensor');
       }
@@ -3382,16 +3611,19 @@ const PocketSensor = {
     this.detectTimer = setTimeout(() => {
       if(this.active && !this.gotEvent){
         this.stop();
-        FX.toast('未检测到加速度传感器，已自动关闭揣兜模式');
+        FX.toast('未检测到运动传感器，请安装手机 APK 揣兜或使用面对镜头模式');
       }
     }, 1500);
-    FX.toast('揣兜感应已开启，站稳 1 秒校准后开蹲');
+    FX.toast('请在 3 秒内将手机放进裤兜并站直，震动提示后开蹲');
   },
   stop(){
     if(!this.active) return;
     this.active = false;
     this.det = null;
+    this.prepRemain = 0;
     clearTimeout(this.detectTimer);
+    clearInterval(this.prepTimer);
+    this.prepTimer = null;
     if(this.handler){
       window.removeEventListener('devicemotion', this.handler);
       this.handler = null;
@@ -3399,21 +3631,19 @@ const PocketSensor = {
     $('#sensorBtn').classList.remove('on');
     $('#sensorBtn').setAttribute('aria-pressed', 'false');
     $('#sensorBar').classList.remove('show');
-    if(!PlankCtrl.active) NativeBridge.allowSleep();
+    if(!PlankCtrl.active && !CameraCoach.active) NativeBridge.allowSleep();
     renderSquatPanel();
   }
 };
 
-/* ===== 9. 深蹲控制器（单击 / 长按连加 / 预设 / 撤销） ===== */
+/* ===== 9. 深蹲控制器（防作弊实练模式：仅接受揣兜传感器与面对镜头动作计数） ===== */
 const MUYU_WORDS = ['脂肪 -1', '功德 +1', '铁腿 +1', '沙发退散', '马甲线 +1'];
 const SquatCtrl = {
   undoStack: [],
-  holdTimer: null,
-  repeatTimer: null,
-  isHolding: false,
-  combo: 0,
-  add(delta, source = 'tap'){
-    if(delta === 0) return;
+  add(delta, source){
+    // 严格防作弊：禁止任何手动点击、长按、预设或纯定时器增加深蹲数据
+    if(source !== 'sensor' && source !== 'camera') return;
+    if(delta <= 0) return;
     const d = Store.getDay(currentTodayKey);
     const prevSquats = d.squats;
     const actual = Math.min(delta, MAX_SQUAT_DAY - prevSquats);
@@ -3421,6 +3651,7 @@ const SquatCtrl = {
     this.undoStack.push(actual);
     if(this.undoStack.length > 50) this.undoStack.shift();
     Store.updateDay(currentTodayKey, day => { day.squats += actual; }, { fromSquat: true, source });
+    AuraRenderer.pulse();
 
     // 数字弹跳动画
     const cntEl = $('#squatCount');
@@ -3431,25 +3662,12 @@ const SquatCtrl = {
     const isMuyu = state.settings.soundPack === 'muyu';
     const muyuWord = () => MUYU_WORDS[Math.floor(Math.random() * MUYU_WORDS.length)];
 
-    if(source === 'tap'){
-      AudioEngine.tick(0);
-      Haptics.fire('tap');
+    // 揣兜感应与面对镜头完成蹲起后：播放清脆音效 + 强穿透双脉冲震动反馈
+    AudioEngine.pop();
+    Haptics.fire('repSuccess');
+    if(source === 'sensor'){
       FX.ripple($('#squatOrbArea'));
-      if(isMuyu) FX.floatText($('#squatOrbArea'), muyuWord());
-    }else if(source === 'hold'){
-      AudioEngine.tick(this.combo);
-      Haptics.fire(8);
-      if(isMuyu && this.combo % 2 === 0) FX.floatText($('#squatOrbArea'), muyuWord());
-    }else if(source === 'preset'){
-      AudioEngine.pop();
-      Haptics.fire('medium');
-      FX.ripple($('#squatOrbArea'));
-      FX.floatText($('#squatOrbArea'), isMuyu ? `功德 +${actual}` : `+${actual}`);
-    }else if(source === 'rhythm' || source === 'sensor' || source === 'camera'){
-      AudioEngine.tick(0);
-      Haptics.fire('tap');
-      if(source !== 'camera') FX.ripple($('#squatOrbArea'));
-      if(isMuyu && source !== 'camera') FX.floatText($('#squatOrbArea'), muyuWord());
+      FX.floatText($('#squatOrbArea'), isMuyu ? muyuWord() : '+1');
     }
 
     // 整组模式：跨越每组整数倍时触发休息倒计时
@@ -3472,62 +3690,22 @@ const SquatCtrl = {
     Store.updateDay(currentTodayKey, day => { day.squats = Math.max(0, day.squats - last); }, { isUndo: true });
     AudioEngine.tone({ freq: 380, freqEnd: 260, dur: 0.08, vol: 0.16 });
     Haptics.fire('light');
-    FX.toast(`已撤销 -${last}`);
-  },
-  stopHold(){
-    clearTimeout(this.holdTimer);
-    clearTimeout(this.repeatTimer);
-    this.holdTimer = null;
-    this.repeatTimer = null;
-    $('#squatOrbArea').classList.remove('holding');
-    $('#squatBtn').classList.remove('pressed');
+    FX.toast(`已撤销误计 -${last}`);
   },
   bind(){
     const btn = $('#squatBtn');
     btn.addEventListener('contextmenu', e => e.preventDefault());
-    btn.addEventListener('pointerdown', e => {
-      e.preventDefault();
+    // 中央大圆环不再手动 +1，改为一键开启/停止揣兜感应
+    btn.addEventListener('click', () => {
       AudioEngine.unlock();
-      if(Rhythm.running && state.settings.rhythm.autoCount){
-        // 自动计数开启时点击仍可手动额外加一
-      }
-      this.isHolding = false;
-      this.combo = 0;
-      btn.classList.add('pressed');
-      this.holdTimer = setTimeout(() => {
-        this.isHolding = true;
-        $('#squatOrbArea').classList.add('holding');
-        let interval = 220;
-        const loop = () => {
-          this.combo++;
-          this.add(1, 'hold');
-          interval = Math.max(70, Math.round(interval * 0.88));
-          this.repeatTimer = setTimeout(loop, interval);
-        };
-        loop();
-      }, 400);
-    });
-    const finish = (triggerTap) => {
-      const wasPressed = btn.classList.contains('pressed');
-      const wasHolding = this.isHolding;
-      this.stopHold();
-      this.isHolding = false;
-      if(triggerTap && wasPressed && !wasHolding){
-        this.add(1, 'tap');
-      }
-    };
-    btn.addEventListener('pointerup', () => finish(true));
-    btn.addEventListener('pointercancel', () => finish(false));
-    btn.addEventListener('pointerleave', () => finish(false));
-
-    $$('.preset-btn[data-add]').forEach(b => {
-      b.addEventListener('click', () => this.add(Number(b.dataset.add), 'preset'));
+      Haptics.fire('light');
+      PocketSensor.toggle();
     });
     $('#undoBtn').addEventListener('click', () => this.undo());
   }
 };
 
-/* ===== 10. 节奏引导器（rAF 状态机） ===== */
+/* ===== 10. 节奏引导器（纯节拍领练，不自动增加深蹲数，可与揣兜感应同开） ===== */
 const Rhythm = {
   running: false,
   raf: null,
@@ -3539,7 +3717,6 @@ const Rhythm = {
     else this.start();
   },
   start(){
-    if(PocketSensor.active) PocketSensor.stop();
     AudioEngine.unlock();
     this.running = true;
     this.sessionCount = 0;
@@ -3547,9 +3724,8 @@ const Rhythm = {
     $('#rhythmSwitch').classList.add('on');
     $('#rhythmSwitch').setAttribute('aria-checked', 'true');
     $('#rhythmBar').classList.add('show');
-    $('#rhythmSessionText').textContent = '本轮 0 次';
-    $('#squatCount').textContent = '0';
-    $('#squatHint').textContent = `今日 ${Store.getDay(currentTodayKey).squats} 个 · 引导中`;
+    $('#rhythmSessionText').textContent = '节拍第 1 轮 · 配合揣兜计数';
+    renderSquatPanel();
 
     runCountdown(() => {
       if(!this.running) return;
@@ -3579,13 +3755,9 @@ const Rhythm = {
     const cycleIdx = Math.floor(elapsed / cycle);
     const t = elapsed % cycle;
 
-    // 检测完成 1 次循环
     if(cycleIdx > this.sessionCount){
       this.sessionCount = cycleIdx;
-      $('#rhythmSessionText').textContent = `本轮 ${this.sessionCount} 次`;
-      $('#squatCount').textContent = this.sessionCount;
-      if(cfg.autoCount) SquatCtrl.add(1, 'rhythm');
-      $('#squatHint').textContent = `今日 ${Store.getDay(currentTodayKey).squats} 个 · 引导中`;
+      $('#rhythmSessionText').textContent = `节拍已领练 ${this.sessionCount} 轮`;
     }
 
     let phase, p, scale, text, op;
@@ -3690,7 +3862,10 @@ const PoseFeatures = {
     if(calib && calib.torsoLen > 0.05){
       const hipDrop = hip.y - calib.standHipY;
       const shDrop = sh.y - calib.standShY;
-      const combinedDrop = (hipDrop * 0.65 + shDrop * 0.35) / calib.torsoLen;
+      // 防点头/弯腰欺骗：必须髋部与肩部同时真实下沉才记为有效下蹲位移
+      const hipGate = clamp(hipDrop / (0.08 * calib.torsoLen), 0, 1);
+      const shGate = clamp(shDrop / (0.06 * calib.torsoLen), 0, 1);
+      const combinedDrop = ((hipDrop * 0.65 + shDrop * 0.35) / calib.torsoLen) * Math.min(hipGate, shGate);
       depthByDrop = clamp(combinedDrop / 0.68, 0, 1);
     }
 
@@ -3718,11 +3893,15 @@ const PoseFeatures = {
     if(kneeAngle !== null){
       mode = 'full';
       const depthByAngle = clamp((168 - kneeAngle) / (168 - 88), 0, 1);
-      depth = depthByDrop !== null
-        ? Math.max(depthByAngle, 0.7 * depthByAngle + 0.3 * depthByDrop)
-        : depthByAngle;
+      if(depthByDrop !== null){
+        // 已校准站立基准时，必须伴随真实的身体重心下蹲（过滤原地抬单腿或晃动镜头误触发）
+        const raw = Math.max(depthByAngle, 0.7 * depthByAngle + 0.3 * depthByDrop);
+        depth = depthByDrop < 0.14 ? Math.min(raw, depthByDrop * 1.8) : raw;
+      }else{
+        depth = depthByAngle;
+      }
     }else if(depthByDrop !== null){
-      // 蹲太低导致脚踝被遮挡或出画时，无缝改用肩/髋下沉量继续计数
+      // 面对桌面镜头或蹲低导致脚踝出画时，依托校准后的肩+髋真实下蹲与起身位移精准计数
       mode = 'torso';
       depth = depthByDrop;
       kneeAngle = 168 - depth * 80;
@@ -3911,12 +4090,12 @@ const SkeletonRenderer = {
       ctx.stroke();
     };
 
-    drawEdges(this.TORSO_EDGES, '#22D3EE', false);
-    drawEdges(this.LEG_EDGES, '#C6FF1A', !!opts.pulse && !opts.lowPerf);
+    drawEdges(this.TORSO_EDGES, '#C5F2DC', false);
+    drawEdges(this.LEG_EDGES, '#D6FF38', !!opts.pulse && !opts.lowPerf);
 
     // 关键关节点白点
     ctx.shadowBlur = 0;
-    ctx.fillStyle = opts.lost ? 'rgba(200,200,200,0.5)' : '#FFFFFF';
+    ctx.fillStyle = opts.lost ? 'rgba(200,200,200,0.5)' : '#F2F1EC';
     [11,12,13,14,15,16,23,24,25,26,27,28].forEach(i => {
       const p = pt(i);
       if(!p) return;
@@ -3930,11 +4109,11 @@ const SkeletonRenderer = {
       const kp = pt(25) || pt(26);
       if(kp){
         ctx.font = '700 13px sans-serif';
-        ctx.fillStyle = '#0B0D11';
+        ctx.fillStyle = '#050605';
         const label = `${Math.round(opts.kneeAngle)}°`;
         const tw = ctx.measureText(label).width + 10;
         ctx.fillRect(kp.x + 8, kp.y - 11, tw, 20);
-        ctx.fillStyle = '#C6FF1A';
+        ctx.fillStyle = '#D6FF38';
         ctx.fillText(label, kp.x + 13, kp.y + 4);
       }
     }
@@ -4062,10 +4241,11 @@ const CameraCoach = {
     $('#camCount').textContent = '0';
     $('#camScore').textContent = '--';
     $('#camAngle').textContent = '--°';
-    $('#camPauseBtn').textContent = '❚❚ 暂停';
+    $('#camPauseBtn').textContent = '暂停';
+    AuraRenderer.pause();
     $('#camGuideBox').classList.remove('hidden', 'ready');
-    $('#camGuideTip').textContent = '请退后 2–3 米，让全身入镜并保持站立 1.5 秒';
-    $('#camFeedback').textContent = '正在准备摄像头与 AI 教练…';
+    $('#camGuideTip').textContent = '请面对镜头保持自然直立 1.5 秒校准';
+    $('#camFeedback').textContent = '正在准备摄像头与姿态识别…';
     $('#camFeedback').classList.remove('warn');
     $('#camLoading').classList.add('show');
 
@@ -4081,7 +4261,7 @@ const CameraCoach = {
       await PoseEngine.load(msg => { $('#camLoadingText').textContent = msg; });
       if(!this.active) return;
       $('#camLoading').classList.remove('show');
-      $('#camFeedback').textContent = '请站入虚线框内，保持全身入镜 1.5 秒校准';
+      $('#camFeedback').textContent = '面对镜头保持直立 1.5 秒，校准后开始蹲起';
       this.scheduleNextFrame();
     }catch(err){
       const msg = err && err.message === 'FILE_PROTOCOL'
@@ -4154,7 +4334,7 @@ const CameraCoach = {
   },
   setPaused(flag){
     this.paused = flag;
-    $('#camPauseBtn').textContent = flag ? '▶ 继续' : '❚❚ 暂停';
+    $('#camPauseBtn').textContent = flag ? '继续' : '暂停';
     $('#camChipPhase').textContent = flag ? '已暂停' : (this.phase === 'COUNTING' ? '识别中' : '校准中');
     if(flag) $('#camFeedback').textContent = this.pausedByRest ? '组间休息中，休息完自动继续…' : '已暂停识别';
   },
@@ -4235,13 +4415,18 @@ const CameraCoach = {
 
       if(this.phase === 'CALIBRATING'){
         $('#camChipPhase').textContent = '校准站位';
-        if(feat.valid && feat.hasKnee && feat.kneeAngle > 140){
+        const standPoseOk = feat.valid && (feat.hasKnee ? feat.kneeAngle > 140 : feat.trunkAngle < 24);
+        const steadyOk = !this.calibHipSamples.length || (
+          Math.abs(feat.hipY - this.calibHipSamples[0]) < 0.048 &&
+          Math.abs(feat.shY - this.calibShSamples[0]) < 0.048
+        );
+        if(standPoseOk && steadyOk){
           if(!this.calibStart) this.calibStart = now;
           this.calibHipSamples.push(feat.hipY);
           this.calibShSamples.push(feat.shY);
           this.calibTorsoSamples.push(feat.torsoLen);
           const pct = Math.min(100, Math.round((now - this.calibStart) / 1500 * 100));
-          $('#camGuideTip').textContent = `站立校准中 ${pct}%…`;
+          $('#camGuideTip').textContent = `面对镜头站立校准中 ${pct}%…`;
           if(now - this.calibStart >= 1500){
             const avg = arr => arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length);
             this.calib = {
@@ -4252,14 +4437,14 @@ const CameraCoach = {
             $('#camGuideBox').classList.add('ready');
             $('#camGuideTip').textContent = '✓ 校准完成！';
             AudioEngine.success();
-            Haptics.fire('medium');
+            Haptics.fire('calibReady');
             this.phase = 'COUNTDOWN';
             runCountdown(() => {
               if(!this.active) return;
               $('#camGuideBox').classList.add('hidden');
               this.phase = 'COUNTING';
-              $('#camChipPhase').textContent = '识别中';
-              $('#camFeedback').textContent = '开始深蹲！蹲到位自动计数';
+              $('#camChipPhase').textContent = '动作识别中';
+              $('#camFeedback').textContent = '请面对镜头蹲下并站起，完成完整动作自动计数';
               AudioEngine.start();
             });
           }
@@ -4268,9 +4453,10 @@ const CameraCoach = {
           this.calibHipSamples = [];
           this.calibShSamples = [];
           this.calibTorsoSamples = [];
-          $('#camGuideTip').textContent = feat.valid ? '请保持自然直立 1.5 秒' : '请让肩、髋、膝入镜并直立 1.5 秒';
+          $('#camGuideTip').textContent = feat.valid ? '请面对镜头保持静止直立 1.5 秒' : '请面对镜头，让肩部与髋部清晰入镜';
         }
       }else if(this.phase === 'COUNTING'){
+        const prevRepPhase = this.repState ? this.repState.phase : 'STANDING';
         const opts = RepCounter.presetOpts(cfg.strictness);
         const { st, event } = RepCounter.step(this.repState, {
           t: now,
@@ -4280,8 +4466,19 @@ const CameraCoach = {
         }, opts);
         this.repState = st;
 
+        const fb = $('#camFeedback');
+        if(!event && st.phase !== prevRepPhase){
+          if(st.phase === 'DESCENDING'){
+            fb.textContent = '检测到下蹲… 继续蹲到位';
+            fb.classList.remove('warn');
+          }else if(st.phase === 'BOTTOM'){
+            fb.textContent = '✓ 下蹲到位！请站起完成本次计数';
+            fb.classList.remove('warn');
+            Haptics.fire('light');
+          }
+        }
+
         if(event){
-          const fb = $('#camFeedback');
           if(event.type === 'rep'){
             this.pulseUntil = now + 450;
             this.scores.push(event.score);
@@ -4357,6 +4554,7 @@ const CameraCoach = {
     layer.classList.remove('visible');
     layer.setAttribute('aria-hidden', 'true');
     setTimeout(() => layer.classList.remove('show'), 260);
+    AuraRenderer.resume();
 
     // 检查 AI 专属成就
     if(summary.reps > 0){
@@ -4409,7 +4607,8 @@ const PlankCtrl = {
     layer.classList.remove('paused');
     layer.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(() => layer.classList.add('visible'));
-    $('#plankPauseBtn').textContent = '❚❚ 暂停';
+    $('#plankPauseBtn').textContent = '暂停';
+    AuraRenderer.pause();
     const goal = Math.max(1, state.settings.goals.plank);
     const isDown = state.settings.plankMode === 'down';
     $('#plankTimer').classList.remove('over');
@@ -4435,14 +4634,14 @@ const PlankCtrl = {
       this.accumulatedMs += Date.now() - this.startedAt;
       this.running = false;
       $('#focusLayer').classList.add('paused');
-      $('#plankPauseBtn').textContent = '▶ 继续';
+      $('#plankPauseBtn').textContent = '继续';
       $('#plankBreath').textContent = '已暂停 · 腰还好吗？';
       this.persistSession();
     }else{
       this.startedAt = Date.now();
       this.running = true;
       $('#focusLayer').classList.remove('paused');
-      $('#plankPauseBtn').textContent = '❚❚ 暂停';
+      $('#plankPauseBtn').textContent = '暂停';
       this.requestWakeLock();
       this.persistSession();
     }
@@ -4481,6 +4680,7 @@ const PlankCtrl = {
     layer.classList.remove('visible');
     layer.setAttribute('aria-hidden', 'true');
     setTimeout(() => layer.classList.remove('show'), 300);
+    AuraRenderer.resume();
 
     if(saveRecord && elapsedSec > 0){
       const prevBest = Calc.totals().bestPlank;
@@ -4552,12 +4752,12 @@ const PlankCtrl = {
     const ring = $('#plankFocusRing');
     const C1 = 753.98;
     ring.style.strokeDashoffset = C1 * (1 - Math.min(ratio, 1));
-    ring.setAttribute('stroke', ratio >= 1 ? 'url(#plankFocusGrad)' : '#22D3EE');
+    ring.setAttribute('stroke', ratio >= 1 ? 'url(#plankFocusGrad)' : '#F2F1EC');
 
     const over = $('#plankOverFocusRing');
     if(ratio > 1){
       over.setAttribute('opacity', '1');
-      over.style.strokeDashoffset = 810.53 * (1 - ((ratio - 1) % 1));
+      over.style.strokeDashoffset = 804.25 * (1 - ((ratio - 1) % 1));
     }else{
       over.setAttribute('opacity', '0');
     }
@@ -4772,149 +4972,137 @@ const Poster = {
     const ctx = canvas.getContext('2d');
     const d = Store.getDay(currentTodayKey);
     const g = d.goal || state.settings.goals;
+    const sqRatio = Math.min(1, d.squats / Math.max(1, g.squat));
+    const plRatio = Math.min(1, d.plankSec / Math.max(1, g.plank));
     const ch = Calc.charge(d);
     const pct = Math.round(ch * 100);
     const lv = Calc.level();
     const streak = Calc.currentStreak();
     const fun = Calc.funStats();
-    const fontStack = '"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif';
+    const fontStack = '-apple-system,"SF Pro Display","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif';
 
-    // 背景深炭黑 + 双色光晕
-    ctx.fillStyle = '#0F1115';
+    // 纯黑曜石底色 + 中心苔绿有机光晕
+    ctx.fillStyle = '#050605';
     ctx.fillRect(0, 0, W, H);
-    const g1 = ctx.createRadialGradient(160, 220, 20, 160, 220, 420);
-    g1.addColorStop(0, 'rgba(204,255,0,0.16)');
-    g1.addColorStop(1, 'rgba(15,17,21,0)');
-    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
-    const g2 = ctx.createRadialGradient(600, 560, 20, 600, 560, 440);
-    g2.addColorStop(0, 'rgba(0,229,255,0.16)');
-    g2.addColorStop(1, 'rgba(15,17,21,0)');
-    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+    const aura = ctx.createRadialGradient(W / 2, 395, 20, W / 2, 395, 340);
+    aura.addColorStop(0, 'rgba(196,242,52,0.18)');
+    aura.addColorStop(0.55, 'rgba(140,204,128,0.06)');
+    aura.addColorStop(1, 'rgba(5,6,5,0)');
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, W, H);
 
-    // 科技微网格
-    ctx.strokeStyle = 'rgba(255,255,255,0.035)';
-    ctx.lineWidth = 1;
-    for(let x = 0; x <= W; x += 50){ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for(let y = 0; y <= H; y += 50){ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-    // 顶部品牌与日期
-    const titleGrad = ctx.createLinearGradient(56, 70, 320, 130);
-    titleGrad.addColorStop(0, '#C6FF1A');
-    titleGrad.addColorStop(1, '#22D3EE');
-    ctx.fillStyle = titleGrad;
-    ctx.font = `800 54px ${fontStack}`;
-    ctx.fillText('腿抖日记', 56, 118);
-
-    ctx.fillStyle = '#9AA3AE';
-    ctx.font = `600 24px ${fontStack}`;
-    ctx.fillText(`Core & Iron Legs · ${fmtDateCN(currentTodayKey)}`, 56, 158);
-
-    // 右上角连胜胶囊
-    this.roundRect(ctx, 514, 78, 180, 54, 27);
-    ctx.fillStyle = streak > 0 ? 'rgba(255,107,26,0.18)' : 'rgba(255,255,255,0.06)';
-    ctx.fill();
-    ctx.strokeStyle = streak > 0 ? 'rgba(255,107,26,0.6)' : 'rgba(255,255,255,0.12)';
-    ctx.lineWidth = 2;
+    // 外层 1px 静奢极细画框
+    this.roundRect(ctx, 28, 28, W - 56, H - 56, 36);
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.lineWidth = 1.5;
     ctx.stroke();
-    ctx.fillStyle = streak > 0 ? '#FF6B1A' : '#9AA3AE';
-    ctx.font = `800 24px ${fontStack}`;
+
+    // 顶部宽字距品牌与日期
+    ctx.fillStyle = '#F2F1EC';
+    ctx.font = `300 44px ${fontStack}`;
+    ctx.fillText('腿 抖 日 记', 64, 114);
+
+    ctx.fillStyle = '#8E928B';
+    ctx.font = `500 21px ${fontStack}`;
+    ctx.fillText(`CORE & IRON LEGS · ${fmtDateCN(currentTodayKey)}`, 66, 152);
+
+    // 右上角 1px 细线连胜胶囊
+    this.roundRect(ctx, 514, 76, 172, 48, 24);
+    ctx.fillStyle = 'rgba(255,255,255,0.02)';
+    ctx.fill();
+    ctx.strokeStyle = streak > 0 ? 'rgba(214,255,56,0.45)' : 'rgba(255,255,255,0.14)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = streak > 0 ? '#D6FF38' : '#8E928B';
+    ctx.font = `600 21px ${fontStack}`;
     ctx.textAlign = 'center';
-    ctx.fillText(`🔥 连胜 ${streak} 天`, 604, 114);
+    ctx.fillText(`连胜 ${streak} 天`, 600, 108);
     ctx.textAlign = 'left';
 
-    // 中部大蓄电池
-    const bx = 255, by = 225, bw = 240, bh = 360;
-    this.roundRect(ctx, bx + 68, by - 26, 104, 22, 10);
-    ctx.fillStyle = 'rgba(0,229,255,0.65)';
-    ctx.fill();
-
-    this.roundRect(ctx, bx, by, bw, bh, 40);
-    ctx.fillStyle = 'rgba(22,26,33,0.9)';
-    ctx.fill();
-    const borderGrad = ctx.createLinearGradient(bx, by + bh, bx, by);
-    borderGrad.addColorStop(0, '#C6FF1A');
-    borderGrad.addColorStop(1, '#22D3EE');
-    ctx.strokeStyle = pct >= 100 ? borderGrad : 'rgba(255,255,255,0.25)';
-    ctx.lineWidth = 6;
-    ctx.stroke();
-
-    // 内部液面
-    if(ch > 0){
-      ctx.save();
-      this.roundRect(ctx, bx + 14, by + 14, bw - 28, bh - 28, 28);
-      ctx.clip();
-      const fillH = Math.max(24, (bh - 28) * Math.min(ch, 1));
-      const fillGrad = ctx.createLinearGradient(bx, by + bh, bx, by);
-      fillGrad.addColorStop(0, '#C6FF1A');
-      fillGrad.addColorStop(1, '#22D3EE');
-      ctx.fillStyle = fillGrad;
-      ctx.fillRect(bx + 14, by + bh - 14 - fillH, bw - 28, fillH);
-      ctx.restore();
+    // 中央交织李萨如柔光能量场
+    const acx = W / 2, acy = 392;
+    drawLissajousLoop(ctx, {
+      cx: acx, cy: acy, rx: 196, ry: 138,
+      tilt: -0.38, phase: 0.4, lobe: 0.145, progress: 1,
+      color: '#D6FF38', coreColor: '#F7FFE8',
+      glowBlur: 34, lineWidth: 4.2, alpha: 0.36 + 0.64 * sqRatio
+    });
+    drawLissajousLoop(ctx, {
+      cx: acx, cy: acy, rx: 180, ry: 126,
+      tilt: 0.42, phase: 1.6, lobe: 0.135, progress: 1,
+      color: '#C5F2DC', coreColor: '#F4FFF9',
+      glowBlur: 28, lineWidth: 3.6, alpha: 0.32 + 0.68 * plRatio
+    });
+    if(ch >= 1){
+      drawLissajousLoop(ctx, {
+        cx: acx, cy: acy, rx: 206, ry: 150,
+        tilt: 0.05, phase: 2.6, lobe: 0.11, progress: 1,
+        color: '#E5FF78', coreColor: '#FFFFFF',
+        glowBlur: 36, lineWidth: 2.6, alpha: 0.48
+      });
     }
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#FFFFFF';
-    ctx.shadowColor = 'rgba(0,0,0,0.65)';
-    ctx.shadowBlur = 16;
-    ctx.font = `900 72px ${fontStack}`;
-    ctx.fillText(`${pct}%`, W / 2, by + bh / 2 + 12);
-    ctx.font = `700 26px ${fontStack}`;
-    ctx.fillText(pct >= 100 ? '⚡ 今日满电达成' : '能量充能中', W / 2, by + bh / 2 + 58);
-    ctx.shadowBlur = 0;
+    ctx.fillStyle = pct >= 100 ? '#D6FF38' : '#F2F1EC';
+    ctx.font = `300 84px ${fontStack}`;
+    ctx.fillText(`${pct}%`, acx, acy + 18);
+    ctx.fillStyle = '#8E928B';
+    ctx.font = `500 22px ${fontStack}`;
+    ctx.fillText(pct >= 100 ? '今日满电达成' : '静谧蓄能中', acx, acy + 62);
     ctx.textAlign = 'left';
 
-    // 四宫格数据
+    // 1px 细线四宫格指标卡
     const stats = [
-      { k: '今日深蹲', v: `${d.squats}`, sub: `目标 ${g.squat} 个`, color: '#C6FF1A' },
-      { k: '今日平板', v: fmtSecShort(d.plankSec), sub: `目标 ${g.plank}s`, color: '#22D3EE' },
-      { k: '当前称号', v: `Lv.${lv.lv}`, sub: lv.name, color: '#FFFFFF' },
-      { k: '累计少喝奶茶', v: `${fun.milkTea} 杯`, sub: `≈ ${fun.kcal} kcal`, color: '#FF6B1A' }
+      { k: '今日深蹲', v: `${d.squats}`, sub: `目标 ${g.squat} 个`, color: '#D6FF38' },
+      { k: '今日平板', v: fmtSecShort(d.plankSec), sub: `目标 ${g.plank}s`, color: '#C5F2DC' },
+      { k: '当前称号', v: `Lv.${lv.lv}`, sub: lv.name, color: '#F2F1EC' },
+      { k: '累计折算奶茶', v: `${fun.milkTea} 杯`, sub: `≈ ${fun.kcal} kcal`, color: '#E5C478' }
     ];
     stats.forEach((it, idx) => {
       const col = idx % 2, row = Math.floor(idx / 2);
-      const cx = 56 + col * 328, cy = 635 + row * 150;
-      this.roundRect(ctx, cx, cy, 310, 130, 24);
-      ctx.fillStyle = '#161A21';
+      const cx = 64 + col * 316, cy = 632 + row * 148;
+      this.roundRect(ctx, cx, cy, 302, 130, 24);
+      ctx.fillStyle = '#0B0D0B';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.11)';
+      ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.fillStyle = '#9AA3AE';
-      ctx.font = `600 22px ${fontStack}`;
-      ctx.fillText(it.k, cx + 26, cy + 42);
+      ctx.fillStyle = '#8E928B';
+      ctx.font = `500 20px ${fontStack}`;
+      ctx.fillText(it.k, cx + 26, cy + 40);
       ctx.fillStyle = it.color;
-      ctx.font = `800 42px ${fontStack}`;
-      ctx.fillText(it.v, cx + 26, cy + 92);
-      ctx.fillStyle = '#5C6570';
-      ctx.font = `600 18px ${fontStack}`;
-      ctx.fillText(it.sub, cx + 26, cy + 116);
+      ctx.font = `600 40px ${fontStack}`;
+      ctx.fillText(it.v, cx + 26, cy + 88);
+      ctx.fillStyle = '#565A54';
+      ctx.font = `500 17px ${fontStack}`;
+      ctx.fillText(it.sub, cx + 26, cy + 114);
     });
 
-    // 毒舌语录框
-    this.roundRect(ctx, 56, 955, 638, 138, 24);
-    ctx.fillStyle = 'rgba(255,107,26,0.08)';
+    // 1px 细线语录框
+    this.roundRect(ctx, 64, 948, 622, 134, 24);
+    ctx.fillStyle = 'rgba(255,255,255,0.02)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255,107,26,0.32)';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 1.5;
     ctx.stroke();
-    ctx.fillStyle = '#FF6B1A';
-    ctx.font = `700 20px ${fontStack}`;
-    ctx.fillText('💬 今日语录', 84, 996);
-    ctx.fillStyle = '#F2F5F7';
-    ctx.font = `700 26px ${fontStack}`;
-    this.wrapText(ctx, `“${quote}”`, 84, 1038, 582, 36);
+    ctx.fillStyle = '#8E928B';
+    ctx.font = `500 18px ${fontStack}`;
+    ctx.fillText('今日记录语录', 92, 986);
+    ctx.fillStyle = '#F2F1EC';
+    ctx.font = `500 24px ${fontStack}`;
+    this.wrapText(ctx, `“${quote}”`, 92, 1028, 566, 34);
 
     // 底部水印
     ctx.textAlign = 'center';
     if(d.cameraReps > 0 && d.cameraAvgScore > 0){
-      ctx.fillStyle = '#22D3EE';
-      ctx.font = `700 22px ${fontStack}`;
-      ctx.fillText(`🤖 AI 镜子认证 · 平均质量 ${d.cameraAvgScore} 分`, W / 2, 1126);
+      ctx.fillStyle = '#C5F2DC';
+      ctx.font = `500 20px ${fontStack}`;
+      ctx.fillText(`AI 镜子动作认证 · 平均质量 ${d.cameraAvgScore} 分`, W / 2, 1120);
     }
-    ctx.fillStyle = '#5C6570';
-    ctx.font = `600 20px ${fontStack}`;
-    ctx.fillText('腿在抖，但脂肪在哭 · 《腿抖日记》v3.0', W / 2, 1164);
+    ctx.fillStyle = '#565A54';
+    ctx.font = `500 18px ${fontStack}`;
+    ctx.fillText('静谧蓄能 · 腿在抖，脂肪在哭 · 《腿抖日记》v4.0', W / 2, 1154);
     return canvas.toDataURL('image/png');
   }
 };
@@ -4926,13 +5114,19 @@ const Sheets = {
     this.isOpen = true;
     $('#sheetBody').innerHTML = html;
     $('#sheetMask').classList.add('show');
-    $('#sheet').classList.add('show');
+    const sh = $('#sheet');
+    sh.removeAttribute('inert');
+    sh.setAttribute('aria-hidden', 'false');
+    sh.classList.add('show');
     if(onReady) onReady($('#sheetBody'));
   },
   close(){
     this.isOpen = false;
     $('#sheetMask').classList.remove('show');
-    $('#sheet').classList.remove('show');
+    const sh = $('#sheet');
+    sh.classList.remove('show');
+    sh.setAttribute('aria-hidden', 'true');
+    sh.setAttribute('inert', '');
   },
   confirm(title, desc, okText, onOk, cancelText = '取消', onCancel = null){
     this.open(`
@@ -5048,12 +5242,11 @@ const Sheets = {
         <div id="editArea" style="display:${editing ? 'block' : 'none'};margin-bottom:12px;">
           <div class="set-list" style="margin-bottom:12px;">
             <div class="set-row">
-              <span class="set-label">补录深蹲</span>
-              <div class="stepper">
-                <button class="step-btn" id="edSqSub">−</button>
-                <span class="step-val tnum" id="edSqVal">${cur.squats}</span>
-                <button class="step-btn" id="edSqAdd">+</button>
+              <div>
+                <div class="set-label">深蹲数据</div>
+                <div class="set-desc">防作弊已开启，深蹲仅支持揣兜或面对镜头实练</div>
               </div>
+              <span class="step-val tnum">${cur.squats} 个</span>
             </div>
             <div class="set-row">
               <span class="set-label">补录平板(秒)</span>
@@ -5064,9 +5257,9 @@ const Sheets = {
               </div>
             </div>
           </div>
-          <button class="btn btn-primary btn-full" id="saveEditBtn">保存补录</button>
+          <button class="btn btn-primary btn-full" id="saveEditBtn">保存平板记录</button>
         </div>
-        ${canEdit && !editing ? `<button class="btn btn-ghost btn-full" id="openEditBtn">补录 / 修改当日数据</button>` : ''}
+        ${canEdit && !editing ? `<button class="btn btn-ghost btn-full" id="openEditBtn">补录平板支撑时长</button>` : ''}
       `, root => {
         const noteInput = $('#dayNoteInput', root);
         noteInput.value = cur.note || '';
@@ -5086,20 +5279,17 @@ const Sheets = {
           $('#openEditBtn', root).onclick = () => { editing = true; renderBody(); };
         }
         if(editing){
-          let sq = cur.squats, pl = cur.plankSec;
-          $('#edSqSub', root).onclick = () => { sq = Math.max(0, sq - 5); $('#edSqVal', root).textContent = sq; };
-          $('#edSqAdd', root).onclick = () => { sq = Math.min(MAX_SQUAT_DAY, sq + 5); $('#edSqVal', root).textContent = sq; };
+          let pl = cur.plankSec;
           $('#edPlSub', root).onclick = () => { pl = Math.max(0, pl - 10); $('#edPlVal', root).textContent = pl; };
           $('#edPlAdd', root).onclick = () => { pl = Math.min(MAX_PLANK_DAY, pl + 10); $('#edPlVal', root).textContent = pl; };
           $('#saveEditBtn', root).onclick = () => {
             Store.updateDay(key, day => {
-              day.squats = sq;
               day.plankSec = pl;
               if(pl > (day.plankBest || 0)) day.plankBest = pl;
               if(pl > 0 && !day.plankSessions) day.plankSessions = 1;
             });
             editing = false;
-            FX.toast('补录已保存，连胜已重新计算');
+            FX.toast('平板记录已更新');
             renderBody();
           };
         }
@@ -5129,23 +5319,23 @@ const Sheets = {
   },
   cameraGuide(onStart){
     this.open(`
-      <div class="sheet-title">AI 镜子站位引导</div>
+      <div class="sheet-title">面对镜头 · 蹲起动作识别</div>
       <div class="guide-preview-box">
         <svg viewBox="0 0 260 110" width="100%" height="96" style="max-width:260px;margin:0 auto;">
-          <rect x="24" y="42" width="18" height="32" rx="4" fill="#1C212C" stroke="#22D3EE" stroke-width="2"/>
-          <path d="M44 50 L150 20 M44 66 L150 96" stroke="rgba(34,211,238,.35)" stroke-dasharray="4 4" stroke-width="1.5"/>
-          <circle cx="176" cy="28" r="9" fill="none" stroke="#C6FF1A" stroke-width="2.5"/>
-          <path d="M176 37 L176 62 L162 82 L168 98 M176 62 L190 80 L186 98 M160 48 L192 48" fill="none" stroke="#C6FF1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="100" y="102" fill="#8E99AA" font-size="11" text-anchor="middle">侧前方 45° · 距 2–3 米</text>
+          <rect x="24" y="42" width="18" height="32" rx="4" fill="#0B0D0B" stroke="#C5F2DC" stroke-width="1.8"/>
+          <path d="M44 50 L150 20 M44 66 L150 96" stroke="rgba(197,242,220,.32)" stroke-dasharray="4 4" stroke-width="1.4"/>
+          <circle cx="176" cy="28" r="9" fill="none" stroke="#D6FF38" stroke-width="2.2"/>
+          <path d="M176 37 L176 62 L162 82 L168 98 M176 62 L190 80 L186 98 M160 48 L192 48" fill="none" stroke="#D6FF38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="102" y="102" fill="#8E928B" font-size="11" text-anchor="middle">正对或侧前面对镜头 · 完整蹲起计数</text>
         </svg>
-        <div class="guide-preview-tip">手机靠墙立稳，全身入镜，半蹲不算数</div>
+        <div class="guide-preview-tip">立稳手机面对镜头，必须完成真实蹲下与站起动作才计数（每次成功震动反馈）</div>
       </div>
-      <p class="sheet-hint" style="margin-top:0;">隐私说明：摄像头画面仅在手机本地实时分析，绝不录像、不上传、不保存任何图像。</p>
+      <p class="sheet-hint" style="margin-top:0;">隐私说明：摄像头画面仅在手机本地实时识别动作，绝不录像、不上传、不保存任何图像。</p>
       <label class="sheet-check">
         <input type="checkbox" id="camNoMoreGuide" checked>
         <span>不再提示此引导</span>
       </label>
-      <button class="btn btn-primary btn-full" id="camGuideGo">我知道了，打开 AI 镜子</button>
+      <button class="btn btn-primary btn-full" id="camGuideGo">我知道了，面对镜头开练</button>
     `, root => {
       $('#camGuideGo', root).onclick = () => {
         if($('#camNoMoreGuide', root).checked){
@@ -5314,7 +5504,8 @@ const Router = {
     $('#tabSlider').style.transform = `translateX(${newIdx * 100}%)`;
     Haptics.fire(8);
 
-    if(tab === 'today') Copy.showRoast(null, false);
+    if(tab === 'today'){ Copy.showRoast(null, false); AuraRenderer.resume(); }
+    else AuraRenderer.pause();
     if(tab === 'stats') renderStatsTab();
     if(tab === 'me') renderMeTab();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -5416,6 +5607,27 @@ function bindEvents(){
   $('#plankPauseBtn').onclick = () => PlankCtrl.togglePause();
   $('#plankStopBtn').onclick = () => PlankCtrl.requestStop();
   $('#focusCloseBtn').onclick = () => PlankCtrl.requestStop();
+
+  // 同台轻切换（深蹲 · 动能 / 平板 · 定力）
+  $$('.stage-tab').forEach(tabBtn => {
+    tabBtn.addEventListener('click', () => {
+      const targetStage = tabBtn.dataset.stage;
+      if(!targetStage) return;
+      if(targetStage !== 'squat'){
+        if(Rhythm.running) Rhythm.stop();
+        if(PocketSensor.active) PocketSensor.stop();
+      }
+      $$('.stage-tab').forEach(b => {
+        const on = b.dataset.stage === targetStage;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      $$('.workout-pane').forEach(p => {
+        p.classList.toggle('active', p.id === `stage-${targetStage}`);
+      });
+      Haptics.fire(8);
+    });
+  });
 
   // 底部导航
   $$('.tab-item').forEach(btn => btn.addEventListener('click', () => Router.go(btn.dataset.tab)));
@@ -5520,7 +5732,6 @@ function bindEvents(){
       Store.save(); Haptics.fire('light'); renderMeTab();
     };
   });
-  $('#setAutoCount').onclick = () => { state.settings.rhythm.autoCount = !state.settings.rhythm.autoCount; Store.save(); Haptics.fire('light'); renderMeTab(); };
   $$('#segPlankInt .seg-btn').forEach(b => {
     b.onclick = () => { state.settings.plankInterval = Number(b.dataset.val); Store.save(); Haptics.fire('light'); renderMeTab(); };
   });
@@ -5574,9 +5785,11 @@ function bindEvents(){
   document.addEventListener('visibilitychange', () => {
     if(document.hidden){
       Store.save.flush();
+      AuraRenderer.pause();
       if(CameraCoach.active) CameraCoach.stopCamera();
     }else{
       checkMidnight();
+      AuraRenderer.resume();
       if(PlankCtrl.active && PlankCtrl.running) PlankCtrl.requestWakeLock();
       if(CameraCoach.active && !CameraCoach.stream){
         CameraCoach.startCamera().catch(() => CameraCoach.close(true));
@@ -5590,8 +5803,10 @@ function bindEvents(){
 function init(){
   Store.load();
   NativeBridge.init();
+  AuraRenderer.init();
   bindEvents();
   renderAll();
+  BootAnim.start();
   Copy.showRoast(null, false);
   PlankCtrl.checkRecovery();
   NativeBridge.syncReminder(true, false);
